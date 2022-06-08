@@ -2,7 +2,7 @@
     {
         "name" : "Renamon",
         "stage" : "child",
-        "imgName" : "",
+        "imgName" : "Renamon_Child",
         "families" : [
           "beast",
           "humanoid"
@@ -14,7 +14,7 @@
     {
         "name" : "Terriermon",
         "stage" : "child",
-        "imgName" : "",
+        "imgName" : "Terriermon_Child",
         "families" : [
           "beast"
         ],
@@ -26,7 +26,7 @@
       {
         "name" : "Lopmon",
         "stage" : "child",
-        "imgName" : "",
+        "imgName" : "Lopmon_Child",
         "families" : [
           "beast"
         ],
@@ -38,7 +38,7 @@
       {
         "name" : "Penmon",
         "stage" : "child",
-        "imgName" : "",
+        "imgName" : "Penmon_Child",
         "families" : [
           "avian"
         ],
@@ -50,7 +50,7 @@
       {
         "name" : "Muchomon",
         "stage" : "child",
-        "imgName" : "",
+        "imgName" : "Muchomon_Child",
         "families" : [
           "avian"
         ],
