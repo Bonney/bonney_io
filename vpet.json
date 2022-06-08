@@ -11,6 +11,18 @@
           "mystic"
         ]
       },
+    {
+        "name" : "Terriermon",
+        "stage" : "child",
+        "imgName" : "",
+        "families" : [
+          "beast"
+        ],
+        "attributes" : [
+          "air",
+          "ice"
+        ]
+      },
       {
         "name" : "Lopmon",
         "stage" : "child",
