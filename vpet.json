@@ -1,0 +1,50 @@
+[
+    {
+        "name" : "Renamon",
+        "stage" : "child",
+        "imgName" : "",
+        "families" : [
+          "beast",
+          "humanoid"
+        ],
+        "attributes" : [
+          "mystic"
+        ]
+      },
+      {
+        "name" : "Lopmon",
+        "stage" : "child",
+        "imgName" : "",
+        "families" : [
+          "beast"
+        ],
+        "attributes" : [
+          "air",
+          "ice"
+        ]
+      },
+      {
+        "name" : "Penmon",
+        "stage" : "child",
+        "imgName" : "",
+        "families" : [
+          "avian"
+        ],
+        "attributes" : [
+          "ice",
+          "water"
+        ]
+      },
+      {
+        "name" : "Muchomon",
+        "stage" : "child",
+        "imgName" : "",
+        "families" : [
+          "avian"
+        ],
+        "attributes" : [
+          "fire",
+          "water"
+        ]
+      }
+]
