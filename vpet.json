@@ -2152,7 +2152,7 @@
         "humanoid"
     ],
     "attributes": [
-        "plant", "sound"
+        "plant", "weapon", "sound"
     ]
 },
 {
