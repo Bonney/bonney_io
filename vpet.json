@@ -1764,10 +1764,10 @@
     "stage": "adult",
     "imgName": "Numemon_Adult",
     "families": [
-        "unknown"
+        "puppet"
     ],
     "attributes": [
-        "neutral"
+        "earth"
     ]
 },
 {
@@ -1775,10 +1775,10 @@
     "stage": "adult",
     "imgName": "Numemon_X_Adult",
     "families": [
-        "unknown"
+        "puppet"
     ],
     "attributes": [
-        "neutral"
+        "earth"
     ]
 },
 {
