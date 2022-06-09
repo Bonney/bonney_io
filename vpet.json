@@ -1049,7 +1049,7 @@
     "stage": "adult",
     "imgName": "Coelamon_Adult",
     "families": [
-        "unknown"
+        "reptile"
     ],
     "attributes": [
         "water", "machine"
@@ -1115,10 +1115,10 @@
     "stage": "adult",
     "imgName": "Dokugumon_Adult",
     "families": [
-        "unknown"
+        "insect"
     ],
     "attributes": [
-        "neutral"
+        "plant", "dark"
     ]
 },
 {
