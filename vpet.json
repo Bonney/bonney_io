@@ -2094,10 +2094,10 @@
     "stage": "adult",
     "imgName": "Thunderballmon_Adult",
     "families": [
-        "unknown"
+        "puppet"
     ],
     "attributes": [
-        "neutral"
+        "electric", "weapon"
     ]
 },
 {
