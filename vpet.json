@@ -2292,10 +2292,10 @@
     "stage": "adult",
     "imgName": "XVmon_Black_Adult",
     "families": [
-        "unknown"
+        "dragon", "humanoid"
     ],
     "attributes": [
-        "neutral"
+        "air", "weapon"
     ]
 },
 {
@@ -2314,10 +2314,10 @@
     "stage": "adult",
     "imgName": "Youkomon_Adult",
     "families": [
-        "unknown"
+        "beast"
     ],
     "attributes": [
-        "neutral"
+        "dark"
     ]
 }
 ]
