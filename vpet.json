@@ -2138,10 +2138,10 @@
     "stage": "adult",
     "imgName": "Togemon_Adult",
     "families": [
-        "unknown"
+        "humanoid"
     ],
     "attributes": [
-        "neutral"
+        "plant", "weapon"
     ]
 },
 {
@@ -2149,10 +2149,10 @@
     "stage": "adult",
     "imgName": "Togemon_X_Adult",
     "families": [
-        "unknown"
+        "humanoid"
     ],
     "attributes": [
-        "neutral"
+        "plant", "sound"
     ]
 },
 {
@@ -2226,10 +2226,10 @@
     "stage": "adult",
     "imgName": "Vdramon_Adult",
     "families": [
-        "unknown"
+        "dragon"
     ],
     "attributes": [
-        "neutral"
+        "weapon"
     ]
 },
 {
@@ -2237,10 +2237,10 @@
     "stage": "adult",
     "imgName": "Vdramon_Black_Adult",
     "families": [
-        "unknown"
+        "dragon"
     ],
     "attributes": [
-        "neutral"
+        "weapon"
     ]
 },
 {
@@ -2248,10 +2248,10 @@
     "stage": "adult",
     "imgName": "Wizarmon_Adult",
     "families": [
-        "unknown"
+        "humanoid"
     ],
     "attributes": [
-        "neutral"
+        "mystic"
     ]
 },
 {
@@ -2259,10 +2259,10 @@
     "stage": "adult",
     "imgName": "Wizarmon_X_Adult",
     "families": [
-        "unknown"
+        "humanoid"
     ],
     "attributes": [
-        "neutral"
+        "mystic"
     ]
 },
 {
@@ -2270,10 +2270,10 @@
     "stage": "adult",
     "imgName": "Woodmon_Adult",
     "families": [
-        "unknown"
+        "humanoid"
     ],
     "attributes": [
-        "neutral"
+        "plant"
     ]
 },
 {
