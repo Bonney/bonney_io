@@ -2281,10 +2281,10 @@
     "stage": "adult",
     "imgName": "XVmon_Adult",
     "families": [
-        "unknown"
+        "weapon", "air"
     ],
     "attributes": [
-        "neutral"
+        "dragon", "humanoid"
     ]
 },
 {
