@@ -1,62 +1,2323 @@
 [
-    {
-        "name" : "Renamon",
-        "stage" : "child",
-        "imgName" : "Renamon_Child",
-        "families" : [
-          "beast",
-          "humanoid"
-        ],
-        "attributes" : [
-          "mystic"
-        ]
-      },
-    {
-        "name" : "Terriermon",
-        "stage" : "child",
-        "imgName" : "Terriermon_Child",
-        "families" : [
-          "beast"
-        ],
-        "attributes" : [
-          "air",
-          "ice"
-        ]
-      },
-      {
-        "name" : "Lopmon",
-        "stage" : "child",
-        "imgName" : "Lopmon_Child",
-        "families" : [
-          "beast"
-        ],
-        "attributes" : [
-          "air",
-          "ice"
-        ]
-      },
-      {
-        "name" : "Penmon",
-        "stage" : "child",
-        "imgName" : "Penmon_Child",
-        "families" : [
-          "avian"
-        ],
-        "attributes" : [
-          "ice",
-          "water"
-        ]
-      },
-      {
-        "name" : "Muchomon",
-        "stage" : "child",
-        "imgName" : "Muchomon_Child",
-        "families" : [
-          "avian"
-        ],
-        "attributes" : [
-          "fire",
-          "water"
-        ]
-      }
+{
+    "name": "Agumon",
+    "stage": "child",
+    "imgName": "Agumon_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Agumon 2006",
+    "stage": "child",
+    "imgName": "Agumon_2006_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Agumon Black",
+    "stage": "child",
+    "imgName": "Agumon_Black_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire", "dark"
+    ]
+},
+{
+    "name": "Agumon Black X",
+    "stage": "child",
+    "imgName": "Agumon_Black_X_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire", "dark"
+    ]
+},
+{
+    "name": "Agumon X",
+    "stage": "child",
+    "imgName": "Agumon_X_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire", "earth"
+    ]
+},
+{
+    "name": "Algomon Child",
+    "stage": "child",
+    "imgName": "Algomon_Child_Child",
+    "families": [
+        "insect"
+    ],
+    "attributes": [
+        "dark"
+    ]
+},
+{
+    "name": "Alraumon",
+    "stage": "child",
+    "imgName": "Alraumon_Child",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "plant", "dark"
+    ]
+},
+{
+    "name": "Bakumon",
+    "stage": "child",
+    "imgName": "Bakumon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "holy", "mystic"
+    ]
+},
+{
+    "name": "Bearmon",
+    "stage": "child",
+    "imgName": "Bearmon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "weapon"
+    ]
+},
+{
+    "name": "BlackGuilmon",
+    "stage": "child",
+    "imgName": "BlackGuilmon_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Candmon",
+    "stage": "child",
+    "imgName": "Candmon_Child",
+    "families": [
+        "puppet"
+    ],
+    "attributes": [
+        "fire", "mystic"
+    ]
+},
+{
+    "name": "ClearAgumon",
+    "stage": "child",
+    "imgName": "ClearAgumon_Child",
+    "families": [
+        "puppet"
+    ],
+    "attributes": [
+        "fire", "mystic"
+    ]
+},
+{
+    "name": "Coronamon",
+    "stage": "child",
+    "imgName": "Coronamon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "DORUmon",
+    "stage": "child",
+    "imgName": "DORUmon_Child",
+    "families": [
+        "dragon", "beast"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Dracomon X",
+    "stage": "child",
+    "imgName": "Dracomon_X_Child",
+    "families": [
+        "dragon"
+    ],
+    "attributes": [
+        "earth"
+    ]
+},
+{
+    "name": "Ekakimon",
+    "stage": "child",
+    "imgName": "Ekakimon_Child",
+    "families": [
+        "puppet"
+    ],
+    "attributes": [
+        "plant"
+    ]
+},
+{
+    "name": "Floramon",
+    "stage": "child",
+    "imgName": "Floramon_Child",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "plant"
+    ]
+},
+{
+    "name": "Funbeemon",
+    "stage": "child",
+    "imgName": "Funbeemon_Child",
+    "families": [
+        "insect"
+    ],
+    "attributes": [
+        "air"
+    ]
+},
+{
+    "name": "Gabumon X",
+    "stage": "child",
+    "imgName": "Gabumon_X_Child",
+    "families": [
+        "reptile", "beast"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Gammamon",
+    "stage": "child",
+    "imgName": "Gammamon_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "sound"
+    ]
+},
+{
+    "name": "Ganimon",
+    "stage": "child",
+    "imgName": "Ganimon_Child",
+    "families": [
+        "insect"
+    ],
+    "attributes": [
+        "water"
+    ]
+},
+{
+    "name": "Gaomon",
+    "stage": "child",
+    "imgName": "Gaomon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "weapon"
+    ]
+},
+{
+    "name": "Gazimon",
+    "stage": "child",
+    "imgName": "Gazimon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "weapon"
+    ]
+},
+{
+    "name": "Gazimon X",
+    "stage": "child",
+    "imgName": "Gazimon_X_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "weapon"
+    ]
+},
+{
+    "name": "Ghostmon",
+    "stage": "child",
+    "imgName": "Ghostmon_Child",
+    "families": [
+        "puppet"
+    ],
+    "attributes": [
+        "fire", "mystic"
+    ]
+},
+{
+    "name": "Gizamon",
+    "stage": "child",
+    "imgName": "Gizamon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "water"
+    ]
+},
+{
+    "name": "Gomamon",
+    "stage": "child",
+    "imgName": "Gomamon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "water"
+    ]
+},
+{
+    "name": "Gomamon X",
+    "stage": "child",
+    "imgName": "Gomamon_X_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "water"
+    ]
+},
+{
+    "name": "Gotsumon",
+    "stage": "child",
+    "imgName": "Gotsumon_Child",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "earth"
+    ]
+},
+{
+    "name": "Guilmon",
+    "stage": "child",
+    "imgName": "Guilmon_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Guilmon X",
+    "stage": "child",
+    "imgName": "Guilmon_X_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Hackmon",
+    "stage": "child",
+    "imgName": "Hackmon_Child",
+    "families": [
+        "dragon"
+    ],
+    "attributes": [
+        "weapon"
+    ]
+},
+{
+    "name": "Hagurumon",
+    "stage": "child",
+    "imgName": "Hagurumon_Child",
+    "families": [
+        "puppet"
+    ],
+    "attributes": [
+        "machine"
+    ]
+},
+{
+    "name": "Herissmon",
+    "stage": "child",
+    "imgName": "Herissmon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "electric"
+    ]
+},
+{
+    "name": "Impmon",
+    "stage": "child",
+    "imgName": "Impmon_Child",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "mystic", "dark"
+    ]
+},
+{
+    "name": "Impmon X",
+    "stage": "child",
+    "imgName": "Impmon_X_Child",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "mystic", "dark"
+    ]
+},
+{
+    "name": "Jazamon",
+    "stage": "child",
+    "imgName": "Jazamon_Child",
+    "families": [
+        "dragon", "avian"
+    ],
+    "attributes": [
+        "machine"
+    ]
+},
+{
+    "name": "Junkmon",
+    "stage": "child",
+    "imgName": "Junkmon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "machine"
+    ]
+},
+{
+    "name": "Keramon",
+    "stage": "child",
+    "imgName": "Keramon_Child",
+    "families": [
+        "insect"
+    ],
+    "attributes": [
+        "dark"
+    ]
+},
+{
+    "name": "Keramon X",
+    "stage": "child",
+    "imgName": "Keramon_X_Child",
+    "families": [
+        "insect"
+    ],
+    "attributes": [
+        "dark"
+    ]
+},
+{
+    "name": "Kokuwamon",
+    "stage": "child",
+    "imgName": "Kokuwamon_Child",
+    "families": [
+        "insect"
+    ],
+    "attributes": [
+        "electric", "machine"
+    ]
+},
+{
+    "name": "Kokuwamon X",
+    "stage": "child",
+    "imgName": "Kokuwamon_X_Child",
+    "families": [
+        "insect"
+    ],
+    "attributes": [
+        "electric", "machine"
+    ]
+},
+{
+    "name": "Labramon",
+    "stage": "child",
+    "imgName": "Labramon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "earth"
+    ]
+},
+{
+    "name": "Lalamon",
+    "stage": "child",
+    "imgName": "Lalamon_Child",
+    "families": [
+        "puppet"
+    ],
+    "attributes": [
+        "air", "plant"
+    ]
+},
+{
+    "name": "Lopmon",
+    "stage": "child",
+    "imgName": "Lopmon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "air", "ice"
+    ]
+},
+{
+    "name": "Lopmon X",
+    "stage": "child",
+    "imgName": "Lopmon_X_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "air", "ice"
+    ]
+},
+{
+    "name": "Lucemon",
+    "stage": "child",
+    "imgName": "Lucemon_Child",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "holy"
+    ]
+},
+{
+    "name": "Ludomon",
+    "stage": "child",
+    "imgName": "Ludomon_Child",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "weapon", "machine"
+    ]
+},
+{
+    "name": "Lunamon",
+    "stage": "child",
+    "imgName": "Lunamon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "holy"
+    ]
+},
+{
+    "name": "Meicoomon (Child)",
+    "stage": "child",
+    "imgName": "MeicooChild_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "holy"
+    ]
+},
+{
+    "name": "Morphomon",
+    "stage": "child",
+    "imgName": "Morphomon_Child",
+    "families": [
+        "insect"
+    ],
+    "attributes": [
+        "air"
+    ]
+},
+{
+    "name": "Muchomon",
+    "stage": "child",
+    "imgName": "Muchomon_Child",
+    "families": [
+        "avian"
+    ],
+    "attributes": [
+        "fire", "water"
+    ]
+},
+{
+    "name": "Mushmon",
+    "stage": "child",
+    "imgName": "Mushmon_Child",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "plant"
+    ]
+},
+{
+    "name": "Otamamon",
+    "stage": "child",
+    "imgName": "Otamamon_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "water", "sound"
+    ]
+},
+{
+    "name": "Otamamon Red",
+    "stage": "child",
+    "imgName": "Otamamon_Red_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire", "sound"
+    ]
+},
+{
+    "name": "Otamamon X",
+    "stage": "child",
+    "imgName": "Otamamon_X_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "water", "sound"
+    ]
+},
+{
+    "name": "Palmon",
+    "stage": "child",
+    "imgName": "Palmon_Child",
+    "families": [
+        "reptile", "humanoid"
+    ],
+    "attributes": [
+        "plant"
+    ]
+},
+{
+    "name": "Palmon X",
+    "stage": "child",
+    "imgName": "Palmon_X_Child",
+    "families": [
+        "reptile", "humanoid"
+    ],
+    "attributes": [
+        "plant"
+    ]
+},
+{
+    "name": "Penmon",
+    "stage": "child",
+    "imgName": "Penmon_Child",
+    "families": [
+        "avian"
+    ],
+    "attributes": [
+        "water", "ice"
+    ]
+},
+{
+    "name": "Phascomon",
+    "stage": "child",
+    "imgName": "Phascomon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "dark"
+    ]
+},
+{
+    "name": "PicoDevimon",
+    "stage": "child",
+    "imgName": "PicoDevimon_Child",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "air", "dark"
+    ]
+},
+{
+    "name": "Piyomon",
+    "stage": "child",
+    "imgName": "Piyomon_Child",
+    "families": [
+        "avian"
+    ],
+    "attributes": [
+        "air"
+    ]
+},
+{
+    "name": "Plotmon",
+    "stage": "child",
+    "imgName": "Plotmon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "holy"
+    ]
+},
+{
+    "name": "Plotmon X",
+    "stage": "child",
+    "imgName": "Plotmon_X_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "holy"
+    ]
+},
+{
+    "name": "Renamon",
+    "stage": "child",
+    "imgName": "Renamon_Child",
+    "families": [
+        "humanoid", "beast"
+    ],
+    "attributes": [
+        "mystic"
+    ]
+},
+{
+    "name": "Renamon X",
+    "stage": "child",
+    "imgName": "Renamon_X_Child",
+    "families": [
+        "humanoid", "beast"
+    ],
+    "attributes": [
+        "mystic"
+    ]
+},
+{
+    "name": "Ryudamon",
+    "stage": "child",
+    "imgName": "Ryudamon_Child",
+    "families": [
+        "dragon"
+    ],
+    "attributes": [
+        "weapon"
+    ]
+},
+{
+    "name": "Sangomon",
+    "stage": "child",
+    "imgName": "Sangomon_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "water"
+    ]
+},
+{
+    "name": "Shakomon",
+    "stage": "child",
+    "imgName": "Shakomon_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "water"
+    ]
+},
+{
+    "name": "Shakomon X",
+    "stage": "child",
+    "imgName": "Shakomon_X_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "water"
+    ]
+},
+{
+    "name": "Solarmon",
+    "stage": "child",
+    "imgName": "Solarmon_Child",
+    "families": [
+        "puppet"
+    ],
+    "attributes": [
+        "fire", "machine"
+    ]
+},
+{
+    "name": "Sunarizamon",
+    "stage": "child",
+    "imgName": "Sunarizamon_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "earth"
+    ]
+},
+{
+    "name": "Swimmon",
+    "stage": "child",
+    "imgName": "Swimmon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "water"
+    ]
+},
+{
+    "name": "Tentomon",
+    "stage": "child",
+    "imgName": "Tentomon_Child",
+    "families": [
+        "insect"
+    ],
+    "attributes": [
+        "electric", "machine"
+    ]
+},
+{
+    "name": "Terriermon",
+    "stage": "child",
+    "imgName": "Terriermon_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "air", "weapon"
+    ]
+},
+{
+    "name": "Terriermon X",
+    "stage": "child",
+    "imgName": "Terriermon_X_Child",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "air", "weapon"
+    ]
+},
+{
+    "name": "Tinkermon",
+    "stage": "child",
+    "imgName": "Tinkermon_Child",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "air", "holy"
+    ]
+},
+{
+    "name": "ToyAgumon",
+    "stage": "child",
+    "imgName": "ToyAgumon_Child",
+    "families": [
+        "puppet"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "ToyAgumon Black",
+    "stage": "child",
+    "imgName": "ToyAgumon_Black_Child",
+    "families": [
+        "puppet"
+    ],
+    "attributes": [
+        "fire", "dark"
+    ]
+},
+{
+    "name": "Vmon",
+    "stage": "child",
+    "imgName": "Vmon_Child",
+    "families": [
+        "dragon"
+    ],
+    "attributes": [
+        "weapon"
+    ]
+},
+{
+    "name": "Vorvomon",
+    "stage": "child",
+    "imgName": "Vorvomon_Child",
+    "families": [
+        "dragon", "avian"
+    ],
+    "attributes": [
+        "fire", "earth"
+    ]
+},
+{
+    "name": "YukiAgumon",
+    "stage": "child",
+    "imgName": "YukiAgumon_Child",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "ice"
+    ]
+},
+{
+    "name": "Zenimon",
+    "stage": "child",
+    "imgName": "Zenimon_Child",
+    "families": [
+        "puppet"
+    ],
+    "attributes": [
+        "machine"
+    ]
+},
+{
+    "name": "Airdramon",
+    "stage": "adult",
+    "imgName": "Airdramon_Adult",
+    "families": [
+        "dragon"
+    ],
+    "attributes": [
+        "air"
+    ]
+},
+{
+    "name": "Algomon Adult",
+    "stage": "adult",
+    "imgName": "Algomon_Adult_Adult",
+    "families": [
+        "insect"
+    ],
+    "attributes": [
+        "dark"
+    ]
+},
+{
+    "name": "Allomon X",
+    "stage": "adult",
+    "imgName": "Allomon_X_Adult",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Angemon",
+    "stage": "adult",
+    "imgName": "Angemon_Adult",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "holy"
+    ]
+},
+{
+    "name": "Baboongamon",
+    "stage": "adult",
+    "imgName": "Baboongamon_Adult",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "earth"
+    ]
+},
+{
+    "name": "Bakemon",
+    "stage": "adult",
+    "imgName": "Bakemon_Adult",
+    "families": [
+        "puppet"
+    ],
+    "attributes": [
+        "dark"
+    ]
+},
+{
+    "name": "Birdramon",
+    "stage": "adult",
+    "imgName": "Birdramon_Adult",
+    "families": [
+        "dragon", "avian"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "BlackGalgomon",
+    "stage": "adult",
+    "imgName": "BlackGalgomon_Adult",
+    "families": [
+        "humanoid", "beast"
+    ],
+    "attributes": [
+        "air", "weapon"
+    ]
+},
+{
+    "name": "BlackGaogamon",
+    "stage": "adult",
+    "imgName": "BlackGaogamon_Adult",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "air", "weapon"
+    ]
+},
+{
+    "name": "BlackGrowmon",
+    "stage": "adult",
+    "imgName": "BlackGrowmon_Adult",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "BlackTailmon",
+    "stage": "adult",
+    "imgName": "BlackTailmon_Adult",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "dark"
+    ]
+},
+{
+    "name": "Clockmon",
+    "stage": "adult",
+    "imgName": "Clockmon_Adult",
+    "families": [
+        "humanoid", "puppet"
+    ],
+    "attributes": [
+        "machine"
+    ]
+},
+{
+    "name": "Coelamon",
+    "stage": "adult",
+    "imgName": "Coelamon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "water", "machine"
+    ]
+},
+{
+    "name": "Damemon",
+    "stage": "adult",
+    "imgName": "Damemon_Adult",
+    "families": [
+        "puppet"
+    ],
+    "attributes": [
+        "machine"
+    ]
+},
+{
+    "name": "DarkTyranomon X",
+    "stage": "adult",
+    "imgName": "DarkTyranomon_X_Adult",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire", "dark"
+    ]
+},
+{
+    "name": "DeathXDORUgamon",
+    "stage": "adult",
+    "imgName": "DeathXDORUgamon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Devimon",
+    "stage": "adult",
+    "imgName": "Devimon_Adult",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "dark"
+    ]
+},
+{
+    "name": "Dobermon",
+    "stage": "adult",
+    "imgName": "Dobermon_Adult",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "dark"
+    ]
+},
+{
+    "name": "Dokugumon",
+    "stage": "adult",
+    "imgName": "Dokugumon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "DORUgamon",
+    "stage": "adult",
+    "imgName": "DORUgamon_Adult",
+    "families": [
+        "dragon", "beast"
+    ],
+    "attributes": [
+        "air"
+    ]
+},
+{
+    "name": "Drimogemon",
+    "stage": "adult",
+    "imgName": "Drimogemon_Adult",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "earth"
+    ]
+},
+{
+    "name": "Ebidramon",
+    "stage": "adult",
+    "imgName": "Ebidramon_Adult",
+    "families": [
+        "dragon", "insect"
+    ],
+    "attributes": [
+        "water"
+    ]
+},
+{
+    "name": "Filmon",
+    "stage": "adult",
+    "imgName": "Filmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Firamon",
+    "stage": "adult",
+    "imgName": "Firamon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Fugamon",
+    "stage": "adult",
+    "imgName": "Fugamon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Galgomon",
+    "stage": "adult",
+    "imgName": "Galgomon_Adult",
+    "families": [
+        "humanoid", "beast"
+    ],
+    "attributes": [
+        "air", "weapon"
+    ]
+},
+{
+    "name": "Gaogamon",
+    "stage": "adult",
+    "imgName": "Gaogamon_Adult",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "air", "weapon"
+    ]
+},
+{
+    "name": "Garurumon",
+    "stage": "adult",
+    "imgName": "Garurumon_Adult",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "ice"
+    ]
+},
+{
+    "name": "Garurumon Black",
+    "stage": "adult",
+    "imgName": "Garurumon_Black_Adult",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "ice", "dark"
+    ]
+},
+{
+    "name": "Gekomon",
+    "stage": "adult",
+    "imgName": "Gekomon_Adult",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "water", "sound"
+    ]
+},
+{
+    "name": "GeoGreymon",
+    "stage": "adult",
+    "imgName": "GeoGreymon_Adult",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire", "earth"
+    ]
+},
+{
+    "name": "Geremon",
+    "stage": "adult",
+    "imgName": "Geremon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Gesomon",
+    "stage": "adult",
+    "imgName": "Gesomon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Ginryumon",
+    "stage": "adult",
+    "imgName": "Ginryumon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Gokimon",
+    "stage": "adult",
+    "imgName": "Gokimon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "GoldNumemon",
+    "stage": "adult",
+    "imgName": "GoldNumemon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Greymon 2010",
+    "stage": "adult",
+    "imgName": "Greymon_2010_Adult",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Greymon",
+    "stage": "adult",
+    "imgName": "Greymon_Adult",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Greymon Blue",
+    "stage": "adult",
+    "imgName": "Greymon_Blue_Adult",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Greymon X",
+    "stage": "adult",
+    "imgName": "Greymon_X_Adult",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Growmon",
+    "stage": "adult",
+    "imgName": "Growmon_Adult",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Growmon Orange",
+    "stage": "adult",
+    "imgName": "Growmon_Orange_Adult",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Growmon X",
+    "stage": "adult",
+    "imgName": "Growmon_X_Adult",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Gryzmon",
+    "stage": "adult",
+    "imgName": "Gryzmon_Adult",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "weapon"
+    ]
+},
+{
+    "name": "Guardromon",
+    "stage": "adult",
+    "imgName": "Guardromon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "machine"
+    ]
+},
+{
+    "name": "Guardromon Gold",
+    "stage": "adult",
+    "imgName": "Guardromon_Gold_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "machine"
+    ]
+},
+{
+    "name": "Gururumon",
+    "stage": "adult",
+    "imgName": "Gururumon_Adult",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "ice", "mystic"
+    ]
+},
+{
+    "name": "Hanumon",
+    "stage": "adult",
+    "imgName": "Hanumon_Adult",
+    "families": [
+        "humanoid", "beast"
+    ],
+    "attributes": [
+        "weapon"
+    ]
+},
+{
+    "name": "Hookmon",
+    "stage": "adult",
+    "imgName": "Hookmon_Adult",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "water", "weapon"
+    ]
+},
+{
+    "name": "Hyougamon",
+    "stage": "adult",
+    "imgName": "Hyougamon_Adult",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "ice", "weapon"
+    ]
+},
+{
+    "name": "IceDevimon",
+    "stage": "adult",
+    "imgName": "IceDevimon_Adult",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "ice", "dark"
+    ]
+},
+{
+    "name": "Icemon",
+    "stage": "adult",
+    "imgName": "Icemon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Igamon",
+    "stage": "adult",
+    "imgName": "Igamon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Ikkakumon",
+    "stage": "adult",
+    "imgName": "Ikkakumon_Adult",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "water"
+    ]
+},
+{
+    "name": "Jazardmon",
+    "stage": "adult",
+    "imgName": "Jazardmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Kabuterimon",
+    "stage": "adult",
+    "imgName": "Kabuterimon_Adult",
+    "families": [
+        "insect"
+    ],
+    "attributes": [
+        "air", "electric"
+    ]
+},
+{
+    "name": "KaratsukiNumemon",
+    "stage": "adult",
+    "imgName": "KaratsukiNumemon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Kiwimon",
+    "stage": "adult",
+    "imgName": "Kiwimon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Kougamon",
+    "stage": "adult",
+    "imgName": "Kougamon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Kuwagamon",
+    "stage": "adult",
+    "imgName": "Kuwagamon_Adult",
+    "families": [
+        "insect"
+    ],
+    "attributes": [
+        "air"
+    ]
+},
+{
+    "name": "Kuwagamon X",
+    "stage": "adult",
+    "imgName": "Kuwagamon_X_Adult",
+    "families": [
+        "insect"
+    ],
+    "attributes": [
+        "air"
+    ]
+},
+{
+    "name": "Kyubimon",
+    "stage": "adult",
+    "imgName": "Kyubimon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Kyubimon Silver",
+    "stage": "adult",
+    "imgName": "Kyubimon_Silver_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Lavorvomon",
+    "stage": "adult",
+    "imgName": "Lavorvomon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Lekismon",
+    "stage": "adult",
+    "imgName": "Lekismon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Leomon X",
+    "stage": "adult",
+    "imgName": "Leomon_X_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MadLeomon",
+    "stage": "adult",
+    "imgName": "MadLeomon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Mantaraymon X",
+    "stage": "adult",
+    "imgName": "Mantaraymon_X_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Mechanorimon",
+    "stage": "adult",
+    "imgName": "Mechanorimon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Meicoomon",
+    "stage": "adult",
+    "imgName": "Meicoomon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Meramon",
+    "stage": "adult",
+    "imgName": "Meramon_Adult",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Meramon X",
+    "stage": "adult",
+    "imgName": "Meramon_X_Adult",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Mikemon",
+    "stage": "adult",
+    "imgName": "Mikemon_Adult",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "weapon"
+    ]
+},
+{
+    "name": "Monochromon",
+    "stage": "adult",
+    "imgName": "Monochromon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MoriShellmon",
+    "stage": "adult",
+    "imgName": "MoriShellmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Nefertimon X",
+    "stage": "adult",
+    "imgName": "Nefertimon_X_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "NiseDrimogemon",
+    "stage": "adult",
+    "imgName": "NiseDrimogemon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Numemon",
+    "stage": "adult",
+    "imgName": "Numemon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Numemon X",
+    "stage": "adult",
+    "imgName": "Numemon_X_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Ogremon",
+    "stage": "adult",
+    "imgName": "Ogremon_Adult",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "earth", "weapon"
+    ]
+},
+{
+    "name": "Ogremon X",
+    "stage": "adult",
+    "imgName": "Ogremon_X_Adult",
+    "families": [
+        "humanoid"
+    ],
+    "attributes": [
+        "earth", "weapon"
+    ]
+},
+{
+    "name": "Omekamon",
+    "stage": "adult",
+    "imgName": "Omekamon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Paledramon",
+    "stage": "adult",
+    "imgName": "Paledramon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Parasaurmon",
+    "stage": "adult",
+    "imgName": "Parasaurmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Pegasmon X",
+    "stage": "adult",
+    "imgName": "Pegasmon_X_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Pidmon",
+    "stage": "adult",
+    "imgName": "Pidmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Porcupamon",
+    "stage": "adult",
+    "imgName": "Porcupamon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Pteranomon X",
+    "stage": "adult",
+    "imgName": "Pteranomon_X_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "RedVdramon",
+    "stage": "adult",
+    "imgName": "RedVdramon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "RedVegimon",
+    "stage": "adult",
+    "imgName": "RedVegimon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Reppamon",
+    "stage": "adult",
+    "imgName": "Reppamon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Rhinomon X",
+    "stage": "adult",
+    "imgName": "Rhinomon_X_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Rukamon",
+    "stage": "adult",
+    "imgName": "Rukamon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Saberdramon",
+    "stage": "adult",
+    "imgName": "Saberdramon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "SandYanmamon",
+    "stage": "adult",
+    "imgName": "SandYanmamon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Sangloupmon",
+    "stage": "adult",
+    "imgName": "Sangloupmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Seadramon X",
+    "stage": "adult",
+    "imgName": "Seadramon_X_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Shellmon",
+    "stage": "adult",
+    "imgName": "Shellmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Siesamon X",
+    "stage": "adult",
+    "imgName": "Siesamon_X_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Sorcerymon",
+    "stage": "adult",
+    "imgName": "Sorcerymon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Soulmon",
+    "stage": "adult",
+    "imgName": "Soulmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Starmon",
+    "stage": "adult",
+    "imgName": "Starmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Sunflowmon",
+    "stage": "adult",
+    "imgName": "Sunflowmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Tailmon",
+    "stage": "adult",
+    "imgName": "Tailmon_Adult",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "holy"
+    ]
+},
+{
+    "name": "Tailmon X",
+    "stage": "adult",
+    "imgName": "Tailmon_X_Adult",
+    "families": [
+        "beast"
+    ],
+    "attributes": [
+        "holy"
+    ]
+},
+{
+    "name": "Tankmon",
+    "stage": "adult",
+    "imgName": "Tankmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Targetmon",
+    "stage": "adult",
+    "imgName": "Targetmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Thunderballmon",
+    "stage": "adult",
+    "imgName": "Thunderballmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "TiaLudomon",
+    "stage": "adult",
+    "imgName": "TiaLudomon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Tobiumon",
+    "stage": "adult",
+    "imgName": "Tobiumon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Tobucatmon",
+    "stage": "adult",
+    "imgName": "Tobucatmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Togemon",
+    "stage": "adult",
+    "imgName": "Togemon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Togemon X",
+    "stage": "adult",
+    "imgName": "Togemon_X_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Tortamon",
+    "stage": "adult",
+    "imgName": "Tortamon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Troopmon",
+    "stage": "adult",
+    "imgName": "Troopmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Turuiemon",
+    "stage": "adult",
+    "imgName": "Turuiemon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Tylomon X",
+    "stage": "adult",
+    "imgName": "Tylomon_X_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Tyrannomon",
+    "stage": "adult",
+    "imgName": "Tyrannomon_Adult",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Tyrannomon X",
+    "stage": "adult",
+    "imgName": "Tyrannomon_X_Adult",
+    "families": [
+        "reptile"
+    ],
+    "attributes": [
+        "fire"
+    ]
+},
+{
+    "name": "Vdramon",
+    "stage": "adult",
+    "imgName": "Vdramon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Vdramon Black",
+    "stage": "adult",
+    "imgName": "Vdramon_Black_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Wizarmon",
+    "stage": "adult",
+    "imgName": "Wizarmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Wizarmon X",
+    "stage": "adult",
+    "imgName": "Wizarmon_X_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Woodmon",
+    "stage": "adult",
+    "imgName": "Woodmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "XVmon",
+    "stage": "adult",
+    "imgName": "XVmon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "XVmon Black",
+    "stage": "adult",
+    "imgName": "XVmon_Black_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Yanmamon",
+    "stage": "adult",
+    "imgName": "Yanmamon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Youkomon",
+    "stage": "adult",
+    "imgName": "Youkomon_Adult",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+}
 ]
