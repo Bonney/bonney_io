@@ -1720,10 +1720,10 @@
     "stage": "adult",
     "imgName": "Monochromon_Adult",
     "families": [
-        "unknown"
+        "reptile"
     ],
     "attributes": [
-        "neutral"
+        "earth"
     ]
 },
 {
@@ -1742,10 +1742,10 @@
     "stage": "adult",
     "imgName": "Nefertimon_X_Adult",
     "families": [
-        "unknown"
+        "beast"
     ],
     "attributes": [
-        "neutral"
+        "holy"
     ]
 },
 {
@@ -1841,10 +1841,10 @@
     "stage": "adult",
     "imgName": "Pegasmon_X_Adult",
     "families": [
-        "unknown"
+        "beast"
     ],
     "attributes": [
-        "neutral"
+        "holy", "air"
     ]
 },
 {
@@ -1885,10 +1885,10 @@
     "stage": "adult",
     "imgName": "RedVdramon_Adult",
     "families": [
-        "unknown"
+        "dragon"
     ],
     "attributes": [
-        "neutral"
+        "fire", "weapon"
     ]
 },
 {
