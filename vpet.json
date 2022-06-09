@@ -2006,10 +2006,10 @@
     "stage": "adult",
     "imgName": "Sorcerymon_Adult",
     "families": [
-        "unknown"
+        "humanoid"
     ],
     "attributes": [
-        "neutral"
+        "mystic", "ice"
     ]
 },
 {
@@ -2017,10 +2017,10 @@
     "stage": "adult",
     "imgName": "Soulmon_Adult",
     "families": [
-        "unknown"
+        "puppet"
     ],
     "attributes": [
-        "neutral"
+        "dark"
     ]
 },
 {
@@ -2251,7 +2251,7 @@
         "humanoid"
     ],
     "attributes": [
-        "mystic"
+        "mystic", "dark"
     ]
 },
 {
@@ -2262,7 +2262,7 @@
         "humanoid"
     ],
     "attributes": [
-        "mystic"
+        "mystic", "dark"
     ]
 },
 {
