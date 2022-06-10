@@ -2039,10 +2039,10 @@
     "stage": "adult",
     "imgName": "Sunflowmon_Adult",
     "families": [
-        "unknown"
+        "humanoid", "puppet"
     ],
     "attributes": [
-        "neutral"
+        "plant", "air"
     ]
 },
 {
