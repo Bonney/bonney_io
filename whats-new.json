@@ -12,5 +12,15 @@
                 "text": "This example is line 2."
             }
         ]
+    },
+    {
+        "index": 0.0,
+        "title": "Index Zero!",
+        "details": [
+            {
+                "symbol": "xmark",
+                "text": "You should never see this!"
+            }
+        ]
     }
 ]
