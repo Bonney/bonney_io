@@ -1,0 +1,16 @@
+[
+    {
+        "date": "2022-06-10",
+        "title": "Example Title",
+        "details": [
+            {
+                "symbol": "star.fill",
+                "text": "Example item for line 1."
+            },
+            {
+                "symbol": "circle.fill",
+                "text": "This example is line 2."
+            }
+        ]
+    }
+]
