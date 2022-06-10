@@ -917,7 +917,7 @@
     "stage": "adult",
     "imgName": "Airdramon_Adult",
     "families": [
-        "dragon"
+        "dragon", "reptile"
     ],
     "attributes": [
         "air"
@@ -1973,10 +1973,10 @@
     "stage": "adult",
     "imgName": "Seadramon_X_Adult",
     "families": [
-        "unknown"
+        "dragon", "reptile"
     ],
     "attributes": [
-        "neutral"
+        "water"
     ]
 },
 {
