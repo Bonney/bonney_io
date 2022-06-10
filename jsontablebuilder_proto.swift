@@ -32,6 +32,33 @@ struct JSONTableViewerRow: View {
     }
 
     var body: some View {
+        // Name
+        TextField(text: $model.name)
+
+        // Image
+        TextField(text: $model.imgName)
+
+        // Stage
+        Picker(selection: $model.stage) {
+            ForEach(MBMonsterStage.allCases) { stage in
+                Text(stage.name.captialized)
+                    .tag(stage)
+            }
+        }
+        .pickerStyle(.inline)
+
+        // Families
+        LazyHStack {
+            ForEach(MBMonsterFamily.allCases) { family in
+                Button(family.name) {
+                    handlePress(for: family)
+                }
+                .buttonStyle(model.families.contains(family) ? .borderedProminent : .bordered)
+            }
+        }
+        .tint(.green)
+
+        // Attributes
         LazyHStack {
             ForEach(MBMonsterAttribute.allCases) { attribute in
                 Button(attribute.name) {
@@ -40,6 +67,7 @@ struct JSONTableViewerRow: View {
                 .buttonStyle(model.attributes.contains(attribute) ? .borderedProminent : .bordered)
             }
         }
+        .tint(.purple)
     }
 
     func transformJSONtoModel() {
@@ -62,6 +90,14 @@ struct JSONTableViewerRow: View {
             attributes.removeAll { $0 == attribute }
         } else {
             attributes.append(attribute)
+        }
+    }
+
+    func handlePress(for family: MBMonsterFamily) {
+        if families.contains(family) {
+            families.removeAll { $0 == family }
+        } else {
+            families.append(family)
         }
     }
 
