@@ -1,4 +1,15 @@
 [
+    {
+        "name": "AAAmon",
+        "stage": "child",
+        "imgName": "Agumon_Child",
+        "families": [
+            "beast"
+        ],
+        "attributes": [
+            "sound"
+        ]
+    },
 {
     "name": "Agumon",
     "stage": "child",
