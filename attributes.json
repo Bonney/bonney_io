@@ -1,7 +1,80 @@
 [
     {
+        "id": 0,
+        "rawValue": "fire",
+        "displayName": "Fire",
+        "colorHex": null
+    },
+    {
         "id": 1,
-        "name": "Fire",
+        "rawValue": "water",
+        "displayName": "Water",
+        "colorHex": null
+    },
+    {
+        "id": 2,
+        "rawValue": "air",
+        "displayName": "Air",
+        "colorHex": null
+    },
+    {
+        "id": 3,
+        "rawValue": "ice",
+        "displayName": "Ice",
+        "colorHex": null
+    },
+    {
+        "id": 4,
+        "rawValue": "plant",
+        "displayName": "Nature",
+        "colorHex": null
+    },
+    {
+        "id": 5,
+        "rawValue": "earth",
+        "displayName": "Earth",
+        "colorHex": null
+    },
+    {
+        "id": 6,
+        "rawValue": "electric",
+        "displayName": "Electric",
+        "colorHex": null
+    },
+    {
+        "id": 7,
+        "rawValue": "holy",
+        "displayName": "Holy",
+        "colorHex": null
+    },
+    {
+        "id": 8,
+        "rawValue": "mystic",
+        "displayName": "Mystic",
+        "colorHex": null
+    },
+    {
+        "id": 9,
+        "rawValue": "dark",
+        "displayName": "Dark",
+        "colorHex": null
+    },
+    {
+        "id": 10,
+        "rawValue": "weapon",
+        "displayName": "Combat",
+        "colorHex": null
+    },
+    {
+        "id": 11,
+        "rawValue": "machine",
+        "displayName": "Machine",
+        "colorHex": null
+    },
+    {
+        "id": 12,
+        "rawValue": "sound",
+        "displayName": "Sound",
         "colorHex": null
     }
 ]
