@@ -5398,5 +5398,126 @@
     "attributes": [
         "neutral"
     ]
+},
+{
+    "name": "Beowolfmon",
+    "stage": "armor",
+    "imgName": "Beowolfmon_ArmorHybrid",
+    "families": [
+            "unknown"
+        ],
+        "attributes": [
+            "neutral"
+        ]
+},
+{
+    "name": "Duskmon",
+    "stage": "armor",
+    "imgName": "Duskmon_ArmorHybrid",
+    "families": [
+            "unknown"
+        ],
+        "attributes": [
+            "neutral"
+        ]
+},
+{
+    "name": "GoldVdramon",
+    "stage": "armor",
+    "imgName": "GoldVdramon_ArmorHybrid",
+    "families": [
+            "unknown"
+        ],
+        "attributes": [
+            "neutral"
+        ]
+},
+{
+    "name": "KaiserGreymon",
+    "stage": "armor",
+    "imgName": "KaiserGreymon_ArmorHybrid",
+    "families": [
+            "unknown"
+        ],
+        "attributes": [
+            "neutral"
+        ]
+},
+{
+    "name": "KaiserLeomon",
+    "stage": "armor",
+    "imgName": "KaiserLeomon_ArmorHybrid",
+    "families": [
+            "unknown"
+        ],
+        "attributes": [
+            "neutral"
+        ]
+},
+{
+    "name": "Manbomon",
+    "stage": "armor",
+    "imgName": "Manbomon_ArmorHybrid",
+    "families": [
+            "unknown"
+        ],
+        "attributes": [
+            "neutral"
+        ]
+},
+{
+    "name": "Raihimon",
+    "stage": "armor",
+    "imgName": "Raihimon_ArmorHybrid",
+    "families": [
+            "unknown"
+        ],
+        "attributes": [
+            "neutral"
+        ]
+},
+{
+    "name": "Rapidmon Armor",
+    "stage": "armor",
+    "imgName": "Rapidmon_Armor_ArmorHybrid",
+    "families": [
+            "unknown"
+        ],
+        "attributes": [
+            "neutral"
+        ]
+},
+{
+    "name": "Shadramon",
+    "stage": "armor",
+    "imgName": "Shadramon_ArmorHybrid",
+    "families": [
+            "unknown"
+        ],
+        "attributes": [
+            "neutral"
+        ]
+},
+{
+    "name": "Submarimon",
+    "stage": "armor",
+    "imgName": "Submarimon_ArmorHybrid",
+    "families": [
+            "unknown"
+        ],
+        "attributes": [
+            "neutral"
+        ]
+},
+{
+    "name": "Velgrmon",
+    "stage": "Velgrmon_ArmorHybridarmor",
+    "imgName": "",
+    "families": [
+            "unknown"
+        ],
+        "attributes": [
+            "neutral"
+        ]
 }
 ]
