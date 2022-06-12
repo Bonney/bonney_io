@@ -2330,5 +2330,1402 @@
     "attributes": [
         "dark"
     ]
+},
+{
+    "name": "AeroVdramon",
+    "stage": "perfect",
+    "imgName": "AeroVdramon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Andiramon Data",
+    "stage": "perfect",
+    "imgName": "Andiramon_Data_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Andiramon Virus",
+    "stage": "perfect",
+    "imgName": "Andiramon_Virus_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Angewomon",
+    "stage": "perfect",
+    "imgName": "Angewomon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Angewomon X",
+    "stage": "perfect",
+    "imgName": "Angewomon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Anomalocarimon",
+    "stage": "perfect",
+    "imgName": "Anomalocarimon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Anomalocarimon X",
+    "stage": "perfect",
+    "imgName": "Anomalocarimon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Archnemon",
+    "stage": "perfect",
+    "imgName": "Archnemon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Astamon",
+    "stage": "perfect",
+    "imgName": "Astamon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Asuramon",
+    "stage": "perfect",
+    "imgName": "Asuramon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "AtlurKabuterimon Blue",
+    "stage": "perfect",
+    "imgName": "AtlurKabuterimon_Blue_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "AtlurKabuterimon Red",
+    "stage": "perfect",
+    "imgName": "AtlurKabuterimon_Red_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Baalmon",
+    "stage": "perfect",
+    "imgName": "Baalmon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BigMamemon",
+    "stage": "perfect",
+    "imgName": "BigMamemon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BlackKingNumemon",
+    "stage": "perfect",
+    "imgName": "BlackKingNumemon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BlackMachGaogamon",
+    "stage": "perfect",
+    "imgName": "BlackMachGaogamon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BlackMegaloGrowmon",
+    "stage": "perfect",
+    "imgName": "BlackMegaloGrowmon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BlackRapidmon",
+    "stage": "perfect",
+    "imgName": "BlackRapidmon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Blossomon",
+    "stage": "perfect",
+    "imgName": "Blossomon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BlueMeramon",
+    "stage": "perfect",
+    "imgName": "BlueMeramon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Cannonbeemon",
+    "stage": "perfect",
+    "imgName": "Cannonbeemon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "CatchMamemon",
+    "stage": "perfect",
+    "imgName": "CatchMamemon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Cerberumon X",
+    "stage": "perfect",
+    "imgName": "Cerberumon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "ChoHakkaimon",
+    "stage": "perfect",
+    "imgName": "ChoHakkaimon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Crescemon",
+    "stage": "perfect",
+    "imgName": "Crescemon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "CrysPaledramon",
+    "stage": "perfect",
+    "imgName": "CrysPaledramon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Cyberdramon",
+    "stage": "perfect",
+    "imgName": "Cyberdramon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Cyberdramon X",
+    "stage": "perfect",
+    "imgName": "Cyberdramon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Dagomon",
+    "stage": "perfect",
+    "imgName": "Dagomon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "DarkKnightmon",
+    "stage": "perfect",
+    "imgName": "DarkKnightmon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "DarkSuperstarmon",
+    "stage": "perfect",
+    "imgName": "DarkSuperstarmon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "DeathMeramon",
+    "stage": "perfect",
+    "imgName": "DeathMeramon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Delumon",
+    "stage": "perfect",
+    "imgName": "Delumon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Digitamamon",
+    "stage": "perfect",
+    "imgName": "Digitamamon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "DORUguremon",
+    "stage": "perfect",
+    "imgName": "DORUguremon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Duramon",
+    "stage": "perfect",
+    "imgName": "Duramon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Entmon",
+    "stage": "perfect",
+    "imgName": "Entmon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Flaremon",
+    "stage": "perfect",
+    "imgName": "Flaremon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Garudamon",
+    "stage": "perfect",
+    "imgName": "Garudamon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Garudamon X",
+    "stage": "perfect",
+    "imgName": "Garudamon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Gerbemon",
+    "stage": "perfect",
+    "imgName": "Gerbemon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Gigadramon",
+    "stage": "perfect",
+    "imgName": "Gigadramon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Giromon",
+    "stage": "perfect",
+    "imgName": "Giromon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Gogmamon",
+    "stage": "perfect",
+    "imgName": "Gogmamon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Grademon",
+    "stage": "perfect",
+    "imgName": "Grademon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Gusokumon",
+    "stage": "perfect",
+    "imgName": "Gusokumon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Hangyomon",
+    "stage": "perfect",
+    "imgName": "Hangyomon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Hisyaryumon",
+    "stage": "perfect",
+    "imgName": "Hisyaryumon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "HolyAngemon",
+    "stage": "perfect",
+    "imgName": "HolyAngemon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Insekimon",
+    "stage": "perfect",
+    "imgName": "Insekimon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Jazarichmon",
+    "stage": "perfect",
+    "imgName": "Jazarichmon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Jyagamon",
+    "stage": "perfect",
+    "imgName": "Jyagamon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Jyureimon",
+    "stage": "perfect",
+    "imgName": "Jyureimon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Knightmon",
+    "stage": "perfect",
+    "imgName": "Knightmon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "LadyDevimon",
+    "stage": "perfect",
+    "imgName": "LadyDevimon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "LadyDevimon X",
+    "stage": "perfect",
+    "imgName": "LadyDevimon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Lavogaritamon",
+    "stage": "perfect",
+    "imgName": "Lavogaritamon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Lilamon",
+    "stage": "perfect",
+    "imgName": "Lilamon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Lilimon",
+    "stage": "perfect",
+    "imgName": "Lilimon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Lilimon X",
+    "stage": "perfect",
+    "imgName": "Lilimon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Lucemon Falldown",
+    "stage": "perfect",
+    "imgName": "Lucemon_Falldown_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MachGaogamon",
+    "stage": "perfect",
+    "imgName": "MachGaogamon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Mamemon",
+    "stage": "perfect",
+    "imgName": "Mamemon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Mamemon X",
+    "stage": "perfect",
+    "imgName": "Mamemon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Mametyramon",
+    "stage": "perfect",
+    "imgName": "Mametyramon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Mammon",
+    "stage": "perfect",
+    "imgName": "Mammon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Mammon X",
+    "stage": "perfect",
+    "imgName": "Mammon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MarinChimairamon",
+    "stage": "perfect",
+    "imgName": "MarinChimairamon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MarinDevimon",
+    "stage": "perfect",
+    "imgName": "MarinDevimon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Megadramon",
+    "stage": "perfect",
+    "imgName": "Megadramon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MegaloGrowmon Orange",
+    "stage": "perfect",
+    "imgName": "MegaloGrowmon_Orange_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MegaloGrowmon",
+    "stage": "perfect",
+    "imgName": "MegaloGrowmon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MegaloGrowmon X",
+    "stage": "perfect",
+    "imgName": "MegaloGrowmon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MegaSeadramon",
+    "stage": "perfect",
+    "imgName": "MegaSeadramon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MegaSeadramon X",
+    "stage": "perfect",
+    "imgName": "MegaSeadramon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Meicrackmon",
+    "stage": "perfect",
+    "imgName": "Meicrackmon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Meicrackmon Vicious",
+    "stage": "perfect",
+    "imgName": "Meicrackmon_Vicious_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Mephismon",
+    "stage": "perfect",
+    "imgName": "Mephismon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Mephismon X",
+    "stage": "perfect",
+    "imgName": "Mephismon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Mermaimon",
+    "stage": "perfect",
+    "imgName": "Mermaimon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MetalGreymon",
+    "stage": "perfect",
+    "imgName": "MetalGreymon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MetalGreymon Virus",
+    "stage": "perfect",
+    "imgName": "MetalGreymon_Virus_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MetalGreymon Virus X",
+    "stage": "perfect",
+    "imgName": "MetalGreymon_Virus_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MetalGreymon X",
+    "stage": "perfect",
+    "imgName": "MetalGreymon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MetalMamemon",
+    "stage": "perfect",
+    "imgName": "MetalMamemon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MetalMamemon X",
+    "stage": "perfect",
+    "imgName": "MetalMamemon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MetalPhantomon",
+    "stage": "perfect",
+    "imgName": "MetalPhantomon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MetalTyranomon X",
+    "stage": "perfect",
+    "imgName": "MetalTyranomon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Monzaemon",
+    "stage": "perfect",
+    "imgName": "Monzaemon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Monzaemon X",
+    "stage": "perfect",
+    "imgName": "Monzaemon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Nanomon",
+    "stage": "perfect",
+    "imgName": "Nanomon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "NeoDevimon",
+    "stage": "perfect",
+    "imgName": "NeoDevimon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Okuwamon",
+    "stage": "perfect",
+    "imgName": "Okuwamon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Okuwamon X",
+    "stage": "perfect",
+    "imgName": "Okuwamon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "OmegaShoutmon X",
+    "stage": "perfect",
+    "imgName": "OmegaShoutmon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Orochimon",
+    "stage": "perfect",
+    "imgName": "Orochimon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Paildramon",
+    "stage": "perfect",
+    "imgName": "Paildramon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Pandamon",
+    "stage": "perfect",
+    "imgName": "Pandamon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Panjyamon X",
+    "stage": "perfect",
+    "imgName": "Panjyamon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Phantomon",
+    "stage": "perfect",
+    "imgName": "Phantomon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Piccolomon",
+    "stage": "perfect",
+    "imgName": "Piccolomon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Piranimon",
+    "stage": "perfect",
+    "imgName": "Piranimon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Pumpmon",
+    "stage": "perfect",
+    "imgName": "Pumpmon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "RaijiLudomon",
+    "stage": "perfect",
+    "imgName": "RaijiLudomon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Rapidmon",
+    "stage": "perfect",
+    "imgName": "Rapidmon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "RizeGreymon",
+    "stage": "perfect",
+    "imgName": "RizeGreymon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "RizeGreymon X",
+    "stage": "perfect",
+    "imgName": "RizeGreymon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "SaviorHackmon",
+    "stage": "perfect",
+    "imgName": "SaviorHackmon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "SkullBaluchimon",
+    "stage": "perfect",
+    "imgName": "SkullBaluchimon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "SkullGreymon",
+    "stage": "perfect",
+    "imgName": "SkullGreymon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Stiffilmon",
+    "stage": "perfect",
+    "imgName": "Stiffilmon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Superstarmon",
+    "stage": "perfect",
+    "imgName": "Superstarmon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Tekkamon",
+    "stage": "perfect",
+    "imgName": "Tekkamon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "TonosamaGekomon",
+    "stage": "perfect",
+    "imgName": "TonosamaGekomon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Triceramon",
+    "stage": "perfect",
+    "imgName": "Triceramon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Triceramon X",
+    "stage": "perfect",
+    "imgName": "Triceramon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Vademon",
+    "stage": "perfect",
+    "imgName": "Vademon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Vamdemon",
+    "stage": "perfect",
+    "imgName": "Vamdemon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Vamdemon X",
+    "stage": "perfect",
+    "imgName": "Vamdemon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Vermillimon",
+    "stage": "perfect",
+    "imgName": "Vermillimon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "WaruMonzaemon",
+    "stage": "perfect",
+    "imgName": "WaruMonzaemon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "WaruSeadramon",
+    "stage": "perfect",
+    "imgName": "WaruSeadramon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "WereGarurumon Black",
+    "stage": "perfect",
+    "imgName": "WereGarurumon_Black_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "WereGarurumon",
+    "stage": "perfect",
+    "imgName": "WereGarurumon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "WereGarurumon X",
+    "stage": "perfect",
+    "imgName": "WereGarurumon_X_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Yatagaramon 2006",
+    "stage": "perfect",
+    "imgName": "Yatagaramon_2006_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Zudomon",
+    "stage": "perfect",
+    "imgName": "Zudomon_Perfect",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
 }
 ]
