@@ -5459,10 +5459,10 @@
     "stage": "armor",
     "imgName": "Manbomon_ArmorHybrid",
     "families": [
-            "unknown"
+            "reptile"
         ],
         "attributes": [
-            "neutral"
+            "water", "sound"
         ]
 },
 {
