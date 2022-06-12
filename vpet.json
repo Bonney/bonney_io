@@ -3727,5 +3727,1676 @@
     "attributes": [
         "neutral"
     ]
+},
+{
+    "name": "Alphamon Ouryuken",
+    "stage": "ultimate",
+    "imgName": "Alphamon_Ouryuken_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Alphamon",
+    "stage": "ultimate",
+    "imgName": "Alphamon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "AncientBeatmon",
+    "stage": "ultimate",
+    "imgName": "AncientBeatmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "AncientMegatheriumon",
+    "stage": "ultimate",
+    "imgName": "AncientMegatheriumon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "AncientSphinxmon",
+    "stage": "ultimate",
+    "imgName": "AncientSphinxmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Apocalymon",
+    "stage": "ultimate",
+    "imgName": "Apocalymon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Apollomon",
+    "stage": "ultimate",
+    "imgName": "Apollomon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Bagramon",
+    "stage": "ultimate",
+    "imgName": "Bagramon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BanchoLeomon",
+    "stage": "ultimate",
+    "imgName": "BanchoLeomon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BanchoLilimon",
+    "stage": "ultimate",
+    "imgName": "BanchoLilimon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BanchoMamemon",
+    "stage": "ultimate",
+    "imgName": "BanchoMamemon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Barbamon",
+    "stage": "ultimate",
+    "imgName": "Barbamon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Barbamon X",
+    "stage": "ultimate",
+    "imgName": "Barbamon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BeelStarmon X",
+    "stage": "ultimate",
+    "imgName": "BeelStarmon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Beelzebumon Blast",
+    "stage": "ultimate",
+    "imgName": "Beelzebumon_Blast_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Beelzebumon",
+    "stage": "ultimate",
+    "imgName": "Beelzebumon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Beelzebumon X",
+    "stage": "ultimate",
+    "imgName": "Beelzebumon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BelialVamdemon",
+    "stage": "ultimate",
+    "imgName": "BelialVamdemon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Belphemon Rage",
+    "stage": "ultimate",
+    "imgName": "Belphemon_Rage_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Belphemon X",
+    "stage": "ultimate",
+    "imgName": "Belphemon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BlackSaintGalgomon",
+    "stage": "ultimate",
+    "imgName": "BlackSaintGalgomon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BlackSeraphimon",
+    "stage": "ultimate",
+    "imgName": "BlackSeraphimon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BlackWarGreymon",
+    "stage": "ultimate",
+    "imgName": "BlackWarGreymon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BlackWarGreymon X",
+    "stage": "ultimate",
+    "imgName": "BlackWarGreymon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "BlitzGreymon",
+    "stage": "ultimate",
+    "imgName": "BlitzGreymon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Boltmon",
+    "stage": "ultimate",
+    "imgName": "Boltmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Bryweludramon",
+    "stage": "ultimate",
+    "imgName": "Bryweludramon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Chaosdramon",
+    "stage": "ultimate",
+    "imgName": "Chaosdramon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Chaosdramon X",
+    "stage": "ultimate",
+    "imgName": "Chaosdramon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "ChaosDukemon",
+    "stage": "ultimate",
+    "imgName": "ChaosDukemon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Chaosmon",
+    "stage": "ultimate",
+    "imgName": "Chaosmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Cherubimon Vice",
+    "stage": "ultimate",
+    "imgName": "Cherubimon_Vice_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Cherubimon Vice X",
+    "stage": "ultimate",
+    "imgName": "Cherubimon_Vice_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Cherubimon Virtue",
+    "stage": "ultimate",
+    "imgName": "Cherubimon_Virtue_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Cherubimon Virtue X",
+    "stage": "ultimate",
+    "imgName": "Cherubimon_Virtue_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Craniummon X",
+    "stage": "ultimate",
+    "imgName": "Craniummon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "CresGarurumon",
+    "stage": "ultimate",
+    "imgName": "CresGarurumon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Darkdramon",
+    "stage": "ultimate",
+    "imgName": "Darkdramon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "DarkKnightmon X",
+    "stage": "ultimate",
+    "imgName": "DarkKnightmon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "DarknessBagramon",
+    "stage": "ultimate",
+    "imgName": "DarknessBagramon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Deathmon Black",
+    "stage": "ultimate",
+    "imgName": "Deathmon_Black_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Deathmon",
+    "stage": "ultimate",
+    "imgName": "Deathmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Demon",
+    "stage": "ultimate",
+    "imgName": "Demon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Demon X",
+    "stage": "ultimate",
+    "imgName": "Demon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Diablomon X",
+    "stage": "ultimate",
+    "imgName": "Diablomon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Dianamon",
+    "stage": "ultimate",
+    "imgName": "Dianamon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Dinorexmon",
+    "stage": "ultimate",
+    "imgName": "Dinorexmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Dinotigermon",
+    "stage": "ultimate",
+    "imgName": "Dinotigermon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "DORUgoramon",
+    "stage": "ultimate",
+    "imgName": "DORUgoramon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Duftmon X",
+    "stage": "ultimate",
+    "imgName": "Duftmon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Dukemon",
+    "stage": "ultimate",
+    "imgName": "Dukemon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Dukemon X",
+    "stage": "ultimate",
+    "imgName": "Dukemon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Dynasmon X",
+    "stage": "ultimate",
+    "imgName": "Dynasmon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Ebemon X",
+    "stage": "ultimate",
+    "imgName": "Ebemon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Examon X",
+    "stage": "ultimate",
+    "imgName": "Examon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Gaioumon",
+    "stage": "ultimate",
+    "imgName": "Gaioumon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Gankoomon X",
+    "stage": "ultimate",
+    "imgName": "Gankoomon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "GigaSeadramon",
+    "stage": "ultimate",
+    "imgName": "GigaSeadramon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Goddramon X",
+    "stage": "ultimate",
+    "imgName": "Goddramon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "GraceNovamon",
+    "stage": "ultimate",
+    "imgName": "GraceNovamon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "GrandisKuwagamon",
+    "stage": "ultimate",
+    "imgName": "GrandisKuwagamon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "GrandLocomon",
+    "stage": "ultimate",
+    "imgName": "GrandLocomon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Griffomon",
+    "stage": "ultimate",
+    "imgName": "Griffomon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Gundramon",
+    "stage": "ultimate",
+    "imgName": "Gundramon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "HerakleKabuterimon",
+    "stage": "ultimate",
+    "imgName": "HerakleKabuterimon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Hexeblaumon",
+    "stage": "ultimate",
+    "imgName": "Hexeblaumon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "HiAndromon",
+    "stage": "ultimate",
+    "imgName": "HiAndromon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Holydramon",
+    "stage": "ultimate",
+    "imgName": "Holydramon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Holydramon X",
+    "stage": "ultimate",
+    "imgName": "Holydramon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Hououmon",
+    "stage": "ultimate",
+    "imgName": "Hououmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Hououmon X",
+    "stage": "ultimate",
+    "imgName": "Hououmon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Imperialdramon Fighter Black",
+    "stage": "ultimate",
+    "imgName": "Imperialdramon_Fighter_Black_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Imperialdramon Fighter",
+    "stage": "ultimate",
+    "imgName": "Imperialdramon_Fighter_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Imperialdramon Paladin",
+    "stage": "ultimate",
+    "imgName": "Imperialdramon_Paladin_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Jesmon GX",
+    "stage": "ultimate",
+    "imgName": "Jesmon_GX_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Jesmon",
+    "stage": "ultimate",
+    "imgName": "Jesmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Jesmon X",
+    "stage": "ultimate",
+    "imgName": "Jesmon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Justimon X",
+    "stage": "ultimate",
+    "imgName": "Justimon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "KingEtemon",
+    "stage": "ultimate",
+    "imgName": "KingEtemon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Kuzuhamon",
+    "stage": "ultimate",
+    "imgName": "Kuzuhamon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Leviamon X",
+    "stage": "ultimate",
+    "imgName": "Leviamon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Lilithmon",
+    "stage": "ultimate",
+    "imgName": "Lilithmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Lilithmon X",
+    "stage": "ultimate",
+    "imgName": "Lilithmon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "LordKnightmon X",
+    "stage": "ultimate",
+    "imgName": "LordKnightmon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Lotusmon",
+    "stage": "ultimate",
+    "imgName": "Lotusmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Lucemon Satan",
+    "stage": "ultimate",
+    "imgName": "Lucemon_Satan_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Lucemon X",
+    "stage": "ultimate",
+    "imgName": "Lucemon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Magnamon X",
+    "stage": "ultimate",
+    "imgName": "Magnamon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MarinAngemon",
+    "stage": "ultimate",
+    "imgName": "MarinAngemon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Mastemon",
+    "stage": "ultimate",
+    "imgName": "Mastemon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Megidramon",
+    "stage": "ultimate",
+    "imgName": "Megidramon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Megidramon X",
+    "stage": "ultimate",
+    "imgName": "Megidramon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MetalEtemon",
+    "stage": "ultimate",
+    "imgName": "MetalEtemon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MetalGarurumon Black",
+    "stage": "ultimate",
+    "imgName": "MetalGarurumon_Black_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MetalGarurumon",
+    "stage": "ultimate",
+    "imgName": "MetalGarurumon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MetalGarurumon X",
+    "stage": "ultimate",
+    "imgName": "MetalGarurumon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Metallicdramon",
+    "stage": "ultimate",
+    "imgName": "Metallicdramon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MetalPiranimon",
+    "stage": "ultimate",
+    "imgName": "MetalPiranimon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "MetalSeadramon",
+    "stage": "ultimate",
+    "imgName": "MetalSeadramon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Minervamon X",
+    "stage": "ultimate",
+    "imgName": "Minervamon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Mugendramon",
+    "stage": "ultimate",
+    "imgName": "Mugendramon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "NoblePumpmon",
+    "stage": "ultimate",
+    "imgName": "NoblePumpmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Ogudomon",
+    "stage": "ultimate",
+    "imgName": "Ogudomon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Ogudomon X",
+    "stage": "ultimate",
+    "imgName": "Ogudomon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Omegamon AlterS",
+    "stage": "ultimate",
+    "imgName": "Omegamon_AlterS_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Omegamon",
+    "stage": "ultimate",
+    "imgName": "Omegamon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Omegamon X",
+    "stage": "ultimate",
+    "imgName": "Omegamon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Omegamon Zwart",
+    "stage": "ultimate",
+    "imgName": "Omegamon_Zwart_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Ophanimon Core",
+    "stage": "ultimate",
+    "imgName": "Ophanimon_Core_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Ophanimon Falldown X",
+    "stage": "ultimate",
+    "imgName": "Ophanimon_Falldown_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Ophanimon",
+    "stage": "ultimate",
+    "imgName": "Ophanimon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Ophanimon X",
+    "stage": "ultimate",
+    "imgName": "Ophanimon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Ordinemon",
+    "stage": "ultimate",
+    "imgName": "Ordinemon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Ouryumon",
+    "stage": "ultimate",
+    "imgName": "Ouryumon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Piemon",
+    "stage": "ultimate",
+    "imgName": "Piemon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Pinochimon",
+    "stage": "ultimate",
+    "imgName": "Pinochimon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "PlatinumNumemon",
+    "stage": "ultimate",
+    "imgName": "PlatinumNumemon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Plesiomon",
+    "stage": "ultimate",
+    "imgName": "Plesiomon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Plesiomon X",
+    "stage": "ultimate",
+    "imgName": "Plesiomon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "PrinceMamemon",
+    "stage": "ultimate",
+    "imgName": "PrinceMamemon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "PrinceMamemon X",
+    "stage": "ultimate",
+    "imgName": "PrinceMamemon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Pukumon",
+    "stage": "ultimate",
+    "imgName": "Pukumon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Rafflesimon",
+    "stage": "ultimate",
+    "imgName": "Rafflesimon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "RagnaLordmon",
+    "stage": "ultimate",
+    "imgName": "RagnaLordmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Raguelmon",
+    "stage": "ultimate",
+    "imgName": "Raguelmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Rapidmon X",
+    "stage": "ultimate",
+    "imgName": "Rapidmon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Rasenmon Fury",
+    "stage": "ultimate",
+    "imgName": "Rasenmon_Fury_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Rasenmon",
+    "stage": "ultimate",
+    "imgName": "Rasenmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Rasielmon",
+    "stage": "ultimate",
+    "imgName": "Rasielmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Rosemon Burst",
+    "stage": "ultimate",
+    "imgName": "Rosemon_Burst_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Rosemon",
+    "stage": "ultimate",
+    "imgName": "Rosemon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Rosemon X",
+    "stage": "ultimate",
+    "imgName": "Rosemon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "RustTyrannomon",
+    "stage": "ultimate",
+    "imgName": "RustTyrannomon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "SaberLeomon",
+    "stage": "ultimate",
+    "imgName": "SaberLeomon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "SaintGalgomon",
+    "stage": "ultimate",
+    "imgName": "SaintGalgomon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Sakuyamon",
+    "stage": "ultimate",
+    "imgName": "Sakuyamon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Sakuyamon X",
+    "stage": "ultimate",
+    "imgName": "Sakuyamon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Seraphimon",
+    "stage": "ultimate",
+    "imgName": "Seraphimon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "SkullMammon",
+    "stage": "ultimate",
+    "imgName": "SkullMammon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "SkullMammon X",
+    "stage": "ultimate",
+    "imgName": "SkullMammon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Sleipmon X",
+    "stage": "ultimate",
+    "imgName": "Sleipmon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "TigerVespamon",
+    "stage": "ultimate",
+    "imgName": "TigerVespamon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Titamon",
+    "stage": "ultimate",
+    "imgName": "Titamon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "UlforceVdramon",
+    "stage": "ultimate",
+    "imgName": "UlforceVdramon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "UlforceVdramon X",
+    "stage": "ultimate",
+    "imgName": "UlforceVdramon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "UltimateBrachimon",
+    "stage": "ultimate",
+    "imgName": "UltimateBrachimon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Valdurmon",
+    "stage": "ultimate",
+    "imgName": "Valdurmon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "VenomVamdemon",
+    "stage": "ultimate",
+    "imgName": "VenomVamdemon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "Volcanicdramon",
+    "stage": "ultimate",
+    "imgName": "Volcanicdramon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "VoltoBautamon",
+    "stage": "ultimate",
+    "imgName": "VoltoBautamon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{
+    "name": "WarGreymon",
+    "stage": "ultimate",
+    "imgName": "WarGreymon_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
+},
+{   "name": "WarGreymon X",
+    "stage": "ultimate",
+    "imgName": "WarGreymon_X_Ultimate",
+    "families": [
+        "unknown"
+    ],
+    "attributes": [
+        "neutral"
+    ]
 }
 ]
