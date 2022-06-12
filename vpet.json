@@ -5511,8 +5511,8 @@
 },
 {
     "name": "Velgrmon",
-    "stage": "Velgrmon_ArmorHybridarmor",
-    "imgName": "",
+    "stage": "armor",
+    "imgName": "Velgrmon_ArmorHybrid",
     "families": [
             "unknown"
         ],
