@@ -5404,10 +5404,10 @@
     "stage": "armor",
     "imgName": "Beowolfmon_ArmorHybrid",
     "families": [
-            "unknown"
+            "humanoid", "beast"
         ],
         "attributes": [
-            "neutral"
+            "holy", "weapon"
         ]
 },
 {
@@ -5415,10 +5415,10 @@
     "stage": "armor",
     "imgName": "Duskmon_ArmorHybrid",
     "families": [
-            "unknown"
+            "humanoid"
         ],
         "attributes": [
-            "neutral"
+            "dark"
         ]
 },
 {
@@ -5437,10 +5437,10 @@
     "stage": "armor",
     "imgName": "KaiserGreymon_ArmorHybrid",
     "families": [
-            "unknown"
+            "humanoid"
         ],
         "attributes": [
-            "neutral"
+            "fire", "weapon"
         ]
 },
 {
@@ -5448,10 +5448,10 @@
     "stage": "armor",
     "imgName": "KaiserLeomon_ArmorHybrid",
     "families": [
-            "unknown"
+            "beast"
         ],
         "attributes": [
-            "neutral"
+            "dark"
         ]
 },
 {
@@ -5470,10 +5470,10 @@
     "stage": "armor",
     "imgName": "Raihimon_ArmorHybrid",
     "families": [
-            "unknown"
+            "humanoid", "beast"
         ],
         "attributes": [
-            "neutral"
+            "dark"
         ]
 },
 {
@@ -5514,10 +5514,10 @@
     "stage": "armor",
     "imgName": "Velgrmon_ArmorHybrid",
     "families": [
-            "unknown"
+            "beast", "avian"
         ],
         "attributes": [
-            "neutral"
+            "dark"
         ]
 }
 ]
