@@ -1,0 +1,83 @@
+[
+    {
+    "id": 0,
+    "species": "Agumon",
+    "evolutions": [
+        {
+            "id": 1,
+            "species": "Greymon"
+        },
+        {
+            "id": 2,
+            "species": "Tryanomon"
+        },
+        {
+            "id": 3,
+            "species": "GeoGreymon"
+        }
+    ]
+},
+{
+    "id": 1,
+    "species": "Greymon",
+    "evolutions": [
+        "MetalGreymon", "SkullGreymon", "Triceramon"
+    ]
+},
+{
+    "id": 2,
+    "species": "Tryanomon",
+    "evolutions": [
+        "Triceramon", "MetalTyranomon X", "Megadramon"
+    ]
+},
+{
+    "id": 3,
+    "species": "GeoGreymon",
+    "evolutions": [
+        "Triceramon", "MetalGreymon", "RizeGreymon"
+    ]
+},
+{
+    "id": 4,
+    "species": "MetalGreymon",
+    "evolutions": [
+        "WarGreymon", "BlitzGreymon", "Mugendramon"
+    ]
+},
+{
+    "id": 4,
+    "species": "SkullGreymon",
+    "evolutions": [
+        "BlackWarGreymon", "Mugendramon", "RustTyranomon"
+    ]
+},
+{
+    "id": 6,
+    "species": "Triceramon",
+    "evolutions": [
+        "UltimateBrachimon", "Chaosdramon X", "Volcanicdramon"
+    ]
+},
+{
+    "id": 7,
+    "species": "Megadramon",
+    "evolutions": [
+        "Megidramon", "Mugendramon", "Dukemon"
+    ]
+},
+{
+    "id": 8,
+    "species": "RizeGreymon",
+    "evolutions": [
+        "WarGreymon X", "BlitzGreymon", "Gundramon"
+    ]
+},
+{
+    "id": 9,
+    "species": "MetalTyranomon X",
+    "evolutions": [
+        "RustTyranomon", "Mugendramon", "Gundramon"
+    ]
+}
+]
