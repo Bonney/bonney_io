@@ -3392,10 +3392,10 @@
     "stage": "perfect",
     "imgName": "Paildramon_Perfect",
     "families": [
-        "unknown"
+        "insect", "dragon"
     ],
     "attributes": [
-        "neutral"
+        "weapon", "air"
     ]
 },
 {
