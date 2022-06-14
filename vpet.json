@@ -5426,10 +5426,10 @@
     "stage": "armor",
     "imgName": "GoldVdramon_ArmorHybrid",
     "families": [
-            "unknown"
+            "dragon"
         ],
         "attributes": [
-            "neutral"
+            "holy"
         ]
 },
 {
@@ -5492,10 +5492,10 @@
     "stage": "armor",
     "imgName": "Shadramon_ArmorHybrid",
     "families": [
-            "unknown"
+            "insect", "humanoid"
         ],
         "attributes": [
-            "neutral"
+            "fire"
         ]
 },
 {
@@ -5503,10 +5503,10 @@
     "stage": "armor",
     "imgName": "Submarimon_ArmorHybrid",
     "families": [
-            "unknown"
+            "beast", "puppet"
         ],
         "attributes": [
-            "neutral"
+            "water", "machine"
         ]
 },
 {

@@ -1,0 +1,123 @@
+[
+    {
+        "name": "Beowolfmon",
+        "stage": "armor",
+        "imgName": "Beowolfmon_ArmorHybrid",
+        "families": [
+                "humanoid", "beast"
+            ],
+            "attributes": [
+                "holy", "weapon"
+            ]
+    },
+    {
+        "name": "Duskmon",
+        "stage": "armor",
+        "imgName": "Duskmon_ArmorHybrid",
+        "families": [
+                "humanoid"
+            ],
+            "attributes": [
+                "dark"
+            ]
+    },
+    {
+        "name": "GoldVdramon",
+        "stage": "armor",
+        "imgName": "GoldVdramon_ArmorHybrid",
+        "families": [
+                "dragon"
+            ],
+            "attributes": [
+                "holy"
+            ]
+    },
+    {
+        "name": "KaiserGreymon",
+        "stage": "armor",
+        "imgName": "KaiserGreymon_ArmorHybrid",
+        "families": [
+                "humanoid"
+            ],
+            "attributes": [
+                "fire", "weapon"
+            ]
+    },
+    {
+        "name": "KaiserLeomon",
+        "stage": "armor",
+        "imgName": "KaiserLeomon_ArmorHybrid",
+        "families": [
+                "beast"
+            ],
+            "attributes": [
+                "dark"
+            ]
+    },
+    {
+        "name": "Manbomon",
+        "stage": "armor",
+        "imgName": "Manbomon_ArmorHybrid",
+        "families": [
+                "reptile"
+            ],
+            "attributes": [
+                "water", "weapon"
+            ]
+    },
+    {
+        "name": "Raihimon",
+        "stage": "armor",
+        "imgName": "Raihimon_ArmorHybrid",
+        "families": [
+                "humanoid", "beast"
+            ],
+            "attributes": [
+                "dark"
+            ]
+    },
+    {
+        "name": "Rapidmon Armor",
+        "stage": "armor",
+        "imgName": "Rapidmon_Armor_ArmorHybrid",
+        "families": [
+                "unknown"
+            ],
+            "attributes": [
+                "neutral"
+            ]
+    },
+    {
+        "name": "Shadramon",
+        "stage": "armor",
+        "imgName": "Shadramon_ArmorHybrid",
+        "families": [
+                "insect", "humanoid"
+            ],
+            "attributes": [
+                "fire"
+            ]
+    },
+    {
+        "name": "Submarimon",
+        "stage": "armor",
+        "imgName": "Submarimon_ArmorHybrid",
+        "families": [
+                "beast", "puppet"
+            ],
+            "attributes": [
+                "water", "machine"
+            ]
+    },
+    {
+        "name": "Velgrmon",
+        "stage": "armor",
+        "imgName": "Velgrmon_ArmorHybrid",
+        "families": [
+                "beast", "avian"
+            ],
+            "attributes": [
+                "dark"
+            ]
+    }
+]
