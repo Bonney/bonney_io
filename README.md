@@ -1,2 +1,3 @@
-# github.bonney.io
-Website for Matt Bonney
+# bonney.io
+
+Repo for Matt Bonney's internet projects.
