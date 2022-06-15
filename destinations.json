@@ -31,12 +31,12 @@
                 "CloseTime": "17:00"
             },
             "Saturday": {
-                "OpenTime": "NULL",
-                "CloseTime": "NULL"
+                "OpenTime": "Closed",
+                "CloseTime": "Closed"
             },
             "Sunday": {
-                "OpenTime": "NULL",
-                "CloseTime": "NULL"
+                "OpenTime": "Closed",
+                "CloseTime": "Closed"
             }
         }
     },
@@ -72,12 +72,12 @@
                 "CloseTime": "17:00"
             },
             "Saturday": {
-                "OpenTime": "NULL",
-                "CloseTime": "NULL"
+                "OpenTime": "Closed",
+                "CloseTime": "Closed"
             },
             "Sunday": {
-                "OpenTime": "NULL",
-                "CloseTime": "NULL"
+                "OpenTime": "Closed",
+                "CloseTime": "Closed"
             }
         }
     }
