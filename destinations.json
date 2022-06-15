@@ -9,5 +9,16 @@
             "lat": 0.0,
             "lon": 0.0
         }
+    },
+    {
+        "id": 1,
+        "title": "Trackside Station",
+        "description": "Pub-Style Restaraunt",
+        "phone": "207-123-4567",
+        "location": {
+            "address": "123 Some St, Rockland, ME 04841",
+            "lat": 0.5,
+            "lon": 0.2
+        }
     }
 ]
