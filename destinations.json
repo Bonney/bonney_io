@@ -1,10 +1,24 @@
 [
     {
         "id": 0,
-        "title": "Rockland"
+        "title": "Archer's on the Pier",
+        "description": "Seafood Restaraunt",
+        "phone": "207-594-2435",
+        "location": {
+            "address": "58 Ocean St, Rockland, ME 04841",
+            "lat": 0.0,
+            "lon": 0.0
+        },
+        "hours": [
+            {
+                "Mon": "11:00 - 8:30",
+                "Tue": "11:00 - 8:30",
+                "Wed": "11:00 - 8:30",
+                "Thr": "11:00 - 8:30",
+                "Fri": "11:00 - 9:00",
+                "Sat": "11:00 - 9:00",
+                "Sun": "Closed"
+            }
+        ]
     },
-    {
-        "id": 1,
-        "title": "Thomaston"
-    }
 ]
