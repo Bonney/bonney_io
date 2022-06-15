@@ -8,15 +8,6 @@
             "address": "58 Ocean St, Rockland, ME 04841",
             "lat": 0.0,
             "lon": 0.0
-        },
-        "schedule": {
-            "Monday": { "open": "11:00", "close": "8:30" },
-            "Tuesday": { "open": "11:00", "close": "8:30" },
-            "Wednesday": { "open": "11:00", "close": "8:30" },
-            "Thursday": { "open": "11:00", "close": "8:30" },
-            "Friday": { "open": "11:00", "close": "8:30" },
-            "Saturday": { "open": "11:00", "close": "8:30" },
-            "Sunday": { "open": "11:00", "close": "8:30" }
         }
     }
 ]
