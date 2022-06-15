@@ -9,16 +9,14 @@
             "lat": 0.0,
             "lon": 0.0
         },
-        "hours": [
-            {
-                "Mon": "11:00 - 8:30",
-                "Tue": "11:00 - 8:30",
-                "Wed": "11:00 - 8:30",
-                "Thr": "11:00 - 8:30",
-                "Fri": "11:00 - 9:00",
-                "Sat": "11:00 - 9:00",
-                "Sun": "Closed"
-            }
-        ]
-    },
+        "schedule": {
+            "Monday": { "open": "11:00", "close": "8:30" },
+            "Tuesday": { "open": "11:00", "close": "8:30" },
+            "Wednesday": { "open": "11:00", "close": "8:30" },
+            "Thursday": { "open": "11:00", "close": "8:30" },
+            "Friday": { "open": "11:00", "close": "8:30" },
+            "Saturday": { "open": "11:00", "close": "8:30" },
+            "Sunday": { "open": "11:00", "close": "8:30" }
+        }
+    }
 ]
