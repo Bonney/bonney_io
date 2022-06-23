@@ -1,11 +1,94 @@
 [
     {
-        "id": 0,
-        "name": "Acadia National Park",
-        "subtitle": "Hancock County, Maine",
-        "description": "Acadia National Park is an American national park located along the mid-section of the Maine coast, southwest of Bar Harbor. The park preserves about half of Mount Desert Island, part of the Isle au Haut, the tip of the Schoodic Peninsula, and portions of 16 smaller outlying islands. It protects the natural beauty of the rocky headlands, including the highest mountains along the Atlantic coast.",
+        "id": 1009,
+        "name": "Mavericks",
+        "subtitle": "Pilar Point Harbor, California",
+        "description": "Mavericks is a surfing location in northern California outside Pillar Point Harbor, just north of the town of Half Moon Bay at the village of Princeton-by-the-Sea. After a strong winter storm in the northern Pacific Ocean, waves can routinely crest at over 25 ft (8 m) and top out at over 60 ft (18 m). Routinely, waves that break can be recorded on seismometers. The break is caused by an unusually shaped underwater rock formation.",
+        "latitude": 37.49149,
+        "longitude": -122.508338,
+        "imageURL": ""
+    },
+    {
+        "id": 1010,
+        "name": "Yosemite",
+        "subtitle": "National Park, California",
+        "description": "Yosemite National Park is an American national park in California, surrounded on the southeast by Sierra National Forest and on the northwest by Stanislaus National Forest. The park is managed by the National Park Service and covers an area of 759,620 acres and sits in four counties – centered in Tuolumne and Mariposa, extending north and east to Mono and south to Madera County. Designated a World Heritage Site in 1984, Yosemite is internationally recognized for its granite cliffs, waterfalls, clear streams, giant sequoia groves, lakes, mountains, meadows, glaciers, and biological diversity.[8] Almost 95 percent of the park is designated wilderness.[9] Yosemite is one of the largest and least fragmented habitat blocks in the Sierra Nevada, and the park supports a diversity of plants and animals.",
+        "latitude": 37.7425,
+        "longitude": -119.5375,
+        "imageURL": ""
+    },
+    {
+        "id": 1011,
+        "name": "El Capitan",
+        "subtitle": "",
+        "description": "",
         "latitude": 0.0,
         "longitude": 0.0,
-        "imageURL": "https://images.unsplash.com/photo-1609697992606-4d6ec6d6178a?ixlib=rb-1.2.1&dl=trevor-hayes-nyLuIsGK87s-unsplash.jpg&w=1920&q=80&fm=jpg&crop=entropy&cs=tinysrgb"
-    }
+        "imageURL": ""
+    },
+    {
+        "id": 1012,
+        "name": "Sierra",
+        "subtitle": "",
+        "description": "",
+        "latitude": 0.0,
+        "longitude": 0.0,
+        "imageURL": ""
+    },
+    {
+        "id": 1013,
+        "name": "High Sierra",
+        "subtitle": "",
+        "description": "",
+        "latitude": 0.0,
+        "longitude": 0.0,
+        "imageURL": ""
+    },
+    {
+        "id": 1014,
+        "name": "Mojave",
+        "subtitle": "",
+        "description": "",
+        "latitude": 0.0,
+        "longitude": 0.0,
+        "imageURL": ""
+    },
+    {
+        "id": 1015,
+        "name": "Catalina",
+        "subtitle": "",
+        "description": "",
+        "latitude": 0.0,
+        "longitude": 0.0,
+        "imageURL": ""
+    },
+    {
+        "id": 1100,
+        "name": "Big Sur",
+        "subtitle": "",
+        "description": "",
+        "latitude": 0.0,
+        "longitude": 0.0,
+        "imageURL": ""
+    },
+    {
+        "id": 1200,
+        "name": "Monterey",
+        "subtitle": "",
+        "description": "",
+        "latitude": 0.0,
+        "longitude": 0.0,
+        "imageURL": ""
+    },
+    {
+        "id": 1300,
+        "name": "Ventura",
+        "subtitle": "",
+        "description": "",
+        "latitude": 0.0,
+        "longitude": 0.0,
+        "imageURL": ""
+    },
+    
+    
 ]
