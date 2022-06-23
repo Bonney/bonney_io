@@ -11,7 +11,7 @@
     {
         "id": 1010,
         "name": "Yosemite",
-        "subtitle": "National Park, California",
+        "subtitle": "Yosemite National Park, California",
         "description": "Yosemite National Park is an American national park in California, surrounded on the southeast by Sierra National Forest and on the northwest by Stanislaus National Forest. The park is managed by the National Park Service and covers an area of 759,620 acres and sits in four counties – centered in Tuolumne and Mariposa, extending north and east to Mono and south to Madera County. Designated a World Heritage Site in 1984, Yosemite is internationally recognized for its granite cliffs, waterfalls, clear streams, giant sequoia groves, lakes, mountains, meadows, glaciers, and biological diversity.[8] Almost 95 percent of the park is designated wilderness.[9] Yosemite is one of the largest and least fragmented habitat blocks in the Sierra Nevada, and the park supports a diversity of plants and animals.",
         "latitude": 37.7425,
         "longitude": -119.5375,
@@ -20,10 +20,10 @@
     {
         "id": 1011,
         "name": "El Capitan",
-        "subtitle": "",
-        "description": "",
-        "latitude": 0.0,
-        "longitude": 0.0,
+        "subtitle": "Yosemite National Park, California",
+        "description": "El Capitan  is a vertical rock formation in Yosemite National Park, located on the north side of Yosemite Valley, near its western end. The granite monolith is about 3,000 feet (914 m) from base to summit along its tallest face and is a popular objective for rock climbers.",
+        "latitude": 37.742222,
+        "longitude":  -119.635833,
         "imageURL": ""
     },
     {
