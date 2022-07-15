@@ -14,6 +14,7 @@
     - price/gal
     - gal
     - fuel type
+    - total cost { price/gal * gal }
 - repair *1-to-1 to vehicle*
     - notes
     - cost
@@ -23,12 +24,12 @@
 ## Features
 - Track base info about vehicle
 - Log fuel refills
-    - $$$
+    - total cost  $
     - $/gal
     - timestamp
     - location?
 - Log maintenance
-    - $$$
+    - total cost $
     - description
     - timestamp
     - location?
