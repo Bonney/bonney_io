@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftAlgorithms
 
 class OdometerReading {
     let vehicle: vehicle
@@ -39,8 +40,11 @@ class Vehicle {
     var repairs: [Repair]
 
     var mileage: Double {
-        if let mostRecentReading = odometerReadings.sorted(by: \.timestamp).first {
-            // Swift Algorithms -> .compacted()
+        if let mostRecentReading = odometerReadings
+            .sorted(by: \.timestamp)
+            .compacted() // Swift Algorithms, shorthand for .compactMap { $0 }
+            .first
+        {
             return mostRecentReading.value
         } else {
             return 0
