@@ -1,6 +1,15 @@
 import SwiftUI
 
+class OdometerReading {
+    let vehicle: vehicle
+
+    var value: Double
+    var timestamp: Date
+}
+
 class Refill {
+    let vehicle: Vehicle
+
     var timestamp: Date
     var pricePerGallon: Double
     var gallons: Double
@@ -11,6 +20,8 @@ class Refill {
 }
 
 class Repair {
+    let vehicle: Vehicle
+
     var startDate: Date
     var completionDate: Date
     var cost: Double
@@ -22,8 +33,23 @@ class Vehicle {
     var model: String
     var year: Int
     var plateNumber: String
-    var mileage: Int
 
+    var odometerReadings: [OdometerReading]
     var refills: [Refill]
     var repairs: [Repair]
+
+    var mileage: Double {
+        if let mostRecentReading = odometerReadings.sorted(by: \.timestamp).first {
+            // Swift Algorithms -> .compacted()
+            return mostRecentReading.value
+        } else {
+            return 0
+        }
+    }
+
+    var lifetimeFuelCost: Double {
+        refills
+            .map { $0.totalCost }
+            .reduce(0, +)
+    }
 }
