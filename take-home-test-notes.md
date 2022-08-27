@@ -75,6 +75,7 @@ class ShoppingCart: ObservableObject {
         }
 
         if totalCost {
+            output.append("$") // @TODO: currency?
             output.append(String(self.calculateTotalCost()))
         }
 
