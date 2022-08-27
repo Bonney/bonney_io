@@ -59,7 +59,7 @@ class ShoppingCart: ObservableObject {
 
     fileprivate func calculateTotalCost() -> Double {
         contents
-            .map { Double(retail_price) }
+            .map { Double($0.retail_price) }
             .reduce(0, +)
     }
 
