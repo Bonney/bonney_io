@@ -2,9 +2,10 @@
 
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0f172a">
     
     <title>MB</title>
     <meta name="description" content="MB Website">
@@ -17,148 +18,169 @@
     
     <!-- You could also inline the stylesheet -->
     <!-- <link rel="stylesheet" href="styles.css"> -->
-
+    
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'background': '#203970',
+                        'accent': '#67CCCA',
+                    },
+                }
+            }
+        }
+    </script>
     
-  </head>
-  <body class="relative p-4 prose">
+</head>
+
+<body class="max-w-full bg-slate-50">
     
-    <header class="">
-      <h1>
-        <a href="#home">Site title</a>
-      </h1>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#news">News</a>
-        <a href="#photos">Photos</a>
-        <a href="#portfolio">Portfolio</a>
-      </nav>
-    </header>
+    <section class="max-w-full mb-12 bg-background">
+
+        <img src="../images/2022-Round.png" alt="" class="py-4 mx-auto" style="max-width: 10rem;"">
+        
+        <header class="relative max-w-4xl px-4 mx-auto font-mono">
+            <div class="flex items-baseline justify-between text-sm text-white">
+                <p class="font-bold text-md text-cyan-300">bonney.io</p>
+                <div class="flex items-center justify-end pt-2 space-x-2">
+                    <!-- REFERENCE: INACTIVE TAB -->
+                    <a href="">
+                        <p class="px-4 pt-2 pb-3 text-gray-100 bg-transparent rounded-t hover:text-background hover:bg-accent">
+                            apps
+                        </p>
+                    </a>
+
+                    <!-- REFERENCE: INACTIVE TAB -->
+                    <a href="">
+                        <p class="px-4 pt-2 pb-3 text-gray-100 bg-transparent rounded-t hover:text-background hover:bg-accent">
+                            projects
+                        </p>
+                    </a>
+
+                    <!-- REFERENCE: ACTIVE TAB -->
+                    <a href="">
+                        <p class="px-4 pt-2 pb-3 rounded-t bg-slate-50 text-slate-800">
+                            writing
+                        </p>
+                    </a>
+
+                    <!-- REFERENCE: INACTIVE TAB -->
+                    <a href="">
+                        <p class="px-4 pt-2 pb-3 text-gray-100 bg-transparent rounded-t hover:text-background hover:bg-accent">
+                            about
+                        </p>
+                    </a>
+                </div>
+            </div>
+        </header>
+    </section>
     
-    <main>
-      
-      <section id="home"> <!-- HOME -->
+    <article class="max-w-4xl px-8 mx-auto prose prose-a:text-cyan-900 prose-a:decoration-cyan-400 prose-a:decoration-2">
         
-        <p>This is the homepage, displayed by default.</p>
+        <section class="">
+            <p><a href="" class="font-bold">I spent the morning creating a modern book/reading tracker app in SwiftUI.</a> One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, so they get loaded only when needed. For images make sure to use the <code>loading="lazy"</code> attribute, so they get loaded only when needed.</p>
+            <figcaption class="">November 15 2022</figcaption>
+        </section>
+
+        <hr>
+
+        <section class="">
+            <p><a href=""><span class="class="font-bold"">This title is shorter.</span></a> One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, so they get loaded only when needed.</p>
+            <figcaption class="">November 14 2022</figcaption>
+        </section>
         
-      </section>
-      
-      <section id="about"> <!-- ABOUT -->
+        <hr>
         
-        <p>This is the about page. <a href="#another-page">This is a link to another page</a>.</p>
+    </article>
+
+    <article class="max-w-4xl px-8 mx-auto prose prose-a:font-normal prose-a:text-cyan-900 prose-a:decoration-cyan-400 prose-a:decoration-2">
         
-        <figure> 
-          <a href="#img-about">         
-            <img loading="lazy" alt="" src="//dummyimage.com/1200x600/ddd/bbb" width="1200" height="600">
-          </a>
-          <figcaption>Example of an image with a link to a larger version.</figcaption>
-        </figure>
-        
-      </section>
-      
-      <section id="news"> <!-- NEWS -->
-        
-        <article>
-          <h2>Blogging with Joe Bloggs <time datetime="2020-10-10">10.10.2020</time></h2>
-          <p> One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, so they get loaded only when needed.<label for="lazy">1</label><input type="checkbox" id="lazy"><small>
+        <section class="">
             
-            You might be able to use it for <code>iframe</code> embeds too(?), but maybe just write a link to the Youtube video instead.
+            <p class="font-mono text-sm text-slate-500">November 15 2022</p>
             
-           </small></p>
-        </article>
-              
-        <article>
-          <h2><a href="https://example.com">Why Your Cat Bites You</a> <time datetime="2004-12-12">12.12.2004</time></h2>
-          <p>Honestly you don't want to know.</p>
-        </article>
-      
-      </section>
-      
-      <section id="photos"> <!-- PHOTOS -->
-        
-        <p>An example of a photo gallery with a lightbox.</p>
+            <h1>This is a full Post Title</h1>
+            
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+            
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+            
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
 
-        <!-- You can use this grid of images in any page -->
-        
-        <div class="grid">
-          <a href="#img-01"><img loading="lazy" alt="" src="//dummyimage.com/300x300/ddd/bbb"></a>
-          <a href="#img-02"><img loading="lazy" alt="" src="//dummyimage.com/400x300/ddd/bbb"></a>
-          <a href="#img-03"><img loading="lazy" alt="" src="//dummyimage.com/300x400/ddd/bbb"></a>
-          <a href="#img-04"><img loading="lazy" alt="" src="//dummyimage.com/300x300/ddd/bbb"></a>
-          <a href="#img-05"><img loading="lazy" alt="" src="//dummyimage.com/400x300/ddd/bbb"></a>
-          <a href="#img-06"><img loading="lazy" alt="" src="//dummyimage.com/300x400/ddd/bbb"></a>
-          <a href="#img-07"><img loading="lazy" alt="" src="//dummyimage.com/300x300/ddd/bbb"></a>
-          <a href="#img-08"><img loading="lazy" alt="" src="//dummyimage.com/400x300/ddd/bbb"></a>
-          <a href="#img-09"><img loading="lazy" alt="" src="//dummyimage.com/300x400/ddd/bbb"></a>
-          <a href="#img-10"><img loading="lazy" alt="" src="//dummyimage.com/300x300/ddd/bbb"></a>
-          <a href="#img-11"><img loading="lazy" alt="" src="//dummyimage.com/400x300/ddd/bbb"></a>
-          <a href="#img-12"><img loading="lazy" alt="" src="//dummyimage.com/300x400/ddd/bbb"></a>
-          <a href="#img-13"><img loading="lazy" alt="" src="//dummyimage.com/300x300/ddd/bbb"></a>
-          <a href="#img-14"><img loading="lazy" alt="" src="//dummyimage.com/400x300/ddd/bbb"></a>
-          <a href="#img-15"><img loading="lazy" alt="" src="//dummyimage.com/300x400/ddd/bbb"></a>
-        </div>
-        
-      </section>
-      
-      <section id="portfolio"> <!-- PORTFOLIO -->
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+            
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+            
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+            
+        </section>
 
-        <div class="slides">
-          <figure><img loading="lazy" alt="" src="//dummyimage.com/4000x3000/ddd/bbb"></figure>
-          <figure><img loading="lazy" alt="" src="//dummyimage.com/3000x4000/ddd/bbb"></figure>
-          <figure><img loading="lazy" alt="" src="//dummyimage.com/4000x3000/ddd/bbb"></figure>
-          <figure>
-            <p>You could also have text over here…</p>
-          </figure>
-          <figure>
-            <img loading="lazy" alt="" src="//dummyimage.com/1000x1000/ddd/bbb">
-            <figcaption>…or image captions</figcaption>
-          </figure>
-          <figure style="background:#fdcb39">
-            <img loading="lazy" alt="" src="//dummyimage.com/3000x4000/ddd/bbb">
-            <figcaption>add a solid background</figcaption>
-          </figure>
-          <figure class="cover">
-            <img loading="lazy" alt="" src="https://64.media.tumblr.com/7904066936b9324571738bbbeeb082e9/tumblr_myopxy8uJI1qz4vi0o1_1280.jpg">
-            <p style="color:#fff">or go full bleed</p>
-          </figure>
-        </div>
+        
+        <hr>
+        
+    </article>
 
-      </section>
+    <article class="max-w-4xl px-8 mx-auto prose prose-a:font-normal prose-a:text-cyan-900 prose-a:decoration-cyan-400 prose-a:decoration-2">
         
-      <section id="another-page"> <!-- ANOTHER PAGE -->
-        
-        <p>This page is not referenced in the menu, yet it exists.</p>
-        <p><a href="#about">← back</a></p>
-        
-      </section>
-      
-    </main>
-    
-    <!-- ----------
-    LIGHTBOX IMAGES
-    ----------- -->
+        <section class="">
+            
+            <p class="font-mono text-sm text-slate-500">November 15 2022</p>
+            
+            <h1>This is a full Post Title</h1>
+            
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+            
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+            
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
 
-    <!-- PHOTOS grid -->
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+            
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+            
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+            
+        </section>
+
+        
+        <hr>
+        
+    </article>
+
+    <article class="max-w-4xl px-8 mx-auto prose prose-a:font-normal prose-a:text-cyan-900 prose-a:decoration-cyan-400 prose-a:decoration-2">
+        
+        <section class="">
+            
+            <p class="font-mono text-sm text-slate-500">November 15 2022</p>
+            
+            <h1>This is a full Post Title</h1>
+            
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+            
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+            
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+            
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+            
+            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
+            
+        </section>
+
+        
+        <hr>
+        
+    </article>
+        
+    <div class="flex flex-col">
+        <div class="h-1 max-w-full bg-emerald-300"></div>
+        <div class="h-1 max-w-full bg-cyan-500"></div>
+        <div class="h-1 max-w-full bg-blue-600"></div>
+    </div>
+    </body>
     
-    <a href="#photos" class="lightbox" id="img-01"><img loading="lazy" alt="" src="//dummyimage.com/3000x3000/ddd/bbb"></a>
-    <a href="#photos" class="lightbox" id="img-02"><img loading="lazy" alt="" src="//dummyimage.com/4000x3000/ddd/bbb"></a>
-    <a href="#photos" class="lightbox" id="img-03"><img loading="lazy" alt="" src="//dummyimage.com/3000x4000/ddd/bbb"></a>
-    <a href="#photos" class="lightbox" id="img-04"><img loading="lazy" alt="" src="//dummyimage.com/3000x3000/ddd/bbb"></a>
-    <a href="#photos" class="lightbox" id="img-05"><img loading="lazy" alt="" src="//dummyimage.com/4000x3000/ddd/bbb"></a>
-    <a href="#photos" class="lightbox" id="img-06"><img loading="lazy" alt="" src="//dummyimage.com/3000x4000/ddd/bbb"></a>
-    <a href="#photos" class="lightbox" id="img-07"><img loading="lazy" alt="" src="//dummyimage.com/3000x3000/ddd/bbb"></a>
-    <a href="#photos" class="lightbox" id="img-08"><img loading="lazy" alt="" src="//dummyimage.com/4000x3000/ddd/bbb"></a>
-    <a href="#photos" class="lightbox" id="img-09"><img loading="lazy" alt="" src="//dummyimage.com/3000x4000/ddd/bbb"></a>
-    <a href="#photos" class="lightbox" id="img-10"><img loading="lazy" alt="" src="//dummyimage.com/3000x3000/ddd/bbb"></a>
-    <a href="#photos" class="lightbox" id="img-11"><img loading="lazy" alt="" src="//dummyimage.com/4000x3000/ddd/bbb"></a>
-    <a href="#photos" class="lightbox" id="img-12"><img loading="lazy" alt="" src="//dummyimage.com/3000x4000/ddd/bbb"></a>
-    <a href="#photos" class="lightbox" id="img-13"><img loading="lazy" alt="" src="//dummyimage.com/3000x3000/ddd/bbb"></a>
-    <a href="#photos" class="lightbox" id="img-14"><img loading="lazy" alt="" src="//dummyimage.com/4000x3000/ddd/bbb"></a>
-    <a href="#photos" class="lightbox" id="img-15"><img loading="lazy" alt="" src="//dummyimage.com/3000x4000/ddd/bbb"></a>    
-    
-    <!-- Other images -->
-    
-    <a href="#about" class="lightbox" id="img-about"><img loading="lazy" alt="" src="//dummyimage.com/2400x1200/ddd/bbb"></a>
-    
-  </body>
-</html>
+    </html>
