@@ -1,195 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0f172a">
+    
+    <title>MB</title>
+    <meta name="description" content="MB Website">
+    
+    <!-- Recommended minimum -->
+    <meta property="og:title" content="Site title">
+    <meta property="og:description" content="Site description">
+    <meta property="og:image" content="img/site-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- You could also inline the stylesheet -->
+    <!-- <link rel="stylesheet" href="styles.css"> -->
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+    
+</head>
 
-<!-- Header Container -->
-<div class="relative m-0 mx-auto max-w-full rounded-none bg-gradient-to-b from-white to-slate-50 ring-1 ring-slate-200 shadow-md sm:m-4 sm:max-w-4xl sm:rounded-xl">
-  <div class="flex flex-col sm:flex-row items-center justify-between p-2">
-    <div class="font-sans px-2 py-2 sm:py-0">
-          <p class="text-gray-600 font-bold text-xl sm:text-md">512 Pixels</p>
+<!-- <body class="bg-slate-50"> -->
+<body class="bg-cover" style="background-image: url(img/breakwater.jpg)">
+    
+    
+    <!-- Header Container -->
+    <div class="relative max-w-full m-4 mx-auto rounded-none shadow-md bg-gradient-to-b from-white/80 to-slate-200/80 ring-1 ring-slate-200 sm:max-w-4xl sm:rounded-xl backdrop-blur-xl">
+        <div class="flex flex-col items-center justify-between p-2 sm:flex-row">
+            <div class="px-2 py-2 font-sans sm:py-0">
+                <h1 class="text-lg font-bold text-gray-600 sm:text-md">mb</h1>
+            </div>
+            
+            <!-- Segmented Control -->
+            <div class="rounded-lg bg-gradient-to-b from-slate-200 to-slate-50 ring-1 ring-slate-300/50">
+                <div class="flex flex-row justify-between space-x-1 font-sans text-sm font-medium">
+                    <div class="px-6 py-2 bg-transparent rounded-lg group hover:bg-slate-200">
+                        <p class="text-gray-600 group-hover:text-blue-">Code</p>
+                    </div>
+                    <div class="px-6 py-2 rounded-lg bg-gradient-to-b from-white to-gray-50 ring-1 ring-slate-300/50">
+                        <p class="text-gray-600">Tools</p>
+                    </div>
+                    <div class="px-6 py-2 bg-transparent rounded-lg group hover:bg-slate-200">
+                        <p class="text-gray-600 group-hover:text-gray-700">Blog</p>
+                    </div>
+                    <div class="px-6 py-2 bg-transparent rounded-lg group hover:bg-slate-200">
+                        <p class="text-gray-600 group-hover:text-gray-700">About</p>
+                    </div>
+                </div>
+            </div>
+            <!-- /Segmented Control -->
+        </div>
     </div>
+    <!-- /Header Container -->
 
-    <!-- Segmented Control -->
-    <div class="rounded-lg bg-gradient-to-b from-slate-200 to-slate-50 ring-1 ring-slate-200">
-      <div class="flex flex-row justify-between space-x-1 font-sans text-sm font-medium">
-        <div class="group rounded-lg bg-transparent py-2 px-6 hover:bg-slate-200">
-          <p class="text-gray-600 group-hover:text-gray-700">Code</p>
+    <div class="h-16 bg-transparent"></div>
+
+    
+    <!-- Header Container -->
+    <div class="relative max-w-full m-0 mx-auto bg-white drop-shadow-lg">
+        <div class="max-w-full mx-auto sm:max-w-4xl">
+            <div class="flex flex-col items-center justify-between p-2 sm:flex-row">
+                <div class="px-2 py-2 font-sans sm:py-0">
+                    <p class="text-xl font-bold text-gray-600 sm:text-md">Title</p>
+                </div>
+                
+                <!-- Segmented Control -->
+                <div class="rounded-lg bg-gradient-to-b from-slate-200 to-slate-50 ring-1 ring-slate-200">
+                    <div class="flex flex-row justify-between space-x-1 font-sans text-sm font-medium">
+                        <div class="px-6 py-2 bg-transparent rounded-lg group hover:bg-slate-200">
+                            <p class="text-gray-600 group-hover:text-gray-700">Code</p>
+                        </div>
+                        <div class="px-6 py-2 rounded-lg bg-gradient-to-b from-white to-gray-50 ring-1 ring-slate-200">
+                            <p class="text-gray-600">Tools</p>
+                        </div>
+                        <div class="px-6 py-2 bg-transparent rounded-lg group hover:bg-slate-200">
+                            <p class="text-gray-600 group-hover:text-gray-700">Blog</p>
+                        </div>
+                        <div class="px-6 py-2 bg-transparent rounded-lg group hover:bg-slate-200">
+                            <p class="text-gray-600 group-hover:text-gray-700">About</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- /Segmented Control -->
+            </div>
         </div>
-        <div class="rounded-lg bg-gradient-to-b from-white to-gray-50 py-2 px-6 ring-1 ring-slate-200">
-          <p class="text-gray-600">Tools</p>
-        </div>
-        <div class="group rounded-lg bg-transparent py-2 px-6 hover:bg-slate-200">
-          <p class="text-gray-600 group-hover:text-gray-700">Blog</p>
-        </div>
-        <div class="group rounded-lg bg-transparent py-2 px-6 hover:bg-slate-200">
-          <p class="text-gray-600 group-hover:text-gray-700">About</p>
-        </div>
-      </div>
     </div>
-    <!-- /Segmented Control -->
-  </div>
-</div>
-<!-- /Header Container -->
-
-<!-- Header Container -->
-<div class="relative m-0 mx-auto max-w-full bg-white drop-shadow-lg">
-  <div class="max-w-full mx-auto sm:max-w-4xl">
-    <div class="flex flex-col items-center justify-between p-2 sm:flex-row">
-      <div class="px-2 py-2 font-sans sm:py-0">
-        <p class="sm:text-md text-xl font-bold text-gray-600">Title</p>
-      </div>
-
-      <!-- Segmented Control -->
-      <div class="rounded-lg bg-gradient-to-b from-slate-200 to-slate-50 ring-1 ring-slate-200">
-        <div class="flex flex-row justify-between space-x-1 font-sans text-sm font-medium">
-          <div class="group rounded-lg bg-transparent py-2 px-6 hover:bg-slate-200">
-            <p class="text-gray-600 group-hover:text-gray-700">Code</p>
-          </div>
-          <div class="rounded-lg bg-gradient-to-b from-white to-gray-50 py-2 px-6 ring-1 ring-slate-200">
-            <p class="text-gray-600">Tools</p>
-          </div>
-          <div class="group rounded-lg bg-transparent py-2 px-6 hover:bg-slate-200">
-            <p class="text-gray-600 group-hover:text-gray-700">Blog</p>
-          </div>
-          <div class="group rounded-lg bg-transparent py-2 px-6 hover:bg-slate-200">
-            <p class="text-gray-600 group-hover:text-gray-700">About</p>
-          </div>
+    <!-- /Header Container -->
+    
+    <div class="h-16 bg-transparent"></div>
+    
+    <!-- Header Container -->
+    <div class="relative max-w-full m-0 mx-auto bg-white drop-shadow-lg">
+        <div class="max-w-full mx-auto sm:max-w-4xl">
+            <div class="flex flex-col items-center justify-between p-2 sm:flex-row">
+                <div class="px-2 py-2 font-sans sm:py-0">
+                    <p class="text-xl font-bold text-gray-600 sm:text-md">Title</p>
+                </div>
+                
+                <!-- Segmented Control -->
+                <div class="rounded-lg bg-gradient-to-b from-slate-200 to-slate-50 ring-1 ring-slate-200">
+                    <div class="flex flex-row justify-between space-x-1 font-sans text-sm font-medium">
+                        <div class="px-6 py-2 rounded-lg group bg-gradient-to-b from-transparent to-transparent hover:from-white hover:to-gray-50">
+                            <p class="text-gray-600 group-hover:text-gray-700">Code</p>
+                        </div>
+                        <div class="px-6 py-2 rounded-lg bg-gradient-to-b from-blue-500 to-blue-700 ring-1 ring-slate-200">
+                            <p class="text-white">Tools</p>
+                        </div>
+                        <div class="px-6 py-2 rounded-lg group bg-gradient-to-b from-transparent to-transparent hover:from-white hover:to-gray-50">
+                            <p class="text-gray-600 group-hover:text-gray-700">Blog</p>
+                        </div>
+                        <div class="px-6 py-2 rounded-lg group bg-gradient-to-b from-transparent to-transparent hover:from-white hover:to-gray-50">
+                            <p class="text-gray-600 group-hover:text-gray-700">About</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- /Segmented Control -->
+            </div>
         </div>
-      </div>
-      <!-- /Segmented Control -->
     </div>
-  </div>
-</div>
-<!-- /Header Container -->
-
-<div class="bg-gradient-to-b from-white to-gray-100 h-16"></div>
-
-<!-- Header Container -->
-<div class="relative m-0 mx-auto max-w-full bg-white drop-shadow-lg">
-  <div class="max-w-full mx-auto sm:max-w-4xl">
-    <div class="flex flex-col items-center justify-between p-2 sm:flex-row">
-      <div class="px-2 py-2 font-sans sm:py-0">
-        <p class="sm:text-md text-xl font-bold text-gray-600">Title</p>
-      </div>
-
-      <!-- Segmented Control -->
-      <div class="rounded-lg bg-gradient-to-b from-slate-200 to-slate-50 ring-1 ring-slate-200">
-        <div class="flex flex-row justify-between space-x-1 font-sans text-sm font-medium">
-          <div class="group rounded-lg py-2 px-6 bg-gradient-to-b from-transparent to-transparent hover:from-white hover:to-gray-50">
-            <p class="text-gray-600 group-hover:text-gray-700">Code</p>
-          </div>
-          <div class="rounded-lg bg-gradient-to-b from-blue-500 to-blue-700 py-2 px-6 ring-1 ring-slate-200">
-            <p class="text-white">Tools</p>
-          </div>
-          <div class="group rounded-lg py-2 px-6 bg-gradient-to-b from-transparent to-transparent hover:from-white hover:to-gray-50">
-            <p class="text-gray-600 group-hover:text-gray-700">Blog</p>
-          </div>
-          <div class="group rounded-lg py-2 px-6 bg-gradient-to-b from-transparent to-transparent hover:from-white hover:to-gray-50">
-            <p class="text-gray-600 group-hover:text-gray-700">About</p>
-          </div>
+    <!-- /Header Container -->
+    
+    <div class="h-16 bg-transparent"></div>
+    
+    <!-- Header Container -->
+    <div class="relative max-w-full m-0 mx-auto font-mono bg-zinc-900">
+        <div class="max-w-full mx-auto sm:max-w-4xl">
+            <div class="flex flex-col items-center justify-between p-2 sm:flex-row">
+                <div class="px-2 py-2 sm:py-0">
+                    <p class="text-lg font-bold text-green-400 sm:text-md">> site title</p>
+                </div>
+                
+                <!-- Segmented Control -->
+                <div class="ring-2 ring-zinc-700">
+                    <div class="flex flex-row justify-between space-x-1 text-sm font-medium">
+                        <div class="px-6 py-2 bg-transparent group hover:bg-blue-800">
+                            <p class="text-white">/code</p>
+                        </div>
+                        <div class="px-6 py-2 bg-blue-600 group hover:bg-blue-400">
+                            <p class="text-white">/tools</p>
+                        </div>
+                        <div class="px-6 py-2 bg-transparent group hover:bg-blue-800">
+                            <p class="text-white">/blog</p>
+                        </div>
+                        <div class="px-6 py-2 bg-transparent group hover:bg-blue-800">
+                            <p class="text-white">/about</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- /Segmented Control -->
+            </div>
         </div>
-      </div>
-      <!-- /Segmented Control -->
     </div>
-  </div>
-</div>
-<!-- /Header Container -->
-
-<div class="bg-gradient-to-b from-white to-gray-100 h-16"></div>
-
-<!-- Header Container -->
-<div class="font-mono relative m-0 mx-auto max-w-full bg-zinc-900">
-  <div class="max-w-full mx-auto sm:max-w-4xl">
-    <div class="flex flex-col items-center justify-between p-2 sm:flex-row">
-      <div class="px-2 py-2 sm:py-0">
-        <p class="sm:text-md text-lg font-bold text-green-400">> site title</p>
-      </div>
-
-      <!-- Segmented Control -->
-      <div class="ring-2 ring-zinc-700">
-        <div class="flex flex-row justify-between space-x-1 text-sm font-medium">
-          <div class="group bg-transparent py-2 px-6 hover:bg-blue-800">
-            <p class="text-white">/code</p>
-          </div>
-          <div class="group bg-blue-600 py-2 px-6 hover:bg-blue-400">
-            <p class="text-white">/tools</p>
-          </div>
-          <div class="group bg-transparent py-2 px-6 hover:bg-blue-800">
-            <p class="text-white">/blog</p>
-          </div>
-          <div class="group bg-transparent py-2 px-6 hover:bg-blue-800">
-            <p class="text-white">/about</p>
-          </div>
+    <!-- /Header Container -->
+    
+    
+    <div class="h-16 bg-transparent"></div>
+    
+    <!-- Header Container -->
+    <div class="relative max-w-full m-0 mx-auto font-sans">
+        <div class="max-w-full mx-auto sm:max-w-4xl">
+            <div class="flex flex-col items-center justify-between p-2 sm:flex-row">
+                <div class="px-2 py-2 sm:py-0">
+                    <p class="text-lg font-bold sm:text-md text-black/90">site title</p>
+                </div>
+                
+                <!-- Segmented Control -->
+                <div class="rounded-lg bg-slate-200/50">
+                    <div class="flex flex-row justify-between space-x-1 text-sm font-medium">
+                        <div class="px-6 py-2 bg-transparent rounded-lg group hover:bg-slate-300">
+                            <p class="text-slate-800/80">code</p>
+                        </div>
+                        <div class="px-6 py-2 rounded-lg group bg-slate-800/10">
+                            <p class="font-bold text-blue-600">tools</p>
+                        </div>
+                        <div class="px-6 py-2 bg-transparent group">
+                            <p class="text-slate-800/80">blog</p>
+                        </div>
+                        <div class="px-6 py-2 bg-transparent group">
+                            <p class="text-slate-800/80">about</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- /Segmented Control -->
+            </div>
         </div>
-      </div>
-      <!-- /Segmented Control -->
     </div>
-  </div>
-</div>
-<!-- /Header Container -->
-
-
-<div class="bg-gradient-to-b from-white to-gray-100 h-16"></div>
-
-<!-- Header Container -->
-<div class="font-sans relative m-0 mx-auto max-w-full">
-  <div class="max-w-full mx-auto sm:max-w-4xl">
-    <div class="flex flex-col items-center justify-between p-2 sm:flex-row">
-      <div class="px-2 py-2 sm:py-0">
-        <p class="sm:text-md text-lg font-bold text-black/90">site title</p>
-      </div>
-
-      <!-- Segmented Control -->
-      <div class="rounded-lg bg-slate-200/50">
-        <div class="flex flex-row justify-between space-x-1 text-sm font-medium">
-          <div class="group rounded-lg bg-transparent hover:bg-slate-300 py-2 px-6">
-            <p class="text-slate-800/80">code</p>
-          </div>
-          <div class="group py-2 px-6 rounded-lg bg-slate-800/10">
-            <p class="text-blue-600 font-bold">tools</p>
-          </div>
-          <div class="group bg-transparent py-2 px-6">
-            <p class="text-slate-800/80">blog</p>
-          </div>
-           <div class="group bg-transparent py-2 px-6">
-            <p class="text-slate-800/80">about</p>
-          </div>
+    <!-- /Header Container -->
+    
+    
+    <div class="h-16 border-b bg-gradient-to-b from-gray-100 to-white"></div>
+    
+    <!-- Header Container -->
+    <div class="relative max-w-full m-0 mx-auto font-sans bg-white/50 backdrop-blur-lg">
+        <div class="max-w-full mx-auto sm:max-w-4xl">
+            <div class="flex flex-col items-center justify-between p-2 sm:flex-row">
+                <div class="px-2 py-2 sm:py-0">
+                    <p class="text-lg font-bold sm:text-md text-black/90">site title 5</p>
+                </div>
+                
+                <!-- Segmented Control -->
+                <div class="bg-transparent">
+                    <div class="flex flex-row justify-between space-x-1 text-sm font-medium">
+                        <div class="px-6 py-2 bg-transparent rounded-lg group hover:bg-slate-200">
+                            <p class="text-slate-800/80">code</p>
+                        </div>
+                        <div class="px-6 py-2 bg-blue-600 rounded-lg group">
+                            <p class="text-white">tools</p>
+                        </div>
+                        <div class="px-6 py-2 bg-transparent rounded-lg group hover:bg-slate-200">
+                            <p class="text-slate-800/80">blog</p>
+                        </div>
+                        <div class="px-6 py-2 bg-transparent rounded-lg group hover:bg-slate-200">
+                            <p class="text-slate-800/80">about</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- /Segmented Control -->
+            </div>
         </div>
-      </div>
-      <!-- /Segmented Control -->
     </div>
-  </div>
-</div>
-<!-- /Header Container -->
+    <!-- /Header Container -->
+
+    <div class="h-64 mb-64 bg-transparent"></div>
+
+    
+</body>
 
 
-<div class="bg-gradient-to-b from-gray-100 to-white h-16 border-b"></div>
-
-<!-- Header Container -->
-<div class="font-sans relative m-0 mx-auto max-w-full">
-  <div class="max-w-full mx-auto sm:max-w-4xl">
-    <div class="flex flex-col items-center justify-between p-2 sm:flex-row">
-      <div class="px-2 py-2 sm:py-0">
-        <p class="sm:text-md text-lg font-bold text-black/90">site title</p>
-      </div>
-
-      <!-- Segmented Control -->
-      <div class="bg-transparent">
-        <div class="flex flex-row justify-between space-x-1 text-sm font-medium">
-          <div class="group rounded-lg bg-transparent hover:bg-slate-200 py-2 px-6">
-            <p class="text-slate-800/80">code</p>
-          </div>
-          <div class="group py-2 px-6 rounded-lg bg-blue-600">
-            <p class="text-white">tools</p>
-          </div>
-          <div class="group rounded-lg bg-transparent hover:bg-slate-200 py-2 px-6">
-            <p class="text-slate-800/80">blog</p>
-          </div>
-          <div class="group rounded-lg bg-transparent hover:bg-slate-200 py-2 px-6">
-            <p class="text-slate-800/80">about</p>
-          </div>
-        </div>
-      </div>
-      <!-- /Segmented Control -->
-    </div>
-  </div>
-</div>
-<!-- /Header Container -->
-
+</html>
