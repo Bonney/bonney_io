@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    maxWidth: {
+                        'article': '820px',
+                    },
+                    colors: {
+                        'clifford': '#da373d',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <title>Minimal Page</title>
+    <meta name="description" content="Site description">
+    
+    <!-- Recommended minimum -->
+    <meta property="og:title" content="Site title">
+    <meta property="og:description" content="Site description">
+    <meta property="og:image" content="img/site-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- You could also inline the stylesheet -->
+    <link rel="stylesheet" href="./styles.css">
+    
+</head>
+<body class="bg-zinc-50">
+
+    
+
+    <header class="">
+        <!-- Header Container -->
+    <div class="relative max-w-full m-0 mx-auto bg-gradient-to-b from-zinc-200 to-zinc-50">
+        <div class="max-w-full mx-auto">
+            <div class="flex flex-col items-center justify-between p-2 sm:flex-row">
+                <div class="px-2 py-2 font-sans sm:py-0">
+                    <p class="font-mono text-xl font-bold text-zinc-900 sm:text-md">bonney.io</p>
+                </div>
+                
+                <!-- Segmented Control -->
+                <div class="rounded-lg ring-1 ring-zinc-300">
+                    
+                    <div class="flex flex-row justify-between space-x-0 font-mono text-sm font-medium">
+                        <div class="px-6 py-2 bg-transparent rounded-l-lg group hover:bg-zinc-200">
+                            <p class="text-zinc-800">Projects</p>
+                        </div>
+                        <div class="px-6 py-2 rounded-lg bg-zinc-50 ring-1 ring-zinc-300">
+                            <p class="text-zinc-800">Blog</p>
+                        </div>
+                        <div class="px-6 py-2 bg-transparent rounded-r-lg group hover:bg-zinc-200">
+                            <p class="text-zinc-800">Code</p>
+                        </div>
+                        <div class="px-6 py-2 bg-transparent rounded-lg group hover:bg-zinc-200">
+                            <p class="text-zinc-800">About</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- /Segmented Control -->
+            </div>
+        </div>
+    </div>
+    <!-- /Header Container -->
+    </header>
+    
+    <main class="p-6 mx-auto max-w-article">
+        
+        <article class="font-mono prose max-w-none">
+            
+            <h2 class="post__headline"><p>How to post to mastodon automatically from an RSS Feed</p></h2>
+            <p>There are countless plugins and integrations for autoposting stuff to Twitter, but I could not find a single service that supports mastodon yet, luckily you can set up autoposting of your RSS feed items to mastodon pretty easily yourself!</p>
+            <h2>1. Create an application on your mastodon instance</h2>
+            <p>This might differ from instance to instance.<br />
+                For <a href="https://mastodon.social/">mastodon.social</a> you can get there by clicking &quot;Preferences &gt; Development &gt; Your applications&quot; or click <a href="https://mastodon.social/settings/applications">here</a>.</p>
+                <p>Create a new App &amp; Name it. You don't need to fill in the &quot;Redirect URI&quot;. </p>
+                <p>Set the scopes accordingly. We only need our app to have permission post new toots, so check &quot;<strong>write:statuses</strong>&quot; and uncheck everything else.</p>
+                <p>Save your application and note down the access token that is displayed at the top of the application's settings screen.</p>
+                <h2>2. Set up your Service of choice</h2>
+                <p>There are several services that allow you to run tasks and link different webservices, I personally like to use <a href="https://zapier.com/">Zapier</a> or sometimes <a href="https://ifttt.com/discover">IFTTT</a>. </p>
+                <p>I'll go through the steps required for Zapier in this Article, if you need help setting up some other service, <a href="https://mastodon.social/@kanni">let me know</a> and I'll add it to this guide.</p>
+                <h3>2.1 Zapier</h3>
+                <h4>2.1.1 Set up Trigger</h4>
+                <p>As a Trigger, choose &quot;RSS by Zapier&quot; and select &quot;New Item in Feed&quot;.<br />
+                    In the following step input your feed URL.<br />
+                    Run the test! It should look something like this:</p>
+                    <figure class="bordered"><img src="https://lukas.io/content/38-autoposting-rss-to-mastodon/test.png" alt="test" srcset="https://lukas.io/content/38-autoposting-rss-to-mastodon/test.png 835w, https://lukas.io/thumbs/autoposting-rss-to-mastodon/test-480x406.png 480w, https://lukas.io/thumbs/autoposting-rss-to-mastodon/test-768x650.png 768w, https://lukas.io/thumbs/autoposting-rss-to-mastodon/test-835x707.png 835w" sizes="(max-width: 835px) 100vw, 835px"></figure>
+                    <h4>2.1.2 Set up Action</h4>
+                    <p>As an action choose &quot;Webhooks by Zapier&quot; and select &quot;POST&quot;</p>
+                    <p>Enter  this</p>
+                    <pre><code>https://mastodon.social/api/v1/statuses?access_token=123453442341234</code></pre>
+                    <p>as the URL, replace &quot;123453442341234&quot; by the access token for your application you got in step 1. of this guide.</p>
+                    <p>In the <strong><em>Data</em></strong> section enter &quot;status&quot; as key and use the editor to pull in items from your feed, format the status as you like. Mine looks like this:</p>
+                    <figure class="bordered"><img src="https://lukas.io/content/38-autoposting-rss-to-mastodon/data.png" alt="data" srcset="https://lukas.io/content/38-autoposting-rss-to-mastodon/data.png 812w, https://lukas.io/thumbs/autoposting-rss-to-mastodon/data-480x144.png 480w, https://lukas.io/thumbs/autoposting-rss-to-mastodon/data-768x230.png 768w, https://lukas.io/thumbs/autoposting-rss-to-mastodon/data-812x243.png 812w" sizes="(max-width: 812px) 100vw, 812px"></figure>
+                    <p>Leave the rest of the fields with their default settings.<br />
+                        Continue and test. The test will create a new, public toot on your mastodon account.<br />
+                        Now save and activate your Zap.</p>
+                        <p>That's it!</p>
+                        <p>Whenever there's a new item in your RSS feed,  Zapier will create a post on your mastodon account, like this:</p>
+                        <iframe src="https://mastodon.social/@kanni/100711692543356788/embed" class="mastodon-embed" style="max-width: 100%; border: 0"></iframe><script src="https://mastodon.social/embed.js" async="async"></script>
+                        nice.        <footer class="post__footer post__footer--index">
+                            <a href="https://lukas.io/autoposting-rss-to-mastodon">September 2018</a>
+                            <button class="like-button" data-post-id="autoposting-rss-to-mastodon"><span class="like-button__number">7</span></button></footer>    </article>
+                            
+                            
+                        </main>
+                        
+                    </body>
+                    </html>
