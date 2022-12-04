@@ -9,7 +9,8 @@
             theme: {
                 extend: {
                     maxWidth: {
-                        'article': '820px',
+                        'article-sm': '42ch',
+                        'article': '84ch',
                     },
                     colors: {
                         'clifford': '#da373d',
@@ -32,49 +33,47 @@
     <link rel="stylesheet" href="./styles.css">
     
 </head>
-<body class="bg-zinc-50">
+<body class="mb-24 bg-zinc-50">
 
     
 
-    <header class="">
+    <header class="sticky top-0 z-50">
         <!-- Header Container -->
-    <div class="relative max-w-full m-0 mx-auto bg-gradient-to-b from-zinc-200 to-zinc-50">
+    <div class="relative max-w-full mx-2 mx-auto my-0 backdrop-blur">
         <div class="max-w-full mx-auto">
             <div class="flex flex-col items-center justify-between p-2 sm:flex-row">
-                <div class="px-2 py-2 font-sans sm:py-0">
-                    <p class="font-mono text-xl font-bold text-zinc-900 sm:text-md">bonney.io</p>
+                <div class="px-2 py-4 font-sans sm:py-0">
+                    <p class="font-mono text-xl font-bold text-zinc-700 sm:text-md"><span class="text-cyan-500">✱</span> bonney.io</p>
                 </div>
                 
                 <!-- Segmented Control -->
-                <div class="rounded-lg ring-1 ring-zinc-300">
-                    
+                <div class="rounded-lg shadow-inner ring-1 ring-zinc-300 bg-zinc-200/50">
                     <div class="flex flex-row justify-between space-x-0 font-mono text-sm font-medium">
                         <div class="px-6 py-2 bg-transparent rounded-l-lg group hover:bg-zinc-200">
-                            <p class="text-zinc-800">Projects</p>
+                            <p class="text-zinc-800">Coding</p>
                         </div>
                         <div class="px-6 py-2 rounded-lg bg-zinc-50 ring-1 ring-zinc-300">
-                            <p class="text-zinc-800">Blog</p>
+                            <p class="text-zinc-800">Writing</p>
                         </div>
                         <div class="px-6 py-2 bg-transparent rounded-r-lg group hover:bg-zinc-200">
-                            <p class="text-zinc-800">Code</p>
-                        </div>
-                        <div class="px-6 py-2 bg-transparent rounded-lg group hover:bg-zinc-200">
                             <p class="text-zinc-800">About</p>
                         </div>
                     </div>
                 </div>
-                <!-- /Segmented Control -->
+
+               
             </div>
         </div>
     </div>
     <!-- /Header Container -->
     </header>
     
-    <main class="p-6 mx-auto max-w-article">
+    <main class="p-6 mx-auto rounded max-w-article">
         
-        <article class="font-mono prose max-w-none">
+        <article class="font-mono prose prose-zinc prose-a:text-cyan-500 max-w-none">
             
-            <h2 class="post__headline"><p>How to post to mastodon automatically from an RSS Feed</p></h2>
+            <h1>How to Write an Article</h1>
+            <h2>Automatically positng to Mastodon from RSS</h2>
             <p>There are countless plugins and integrations for autoposting stuff to Twitter, but I could not find a single service that supports mastodon yet, luckily you can set up autoposting of your RSS feed items to mastodon pretty easily yourself!</p>
             <h2>1. Create an application on your mastodon instance</h2>
             <p>This might differ from instance to instance.<br />
