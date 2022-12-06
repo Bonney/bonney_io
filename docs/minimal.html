@@ -28,6 +28,7 @@
     <meta property="og:description" content="Site description">
     <meta property="og:image" content="img/site-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#103336">
     
     <!-- You could also inline the stylesheet -->
     <link rel="stylesheet" href="./styles.css">
@@ -35,20 +36,19 @@
 </head>
 <body class="mb-24 bg-zinc-50">
 
-    
-
-    <header class="sticky top-0 z-50">
+    <header class="sticky top-0 z-50 mb-12">
         <!-- Header Container -->
-    <div class="relative max-w-full mx-2 mx-auto my-0 backdrop-blur">
+    <div class="relative max-w-full mx-2 mx-auto my-0 backdrop-blur bg-gradient-to-b from-zinc-300/80 to-zinc-50/80">
         <div class="max-w-full mx-auto">
-            <div class="flex flex-col items-center justify-between p-2 sm:flex-row">
-                <div class="px-2 py-4 font-sans sm:py-0">
-                    <p class="font-mono text-xl font-bold text-zinc-700 sm:text-md"><span class="text-cyan-500">✱</span> bonney.io</p>
+            <div class="flex flex-col items-center justify-between p-3 font-sans sm:flex-row">
+                <div class="flex flex-row items-center px-2 py-4 space-x-4 sm:py-0">
+                    <img src="img/2022-Round.png" class="w-8 h-8">
+                    <p class="text-xl font-bold text-zinc-700 sm:text-lg">Matt Bonney</p>
                 </div>
                 
                 <!-- Segmented Control -->
                 <div class="rounded-lg shadow-inner ring-1 ring-zinc-300 bg-zinc-200/50">
-                    <div class="flex flex-row justify-between space-x-0 font-mono text-sm font-medium">
+                    <div class="flex flex-row justify-between space-x-0 text-sm font-medium">
                         <div class="px-6 py-2 bg-transparent rounded-l-lg group hover:bg-zinc-200">
                             <p class="text-zinc-800">Coding</p>
                         </div>
@@ -70,10 +70,12 @@
     
     <main class="p-6 mx-auto rounded max-w-article">
         
-        <article class="font-mono prose prose-zinc prose-a:text-cyan-500 max-w-none">
+        <article class="font-sans prose prose-lg prose-zinc prose-a:text-cyan-500 max-w-none">
             
             <h1>How to Write an Article</h1>
             <h2>Automatically positng to Mastodon from RSS</h2>
+            <img src="img/breakwater.jpg">
+
             <p>There are countless plugins and integrations for autoposting stuff to Twitter, but I could not find a single service that supports mastodon yet, luckily you can set up autoposting of your RSS feed items to mastodon pretty easily yourself!</p>
             <h2>1. Create an application on your mastodon instance</h2>
             <p>This might differ from instance to instance.<br />
