@@ -1,187 +1,87 @@
-<!-- JOHN DOE’S PAGE - https://github.com/cadars/john-doe/ -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#0f172a">
-
-    <title>MB</title>
-    <meta name="description" content="MB Website">
+    <script src="https://app.embed.im/snow.js" defer></script>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script defer>
+        /* https://embed.im/snow */
+var embedimSnow = document.getElementById("embedim--snow");
+if (!embedimSnow) {
+    function embRand(a, b) {
+        return Math.floor(Math.random() * (b - a + 1)) + a
+    }
+    var embCSS = '.embedim-snow{position: absolute;width: 10px;height: 10px;background: white;border-radius: 50%;margin-top:-10px;}';
+    var embHTML = '';
+    for (i = 1; i < 200; i++) {
+        embHTML += '<i class="embedim-snow"></i>';
+        var rndX = (embRand(0, 1000000) * 0.0001),
+            rndO = embRand(-100000, 100000) * 0.0001,
+            rndT = (embRand(3, 8) * 10).toFixed(2),
+            rndS = (embRand(0, 10000) * 0.0001).toFixed(2);
+        embCSS += '.embedim-snow:nth-child(' + i + '){' + 'opacity:' + (embRand(1, 10000) * 0.0001).toFixed(2) + ';' + 'transform:translate(' + rndX.toFixed(2) + 'vw,-10px) scale(' + rndS + ');' + 'animation:fall-' + i + ' ' + embRand(10, 30) + 's -' + embRand(0, 30) + 's linear infinite' + '}' + '@keyframes fall-' + i + '{' + rndT + '%{' + 'transform:translate(' + (rndX + rndO).toFixed(2) + 'vw,' + rndT + 'vh) scale(' + rndS + ')' + '}' + 'to{' + 'transform:translate(' + (rndX + (rndO / 2)).toFixed(2) + 'vw, 105vh) scale(' + rndS + ')' + '}' + '}'
+    }
+    embedimSnow = document.createElement('div');
+    embedimSnow.id = 'embedim--snow';
+    embedimSnow.innerHTML = '<style>#embedim--snow{position:fixed;left:0;top:0;bottom:0;width:100vw;height:100vh;overflow:hidden;z-index:9999999;pointer-events:none}' + embCSS + '</style>' + embHTML;
+    document.body.appendChild(embedimSnow)
+}
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    maxWidth: {
+                        'article-sm': '42ch',
+                        'article': '84ch',
+                    },
+                    colors: {
+                        'clifford': '#da373d',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <title>Matt Bonney</title>
+    <meta name="description" content="Site description">
     
     <!-- Recommended minimum -->
     <meta property="og:title" content="Site title">
     <meta property="og:description" content="Site description">
     <meta property="og:image" content="img/site-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#103336">
     
     <!-- You could also inline the stylesheet -->
-    <!-- <link rel="stylesheet" href="styles.css"> -->
-    
-    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'background': '#203970',
-                        'accent': '#67CCCA',
-                    },
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="./styles.css">
     
 </head>
+<body class="bg-fixed bg-gradient-to-b from-[#000118] to-[#203970]">
 
-<body class="max-w-full bg-slate-50">
-    
-    <section class="max-w-full pt-96 mb-12 bg-fixed bg-cover bg-top bg-slate-800" 
-             style="background-image: url(img/dynamic-wang-irn9H9-Kfq4-unsplash.jpg)">
+    <div class="flex flex-col items-center justify-around h-screen">
 
-        <!-- <img src="img/2022-Round.png" alt="" class="py-4 mx-auto" style="max-width: 10rem;""> -->
-        
-        <header class="relative max-w-4xl px-4 mx-auto font-mono">
-            <div class="flex items-baseline justify-between text-sm text-white">
-                <p class="font-bold text-md text-white">bonney.io</p>
-                <div class="flex items-center justify-end pt-2 space-x-2">
-                    <!-- REFERENCE: INACTIVE TAB, GLASS STYLE -->
-                    <a href="">
-                        <p class="px-4 pt-2 pb-3 rounded-t backdrop-brightness-150 hover:backdrop-brightness-200">
-                            apps
-                        </p>
-                    </a>
+        <div class="flex flex-col items-center gap-8">
+            <img src="img/2022-Round.png" class="w-64 h-64">
+            <h1 class="text-5xl font-semibold text-slate-100">Matt Bonney</h1>
+        </div>
 
-                     <!-- REFERENCE: INACTIVE TAB, GLASS STYLE -->
-                     <a href="">
-                        <p class="px-4 pt-2 pb-3 rounded-t backdrop-brightness-150 hover:backdrop-brightness-200">
-                            projects
-                        </p>
-                    </a>
+        <div class="flex flex-row items-center w-full max-w-lg gap-4 px-4 mx-auto">
+            <a href="https://github.com/bonney" class="text-center flex-grow flex-row p-4 bg-[#203970] rounded-xl">
+                <span class="font-medium text-slate-100 text-md">
+                    👨🏻‍💻 GitHub
+                </span>
+            </a>
+            <a href="https://mastodon.social/@bonney" class="text-center flex-grow flex-row p-4 bg-[#203970] rounded-xl">
+                <span class="font-medium text-slate-100 text-md">
+                    🐘 Mastodon
+                </span>
+            </a>
+        </div>
 
-                    <!-- REFERENCE: ACTIVE TAB -->
-                    <a href="">
-                        <p class="px-4 pt-2 pb-3 rounded-t bg-slate-50 text-slate-800">
-                            writing
-                        </p>
-                    </a>
-
-                     <!-- REFERENCE: INACTIVE TAB, GLASS STYLE -->
-                     <a href="">
-                        <p class="px-4 pt-2 pb-3 rounded-t backdrop-brightness-150 hover:backdrop-brightness-200">
-                            about
-                        </p>
-                    </a>
-                </div>
-            </div>
-        </header>
-    </section>
-    
-    <article class="max-w-4xl px-8 mx-auto prose prose-a:text-cyan-900 prose-a:decoration-cyan-400 prose-a:decoration-2">
-        
-        <section class="">
-            <p><a href="" class="font-bold">I spent the morning creating a modern book/reading tracker app in SwiftUI.</a> One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, so they get loaded only when needed. For images make sure to use the <code>loading="lazy"</code> attribute, so they get loaded only when needed.</p>
-            <figcaption class="">November 15 2022</figcaption>
-        </section>
-
-        <hr>
-
-        <section class="">
-            <p><a href="" class="class="font-bold"">The Flux Capacitor 3S Finally Makes Time Travel Mainstream.</a> One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, so they get loaded only when needed.</p>
-            <figcaption class="">November 14 2022</figcaption>
-        </section>
-        
-        <hr>
-        
-    </article>
-
-    <article class="max-w-4xl px-8 mx-auto prose prose-a:font-normal prose-a:text-cyan-900 prose-a:decoration-cyan-400 prose-a:decoration-2">
-        
-        <section class="">
-            
-            <p class="font-mono text-sm text-slate-500">November 15 2022</p>
-            
-            <h1>This is a full Post Title</h1>
-            
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-            
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-            
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-            
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-            
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-            
-        </section>
-
-        
-        <hr>
-        
-    </article>
-
-    <article class="max-w-4xl px-8 mx-auto prose prose-a:font-normal prose-a:text-cyan-900 prose-a:decoration-cyan-400 prose-a:decoration-2">
-        
-        <section class="">
-            
-            <p class="font-mono text-sm text-slate-500">November 15 2022</p>
-            
-            <h1>This is a full Post Title</h1>
-            
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-            
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-            
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-            
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-            
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-            
-        </section>
-
-        
-        <hr>
-        
-    </article>
-
-    <article class="max-w-4xl px-8 mx-auto prose prose-a:font-normal prose-a:text-cyan-900 prose-a:decoration-cyan-400 prose-a:decoration-2">
-        
-        <section class="">
-            
-            <p class="font-mono text-sm text-slate-500">November 15 2022</p>
-            
-            <h1>This is a full Post Title</h1>
-            
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-            
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-            
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-            
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-            
-            <p>One <em>could</em> use this setup to write <s>a blog</s> short updates. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>. For images make sure to use the <code>loading="lazy"</code> attribute, <a href="">so they get loaded only when needed</a>.</p>
-            
-        </section>
-
-        
-        <hr>
-        
-    </article>
-        
-    <div class="flex flex-col">
-        <div class="h-1 max-w-full bg-emerald-300"></div>
-        <div class="h-1 max-w-full bg-cyan-500"></div>
-        <div class="h-1 max-w-full bg-blue-600"></div>
     </div>
-    </body>
-    
-    </html>
+
+</body>
+
+</html>
