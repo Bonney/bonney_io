@@ -5,17 +5,28 @@
 
 import Swift
 
-protocol Tag {
+struct Tag {
     let class: String
     func render() -> String
 }
 
 struct Div: Tag {
-    let class: String
-    @resultBuilder let content: () -> Tag
+    let class: String...
+    let content: () -> Tag
+
+    init(class classes: String..., @resultBuilder content: () -> Tag) {
+        self.class = classes.joined()
+        self.content = content()
+    }   
 
     func render() -> String {
-
+        let children = content.render()
+        let output = """
+        <div class="\(self.class)">
+            \(children)
+        </div>
+        """
+        return output
     }
 }
 
