@@ -1,0 +1,30 @@
+[
+    {
+        "index": 1.0,
+        "date": "2022-06-10",
+        "title": "Example Title",
+        "subtitle": "This is an example subtitle field, good for expanding on the title.",
+        "details": [
+            {
+                "symbol": "star.fill",
+                "text": "Example item for line 1."
+            },
+            {
+                "symbol": "circle.fill",
+                "text": "This example is line 2."
+            }
+        ]
+    },
+    {
+        "index": 0.0,
+        "date": "2022-06-01",
+        "title": "Index Zero!",
+        "subtitle": "Something went wrong!",
+        "details": [
+            {
+                "symbol": "xmark",
+                "text": "You should never see this!"
+            }
+        ]
+    }
+]

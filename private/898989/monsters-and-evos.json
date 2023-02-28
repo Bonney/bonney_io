@@ -1,0 +1,276 @@
+{
+    "digimon": [
+        {
+            "name": "Agumon",
+            "img": "",
+            "stage": 3,
+            "families": [
+                "Reptile"
+            ],
+            "attributes": [
+                "Fire"
+            ],
+            "evolutions": [
+                { "name": "Greymon" }, { "name": "Tyranomon" }, { "name": "GeoGreymon" }
+            ]
+        },
+        {
+            "name": "Greymon",
+            "img": "",
+            "stage": 4,
+            "families": [
+                "Reptile"
+            ],
+            "attributes": [
+                "Fire"
+            ],
+            "evolutions": [
+                { "name": "MetalGreymon" }, { "name": "SkullGreymon" }, { "name": "Triceramon" }
+            ]
+        },
+        {
+            "name": "Tyranomon",
+            "img": "",
+            "stage": 4,
+            "families": [
+                "Reptile"
+            ],
+            "attributes": [
+                "Fire"
+            ],
+            "evolutions": [
+                { "name": "MetalTyranomon X" }, { "name": "Megadramon" }, { "name": "Triceramon" }
+            ]
+        },
+        {
+            "name": "GeoGreymon",
+            "img": "",
+            "stage": 4,
+            "families": [
+                "Reptile"
+            ],
+            "attributes": [
+                "Earth", "Fire"
+            ],
+            "evolutions": [
+                { "name": "RizeGreymon" }, { "name": "MetalGreymon" }, { "name": "Triceramon" }
+            ]
+        },
+        {
+            "name": "MetalGreymon",
+            "img": "",
+            "stage": 5,
+            "families": [
+                "Reptile"
+            ],
+            "attributes": [
+                "Fire", "Machine"
+            ],
+            "evolutions": [
+                { "name": "WarGreymon" }, { "name": "BlitzGreymon" }, { "name": "Mugendramon" }
+            ]
+        },
+        {
+            "name": "SkullGreymon",
+            "img": "",
+            "stage": 5,
+            "families": [
+                "Reptile", "Puppet"
+            ],
+            "attributes": [
+                "Dark", "Fire"
+            ],
+            "evolutions": [
+                { "name": "BlackWarGreymon" }, { "name": "Mugendramon" }, { "name": "RustTyranomon" }
+            ]
+        },
+        {
+            "name": "Triceramon",
+            "img": "",
+            "stage": 5,
+            "families": [
+                "Reptile"
+            ],
+            "attributes": [
+                "Earth"
+            ],
+            "evolutions": [
+                { "name": "UltimateBrachimon" }, { "name": "Chaosdramon X" }, { "name": "Volcanicdramon" }
+            ]
+        },
+        {
+            "name": "Megadramon",
+            "img": "",
+            "stage": 5,
+            "families": [
+                "Reptile", "Dragon"
+            ],
+            "attributes": [
+                "Fire", "Dark"
+            ],
+            "evolutions": [
+                { "name": "Megidramon" }, { "name": "Mugendramon" }, { "name": "Dukemon" }
+            ]
+        },
+        {
+            "name": "RizeGreymon",
+            "img": "",
+            "stage": 5,
+            "families": [
+                "Reptile"
+            ],
+            "attributes": [
+                "Fire", "Machine", "Weapon"
+            ],
+            "evolutions": [
+                { "name": "WarGreymon X" }, { "name": "BlitzGreymon" }, { "name": "Triceramon" }
+            ]
+        },
+        {
+            "name": "MetalTyranomon X",
+            "img": "",
+            "stage": 5,
+            "families": [
+                "Reptile"
+            ],
+            "attributes": [
+                "Fire", "Machine"
+            ],
+            "evolutions": [
+                { "name": "RustTyranomon" }, { "name": "Mugendramon" }, { "name": "Gundramon" }
+            ]
+        },
+        {
+            "name": "WarGreymon",
+            "img": "",
+            "stage": 6,
+            "families": [
+                "Reptile", "Humanoid"
+            ],
+            "attributes": [
+                "Fire", "Weapon"
+            ],
+            "evolutions": []
+        },
+        {
+            "name": "BlitzGreymon",
+            "img": "",
+            "stage": 6,
+            "families": [
+                "Reptile", "Humanoid"
+            ],
+            "attributes": [
+                "Electric", "Weapon"
+            ],
+            "evolutions": []
+        },
+        {
+            "name": "Mugendramon",
+            "img": "",
+            "stage": 6,
+            "families": [
+                "Dragon"
+            ],
+            "attributes": [
+                "Dark", "Machine"
+            ],
+            "evolutions": []
+        },
+        {
+            "name": "RustTyranomon",
+            "img": "",
+            "stage": 6,
+            "families": [
+                "Reptile"
+            ],
+            "attributes": [
+                "Fire", "Machine"
+            ],
+            "evolutions": []
+        },
+        {
+            "name": "BlackWarGreymon",
+            "img": "",
+            "stage": 6,
+            "families": [
+                "Reptile", "Humanoid"
+            ],
+            "attributes": [
+                "Fire", "Weapon", "Dark"
+            ],
+            "evolutions": []
+        },
+        {
+            "name": "UltimateBrachimon",
+            "img": "",
+            "stage": 6,
+            "families": [
+                "Reptile"
+            ],
+            "attributes": [
+                "Machine", "Earth"
+            ],
+            "evolutions": []
+        },
+        {
+            "name": "Chaosdramon X",
+            "img": "",
+            "stage": 6,
+            "families": [
+                "Dragon"
+            ],
+            "attributes": [
+                "Fire", "Machine"
+            ],
+            "evolutions": []
+        },
+        {
+            "name": "Volcanicdramon",
+            "img": "",
+            "stage": 6,
+            "families": [
+                "Avian", "Dragon"
+            ],
+            "attributes": [
+                "Fire", "Earth"
+            ],
+            "evolutions": []
+        },
+        {
+            "name": "Megidramon",
+            "img": "",
+            "stage": 6,
+            "families": [
+                "Dragon"
+            ],
+            "attributes": [
+                "Fire", "Dark"
+            ],
+            "evolutions": []
+        },
+        {
+            "name": "Dukemon",
+            "img": "",
+            "stage": 6,
+            "families": [
+                "Humanoid", "Dragon"
+            ],
+            "attributes": [
+                "Holy", "Weapon"
+            ],
+            "evolutions": []
+        },
+        {
+            "name": "Gundramon",
+            "img": "",
+            "stage": 6,
+            "families": [
+                "Dragon"
+            ],
+            "attributes": [
+                "Machine"
+            ],
+            "evolutions": []
+        },
+    ]
+}
