@@ -1,0 +1,84 @@
+[
+    {
+        "id": 0,
+        "title": "Archer's on the Pier",
+        "description": "Seafood Restaraunt",
+        "phone": "207-594-2435",
+        "location": {
+            "address": "58 Ocean St, Rockland, ME 04841",
+            "lat": 44.097861,
+            "lon": -69.105647 
+        },
+        "hours": {
+            "Monday": {
+                "OpenTime": "06:00",
+                "CloseTime": "21:00"
+            },
+            "Tuesday": {
+                "OpenTime": "06:00",
+                "CloseTime": "21:00"
+            },
+            "Wednesday": {
+                "OpenTime": "06:00",
+                "CloseTime": "21:00"
+            },
+            "Thursday": {
+                "OpenTime": "06:00",
+                "CloseTime": "21:00"
+            },
+            "Friday": {
+                "OpenTime": "08:00",
+                "CloseTime": "17:00"
+            },
+            "Saturday": {
+                "OpenTime": "Closed",
+                "CloseTime": "Closed"
+            },
+            "Sunday": {
+                "OpenTime": "Closed",
+                "CloseTime": "Closed"
+            }
+        }
+    },
+    {
+        "id": 1,
+        "title": "Trackside Station",
+        "description": "Pub-Style Restaraunt",
+        "phone": "207-123-4567",
+        "location": {
+            "address": "123 Some St, Rockland, ME 04841",
+            "lat": 0.5,
+            "lon": 0.2
+        },
+        "hours": {
+            "Monday": {
+                "OpenTime": "06:00",
+                "CloseTime": "21:00"
+            },
+            "Tuesday": {
+                "OpenTime": "06:00",
+                "CloseTime": "21:00"
+            },
+            "Wednesday": {
+                "OpenTime": "06:00",
+                "CloseTime": "21:00"
+            },
+            "Thursday": {
+                "OpenTime": "06:00",
+                "CloseTime": "21:00"
+            },
+            "Friday": {
+                "OpenTime": "08:00",
+                "CloseTime": "17:00"
+            },
+            "Saturday": {
+                "OpenTime": "Closed",
+                "CloseTime": "Closed"
+            },
+            "Sunday": {
+                "OpenTime": "Closed",
+                "CloseTime": "Closed"
+            }
+        }
+    }
+]
