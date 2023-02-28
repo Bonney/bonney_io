@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.bg-gradient-pride {
+    background-image:linear-gradient(90deg, rgb(239 68 68 / 0%), #ef4444, #f97316, #eab308, #4ade80, #22c55e, #84cc16, #60a5fa, #3b82f6, #2563eb, #6366f1, #c084fc, #a855f7, rgb(168 85 247 / 0%))
+}
+
+.bg-gradient-pride-full {
+    background-image:linear-gradient(45deg, #ef4444, #f97316, #eab308, #4ade80, #22c55e, #84cc16, #60a5fa, #3b82f6, #2563eb, #6366f1, #c084fc, #a855f7)
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent;
+  @apply bg-gradient-to-br from-blue-500 to-cyan-500;
+}
+
+.gradient-text-health {
+  @apply bg-clip-text text-transparent;
+  @apply bg-gradient-to-br from-fuchsia-500 to-red-500;
+}
+
+.animated-rgb { 
+    /* height: 100%;
+    width: 100%; */
+    /* left:0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    position: absolute; */
+  background: linear-gradient(124deg, #ff2400, #e81d1d, #e8b71d, #e3e81d, #1de840, #1ddde8, #2b1de8, #dd00f3, #dd00f3);
+  background-size: 1800% 1800%;
+  
+  -webkit-animation: rainbow 36s ease infinite;
+  -z-animation: rainbow 36s ease infinite;
+  -o-animation: rainbow 36s ease infinite;
+    animation: rainbow 36s ease infinite;}
+  
+  @-webkit-keyframes rainbow {
+      0%{background-position:0% 82%}
+      50%{background-position:100% 19%}
+      100%{background-position:0% 82%}
+  }
+  @-moz-keyframes rainbow {
+      0%{background-position:0% 82%}
+      50%{background-position:100% 19%}
+      100%{background-position:0% 82%}
+  }
+  @-o-keyframes rainbow {
+      0%{background-position:0% 82%}
+      50%{background-position:100% 19%}
+      100%{background-position:0% 82%}
+  }
+  @keyframes rainbow { 
+      0%{background-position:0% 82%}
+      50%{background-position:100% 19%}
+      100%{background-position:0% 82%}
+  }
