@@ -1,3 +1,6 @@
+@font-face { font-family: JetBrains Mono; src: url('fonts/JetBrains-Regular.wott2'); } 
+ @font-face { font-family: JetBrains Mono; font-weight: bold; src: url('fonts/JetBrains-Bold.wott2');}
+
 .header { 
     display: flex;
     align-items: center;
