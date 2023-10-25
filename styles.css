@@ -35,6 +35,13 @@ header {
     justify-content: space-between;
 }
 
+@media (max-width: 640px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
 .header-logo {
     display: flex;
     align-items: center;
