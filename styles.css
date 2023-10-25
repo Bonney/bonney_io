@@ -1,36 +1,123 @@
 @font-face { font-family: JetBrains Mono; src: url('fonts/JetBrains-Regular.wott2'); } 
- @font-face { font-family: JetBrains Mono; font-weight: bold; src: url('fonts/JetBrains-Bold.wott2');}
+@font-face { font-family: JetBrains Mono; font-weight: bold; src: url('fonts/JetBrains-Bold.wott2');}
 
-.header { 
+@font-face {
+    font-family: "Prelude";
+    font-style: normal;
+    font-weight: regular;
+    src: url('fonts/prelude/Prelude-Medium.ttf');
+}
+
+@font-face {
+    font-family: "Prelude";
+    font-style: italic;
+    font-weight: regular;
+    src: url('fonts/prelude/Prelude-MediumOblique.ttf');
+}
+
+@font-face {
+    font-family: "Prelude";
+    font-style: normal;
+    font-weight: bold;
+    src: url('fonts/prelude/Prelude-Bold.ttf');
+}
+
+@font-face {
+    font-family: "Prelude";
+    font-style: italic;
+    font-weight: bold;
+    src: url('fonts/prelude/Prelude-BoldOblique.ttf');
+}
+
+header { 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-logo {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.header > img {
+.header-logo > img {
     width: 44px;
     height: 44px;
     border-radius: 22px;
 }
 
+.header-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: #f1f1f1;
-    margin-left: 20px;
-    margin-right: 20px;
 
+    margin-left: auto;
+    margin-right: auto;
     margin-top: 40px;
     margin-bottom: 40px;
+    padding: 16px;
+
+    font-family: "Prelude", sans-serif;
+
+    max-width: 672px;
 }
 
 article {
-    max-width: 616px;
-    margin-left: auto;
-    margin-right: auto;
-    font-family: "JetBrains Mono", monospace;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px lightgray solid;
+}
+
+article > time {
+    font-size: 12pt;
+    line-height: 1.0;
+    opacity: 0.6;
+}
+
+article > h1 {
+    font-size: 24pt;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+article > h2 {
+    font-size: 16pt;
+    font-weight: regular;
+    line-height: 1.2;
+}
+
+article > h3 {
+    font-size: 14pt;
+    font-weight: regular;
+    line-height: 1.2;
+    opacity: 0.6;
 }
 
 article > p {
     font-size: 13pt;
     line-height: 1.6;
+}
+
+article > ul {
+    font-size: 13pt;
+    line-height: 1.6;
+    padding-left: 16px;
+}
+
+article > ul > li {
+    margin-bottom: 8px;
+}
+
+footer > p {
+    color: grey;
 }
 
