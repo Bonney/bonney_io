@@ -64,6 +64,22 @@ html {
     scroll-behavior: smooth;
 }
 
+.blue {
+    color: #028BFF;
+}
+
+.purple {
+    color: #8D03FF;
+}
+
+.scarlet {
+    color: #FF2803;
+}
+
+.color-mastodon-purple {
+    color: #595AFF;
+}
+
 body {
     background-color: #f1f1f1;
     position: relative;
