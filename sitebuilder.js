@@ -18,12 +18,14 @@ const fs = require('fs');
 const path = require('path');
 const marked = require('marked');
 
-// Define the folder directory where the markdown posts are located
-const postsDir = path.join(__dirname, '/posts');
+// Posts are located in ./posts
+const postsDir = path.join(__dirname, 'posts');
 
 // Fetch each .md file in the postsDirectory
 fetch(postsDir)
   .then((posts) => {
+    console.log(posts);
+    console.log("fetched");
     // get the container DIV with id "posts"
     const postsContainer = document.getElementById('posts');
     postsContainer.innerHTML = '<h1>Hello?</h1>';
