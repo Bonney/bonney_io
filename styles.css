@@ -62,6 +62,7 @@ header {
 
 html {
     scroll-behavior: smooth;
+    height: 100%;
 }
 
 .blue {
@@ -84,11 +85,14 @@ body {
     background-color: #f1f1f1;
     position: relative;
 
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 40px;
-    margin-bottom: 40px;
+    min-height: 100%;
+    margin: 0 auto;
     padding: 16px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 
     font-family: "Prelude", sans-serif;
 
