@@ -3,14 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="stylesheet" href="styles.css">   
-    <link rel="stylesheet" href="gradients.css">   
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="gradients.css">
     <link rel="stylesheet" href="debug.css">
 
     <link rel="shortcut icon" href="img/favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Matt Bonney</title>
+    <!-- Primary Meta Tags -->
+    <title>Matt Bonney - iOS Developer</title>
+    <meta name="title" content="Matt Bonney - iOS Developer">
+    <meta name="description" content="iOS developer from Maine, building apps with Swift and SwiftUI. Creator of Wotter, a simple water-tracking app for iPhone and Apple Watch.">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bonney.io/">
+    <meta property="og:title" content="Matt Bonney - iOS Developer">
+    <meta property="og:description" content="iOS developer from Maine, building apps with Swift and SwiftUI. Creator of Wotter.">
+    <meta property="og:image" content="https://bonney.io/img/avatar-44x44@3x.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:url" content="https://bonney.io/">
+    <meta property="twitter:title" content="Matt Bonney - iOS Developer">
+    <meta property="twitter:description" content="iOS developer from Maine, building apps with Swift and SwiftUI. Creator of Wotter.">
 </head>
 <body>
     <header>
@@ -20,17 +36,54 @@
         </div>
 
         <div class="header-links">
-            <a rel="me" href="https://mastodon.social/@bonney" class="purple">🐘Mastodon</a>
-            <a href="https://mastodon.social/tags/Wotter" class="blue">💧Wotter</a>
-            <a href="https://github.com/Bonney/" class="scarlet">👨🏻‍💻GitHub</a>
-            <a href="https://bonney.github.io/MTG-Land-Calculator/" class="green">🃏MTG Lands</a>
+            <a rel="me" href="https://mastodon.social/@bonney" class="purple">🐘 Mastodon</a>
+            <a href="https://bsky.app/profile/bonney.io" class="bluesky">🦋 Bluesky</a>
+            <a href="https://github.com/Bonney/" class="scarlet">👨🏻‍💻 GitHub</a>
         </div>
     </header>
 
-    <article>
+    <section class="hero">
+        <p class="tagline">iOS developer from Maine, crafting apps with <strong>Swift</strong> and <strong>SwiftUI</strong>.</p>
+    </section>
+
+    <section class="featured-projects">
+        <h2>Projects</h2>
+        <div class="project-card">
+            <div class="project-info">
+                <h3 class="blue">Wotter</h3>
+                <p>A simple and friendly water-tracking app for iPhone and Apple Watch. Private by design, with no subscriptions.</p>
+                <a href="wotter/" class="project-link blue">Learn more &rarr;</a>
+            </div>
+        </div>
+        <div class="project-card">
+            <div class="project-info">
+                <h3 class="green">MTG Land Calculator</h3>
+                <p>An iPhone app for <em>Magic: The Gathering</em> players to calculate optimal land counts for their decks.</p>
+                <a href="https://bonney.github.io/MTG-Land-Calculator/" class="project-link green">Get it free on the App Store &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about">
+        <h2>About Me</h2>
         <p>
-            <strong>I'm a programmer from Maine, dabbling in iOS app development with Swift and SwiftUI.</strong> I come from an IT/computer repair background, and spent nearly a decade as a computer repair technician with a focus on Apple devices. Now, I'm working on some hobby Swift projects.
+            I come from an IT and computer repair background, having spent nearly a decade as a technician specializing in Apple devices. That hands-on experience with hardware and software gave me a deep appreciation for how things work under the hood.
         </p>
-    </article>
+        <p>
+            Now I channel that curiosity into building iOS apps. I'm drawn to creating tools that are simple, focused, and respect user privacy.
+        </p>
+        <p>
+            <a href="resume.html">View my resume &rarr;</a>
+        </p>
+    </section>
+
+    <footer>
+        <p>
+            <a rel="me" href="https://mastodon.social/@bonney">Mastodon</a> &middot;
+            <a href="https://bsky.app/profile/bonney.io">Bluesky</a> &middot;
+            <a href="https://github.com/Bonney/">GitHub</a> &middot;
+            <a href="resume.html">Resume</a>
+        </p>
+    </footer>
 </body>
 </html>

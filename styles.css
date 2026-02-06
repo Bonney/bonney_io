@@ -65,6 +65,15 @@ html {
     height: 100%;
 }
 
+a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+a:hover {
+    text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+}
+
 .blue {
     color: #028BFF;
 }
@@ -147,5 +156,93 @@ article > ul > li {
 
 footer > p {
     color: grey;
+}
+
+/* Hero Section */
+.hero {
+    padding: 32px 0;
+    border-bottom: 1px lightgray solid;
+}
+
+.hero .tagline {
+    font-size: 14pt;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Sections */
+section {
+    padding: 24px 0;
+    border-bottom: 1px lightgray solid;
+}
+
+section h2 {
+    /* font-family: Georgia, "Times New Roman", serif; */
+    font-size: 18pt;
+    /* font-style: italic; */
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 12px;
+}
+
+/* Featured Projects */
+.featured-projects .project-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.featured-projects .project-card:last-child {
+    margin-bottom: 0;
+}
+
+.featured-projects .project-info h3 {
+    font-size: 14pt;
+    margin: 0 0 6px 0;
+}
+
+.featured-projects .project-info p {
+    font-size: 11pt;
+    line-height: 1.5;
+    margin: 0 0 8px 0;
+}
+
+.featured-projects .project-link {
+    font-size: 11pt;
+}
+
+/* About Section */
+.about p {
+    font-size: 11pt;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+.about p:last-child {
+    margin-bottom: 0;
+}
+
+.about a {
+    color: inherit;
+}
+
+/* Footer */
+footer {
+    padding: 24px 0;
+}
+
+footer p {
+    font-size: 10pt;
+    color: #666;
+}
+
+footer a {
+    color: #666;
+}
+
+/* Green color for MTG link */
+.green {
+    color: #16a34a;
 }
 
