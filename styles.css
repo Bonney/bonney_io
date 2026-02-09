@@ -78,15 +78,15 @@ a:hover {
     color: #028BFF;
 }
 
-.purple {
-    color: #8D03FF;
-}
-
 .scarlet {
     color: #FF2803;
 }
 
-.color-mastodon-purple {
+.green {
+    color: #16a34a;
+}
+
+.purple {
     color: #595AFF;
 }
 
@@ -239,10 +239,5 @@ footer p {
 
 footer a {
     color: #666;
-}
-
-/* Green color for MTG link */
-.green {
-    color: #16a34a;
 }
 
