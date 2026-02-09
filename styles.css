@@ -190,6 +190,7 @@ section h2 {
     display: flex;
     gap: 16px;
     align-items: flex-start;
+    margin-top: 20px;
     margin-bottom: 20px;
 }
 
@@ -206,6 +207,12 @@ section h2 {
     font-size: 11pt;
     line-height: 1.5;
     margin: 0 0 8px 0;
+}
+
+.featured-projects .project-info img {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
 }
 
 .featured-projects .project-link {
