@@ -1,0 +1,261 @@
+@font-face { font-family: JetBrains Mono; src: url('fonts/JetBrains-Regular.wott2'); } 
+@font-face { font-family: JetBrains Mono; font-weight: bold; src: url('fonts/JetBrains-Bold.wott2');}
+
+@font-face {
+    font-family: "Prelude";
+    font-style: normal;
+    font-weight: regular;
+    src: url('fonts/prelude/Prelude-Medium.ttf');
+}
+
+@font-face {
+    font-family: "Prelude";
+    font-style: italic;
+    font-weight: regular;
+    src: url('fonts/prelude/Prelude-MediumOblique.ttf');
+}
+
+@font-face {
+    font-family: "Prelude";
+    font-style: normal;
+    font-weight: bold;
+    src: url('fonts/prelude/Prelude-Bold.ttf');
+}
+
+@font-face {
+    font-family: "Prelude";
+    font-style: italic;
+    font-weight: bold;
+    src: url('fonts/prelude/Prelude-BoldOblique.ttf');
+}
+
+header { 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@media (max-width: 640px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.header-logo > img {
+    width: 2.75em;
+    height: 2.75em;
+    border-radius: 1.5em;
+}
+
+.header-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+html {
+    scroll-behavior: smooth;
+    height: 100%;
+}
+
+a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+a:hover {
+    text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+}
+
+.blue {
+    color: #028BFF;
+}
+
+.scarlet {
+    color: #FF2803;
+}
+
+.green {
+    color: #16a34a;
+}
+
+.purple {
+    color: #595AFF;
+}
+
+body {
+    background-color: #f1f1f1;
+    position: relative;
+
+    min-height: 100%;
+    margin: 0 auto;
+    padding: 1em;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    font-family: "Prelude", sans-serif;
+
+    max-width: 42em;
+}
+
+article {
+    padding-top: 1em;
+    padding-bottom: 1em;
+    border-bottom: 1px lightgray solid;
+}
+
+article > time {
+    font-size: 1em;
+    line-height: 1.0;
+    opacity: 0.6;
+}
+
+article > h1 {
+    font-size: 2em;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+article > h2 {
+    font-size: 1.25em;
+    font-weight: regular;
+    line-height: 1.2;
+}
+
+article > h3 {
+    font-size: 1.25em;
+    font-weight: regular;
+    line-height: 1.2;
+    opacity: 0.6;
+}
+
+article > p {
+    font-size: 1em;
+    line-height: 1.6;
+}
+
+article > ul {
+    font-size: 1em;
+    line-height: 1.6;
+    padding-left: 1em;
+}
+
+article > ul > li {
+    margin-bottom: 0.5em;
+}
+
+footer > p {
+    color: grey;
+}
+
+/* Hero Section */
+.hero {
+    padding: 2em 0;
+    border-bottom: 1px lightgray solid;
+}
+
+.hero .tagline {
+    font-size: 1.25em;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Sections */
+section {
+    padding: 1.5em 0;
+    border-bottom: 1px lightgray solid;
+}
+
+section h2 {
+    /* font-family: Georgia, "Times New Roman", serif; */
+    font-size: 1.5em;
+    /* font-style: italic; */
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 0.75em;
+}
+
+/* Featured Projects */
+.featured-projects .project-card {
+    display: flex;
+    gap: 1em;
+    align-items: flex-start;
+    margin-top: 2.0em;
+    margin-bottom: 2.0em;
+}
+
+.featured-projects .project-card:last-child {
+    margin-bottom: 0;
+}
+
+.featured-projects .project-info h3 {
+    font-size: 1.25em;
+    margin: 0 0 0.5em 0;
+}
+
+.platform-tag {
+    font-size: 0.75em;
+    font-weight: bold;
+    background-color: #e0e0e0;
+    color: #666;
+    padding: 0.125em 0.5em;
+    border-radius: 0.75em;
+    margin-left: 0.25em;
+    vertical-align: 0.125em;
+}
+
+.featured-projects .project-info p {
+    font-size: 1em;
+    line-height: 1.5;
+    margin: 0 0 0.5em 0;
+}
+
+.featured-projects .project-info img {
+    width: 3em;
+    height: 3em;
+    border-radius: 0.5em;
+}
+
+.featured-projects .project-link {
+    font-size: 1em;
+}
+
+/* About Section */
+.about p {
+    font-size: 1em;
+    line-height: 1.5;
+    margin-bottom: 0.5em;
+}
+
+.about p:last-child {
+    margin-bottom: 0;
+}
+
+.about a {
+    color: inherit;
+}
+
+/* Footer */
+footer {
+    padding: 1.5em 0;
+}
+
+footer p {
+    font-size: 0.75em;
+    color: #666;
+}
+
+footer a {
+    color: #666;
+}
+
