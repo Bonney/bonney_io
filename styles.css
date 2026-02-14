@@ -190,8 +190,8 @@ section h2 {
     display: flex;
     gap: 1em;
     align-items: flex-start;
-    margin-top: 1.25em;
-    margin-bottom: 1.25em;
+    margin-top: 2.0em;
+    margin-bottom: 2.0em;
 }
 
 .featured-projects .project-card:last-child {
