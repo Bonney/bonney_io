@@ -5,28 +5,28 @@
     font-family: "Prelude";
     font-style: normal;
     font-weight: regular;
-    src: url('fonts/prelude/Prelude-Medium.ttf');
+    src: url('../fonts/prelude/Prelude-Medium.ttf');
 }
 
 @font-face {
     font-family: "Prelude";
     font-style: italic;
     font-weight: regular;
-    src: url('fonts/prelude/Prelude-MediumOblique.ttf');
+    src: url('../fonts/prelude/Prelude-MediumOblique.ttf');
 }
 
 @font-face {
     font-family: "Prelude";
     font-style: normal;
     font-weight: bold;
-    src: url('fonts/prelude/Prelude-Bold.ttf');
+    src: url('../fonts/prelude/Prelude-Bold.ttf');
 }
 
 @font-face {
     font-family: "Prelude";
     font-style: italic;
     font-weight: bold;
-    src: url('fonts/prelude/Prelude-BoldOblique.ttf');
+    src: url('../fonts/prelude/Prelude-BoldOblique.ttf');
 }
 
 header { 
@@ -91,19 +91,20 @@ a:hover {
 }
 
 body {
-    background-color: #f1f1f1;
+    /* background-color: #f1f1f1; */
+    background-color: oklch(97% 0.001 106.424);
     position: relative;
 
     min-height: 100%;
     margin: 0 auto;
-    padding: 1em;
+    padding: 1.25em;
     box-sizing: border-box;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
 
-    font-family: "Prelude", sans-serif;
+    font-family: "Prelude", sans-serif;;
 
     max-width: 42em;
 }
@@ -181,7 +182,7 @@ section h2 {
     font-size: 1.5em;
     /* font-style: italic; */
     font-weight: bold;
-    color: #444;
+    color: oklch(26.9% 0 0);
     margin-bottom: 0.75em;
 }
 
