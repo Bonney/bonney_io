@@ -45,19 +45,19 @@ header {
 .header-logo {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 0.5em;
 }
 
 .header-logo > img {
-    width: 44px;
-    height: 44px;
-    border-radius: 22px;
+    width: 2.75em;
+    height: 2.75em;
+    border-radius: 1.5em;
 }
 
 .header-links {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 0.5em;
 }
 
 html {
@@ -96,7 +96,7 @@ body {
 
     min-height: 100%;
     margin: 0 auto;
-    padding: 16px;
+    padding: 1em;
     box-sizing: border-box;
 
     display: flex;
@@ -105,53 +105,53 @@ body {
 
     font-family: "Prelude", sans-serif;
 
-    max-width: 672px;
+    max-width: 42em;
 }
 
 article {
-    padding-top: 16px;
-    padding-bottom: 16px;
+    padding-top: 1em;
+    padding-bottom: 1em;
     border-bottom: 1px lightgray solid;
 }
 
 article > time {
-    font-size: 12pt;
+    font-size: 1em;
     line-height: 1.0;
     opacity: 0.6;
 }
 
 article > h1 {
-    font-size: 24pt;
+    font-size: 2em;
     font-weight: bold;
     line-height: 1.2;
 }
 
 article > h2 {
-    font-size: 16pt;
+    font-size: 1.25em;
     font-weight: regular;
     line-height: 1.2;
 }
 
 article > h3 {
-    font-size: 14pt;
+    font-size: 1.25em;
     font-weight: regular;
     line-height: 1.2;
     opacity: 0.6;
 }
 
 article > p {
-    font-size: 13pt;
+    font-size: 1em;
     line-height: 1.6;
 }
 
 article > ul {
-    font-size: 13pt;
+    font-size: 1em;
     line-height: 1.6;
-    padding-left: 16px;
+    padding-left: 1em;
 }
 
 article > ul > li {
-    margin-bottom: 8px;
+    margin-bottom: 0.5em;
 }
 
 footer > p {
@@ -160,38 +160,38 @@ footer > p {
 
 /* Hero Section */
 .hero {
-    padding: 32px 0;
+    padding: 2em 0;
     border-bottom: 1px lightgray solid;
 }
 
 .hero .tagline {
-    font-size: 14pt;
+    font-size: 1.25em;
     line-height: 1.5;
     margin: 0;
 }
 
 /* Sections */
 section {
-    padding: 24px 0;
+    padding: 1.5em 0;
     border-bottom: 1px lightgray solid;
 }
 
 section h2 {
     /* font-family: Georgia, "Times New Roman", serif; */
-    font-size: 18pt;
+    font-size: 1.5em;
     /* font-style: italic; */
     font-weight: bold;
     color: #444;
-    margin-bottom: 12px;
+    margin-bottom: 0.75em;
 }
 
 /* Featured Projects */
 .featured-projects .project-card {
     display: flex;
-    gap: 16px;
+    gap: 1em;
     align-items: flex-start;
-    margin-top: 20px;
-    margin-bottom: 20px;
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
 }
 
 .featured-projects .project-card:last-child {
@@ -199,42 +199,42 @@ section h2 {
 }
 
 .featured-projects .project-info h3 {
-    font-size: 14pt;
-    margin: 0 0 6px 0;
+    font-size: 1.25em;
+    margin: 0 0 0.5em 0;
 }
 
 .platform-tag {
-    font-size: 9pt;
+    font-size: 0.75em;
     font-weight: bold;
     background-color: #e0e0e0;
     color: #666;
-    padding: 2px 6px;
-    border-radius: 12px;
-    margin-left: 4px;
-    vertical-align: 1px;
+    padding: 0.125em 0.5em;
+    border-radius: 0.75em;
+    margin-left: 0.25em;
+    vertical-align: 0.125em;
 }
 
 .featured-projects .project-info p {
-    font-size: 11pt;
+    font-size: 1em;
     line-height: 1.5;
-    margin: 0 0 8px 0;
+    margin: 0 0 0.5em 0;
 }
 
 .featured-projects .project-info img {
-    width: 48px;
-    height: 48px;
-    border-radius: 8px;
+    width: 3em;
+    height: 3em;
+    border-radius: 0.5em;
 }
 
 .featured-projects .project-link {
-    font-size: 11pt;
+    font-size: 1em;
 }
 
 /* About Section */
 .about p {
-    font-size: 11pt;
+    font-size: 1em;
     line-height: 1.5;
-    margin-bottom: 10px;
+    margin-bottom: 0.5em;
 }
 
 .about p:last-child {
@@ -247,11 +247,11 @@ section h2 {
 
 /* Footer */
 footer {
-    padding: 24px 0;
+    padding: 1.5em 0;
 }
 
 footer p {
-    font-size: 10pt;
+    font-size: 0.75em;
     color: #666;
 }
 
