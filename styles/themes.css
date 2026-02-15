@@ -1,0 +1,83 @@
+/* Theme CSS Custom Properties */
+/* Generated from /themes/light.json and /themes/dark.json */
+
+:root {
+    /* Light theme (default) */
+    --color-bg: oklch(97% 0.001 106.424);
+    --color-text: oklch(26.9% 0 0);
+    --color-text-muted: #666;
+    --color-border: lightgray;
+    --color-tag-bg: #e0e0e0;
+    --color-tag-text: #666;
+    --color-accent-blue: #028BFF;
+    --color-accent-scarlet: #FF2803;
+    --color-accent-green: #16a34a;
+    --color-accent-purple: #595AFF;
+}
+
+[data-theme="dark"] {
+    --color-bg: #1a1a1d;
+    --color-text: #e8e8e8;
+    --color-text-muted: #a0a0a0;
+    --color-border: #3a3a3d;
+    --color-tag-bg: #3a3a3d;
+    --color-tag-text: #c0c0c0;
+    --color-accent-blue: #3da1ff;
+    --color-accent-scarlet: #ff5a40;
+    --color-accent-green: #22c55e;
+    --color-accent-purple: #7879ff;
+}
+
+/* System preference detection for initial load (before JS runs) */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --color-bg: #1a1a1d;
+        --color-text: #e8e8e8;
+        --color-text-muted: #a0a0a0;
+        --color-border: #3a3a3d;
+        --color-tag-bg: #3a3a3d;
+        --color-tag-text: #c0c0c0;
+        --color-accent-blue: #3da1ff;
+        --color-accent-scarlet: #ff5a40;
+        --color-accent-green: #22c55e;
+        --color-accent-purple: #7879ff;
+    }
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5em;
+    padding: 0.375em 0.5em;
+    cursor: pointer;
+    font-size: 1em;
+    line-height: 1;
+    color: var(--color-text);
+    transition: border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+    border-color: var(--color-text-muted);
+}
+
+.theme-toggle:focus {
+    outline: 2px solid var(--color-accent-blue);
+    outline-offset: 2px;
+}
+
+/* Sun icon for dark mode (clicking switches to light) */
+.theme-toggle::before {
+    content: "☀️";
+}
+
+/* Moon icon for light mode (clicking switches to dark) */
+:root:not([data-theme="dark"]) .theme-toggle::before {
+    content: "🌙";
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .theme-toggle::before {
+        content: "☀️";
+    }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "dark",
+  "name": "Dark",
+  "colors": {
+    "bg": "#1a1a1d",
+    "text": "#e8e8e8",
+    "textMuted": "#a0a0a0",
+    "border": "#3a3a3d",
+    "tagBg": "#3a3a3d",
+    "tagText": "#c0c0c0",
+    "accentBlue": "#3da1ff",
+    "accentScarlet": "#ff5a40",
+    "accentGreen": "#22c55e",
+    "accentPurple": "#7879ff"
+  }
+}
