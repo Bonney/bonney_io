@@ -75,24 +75,24 @@ a:hover {
 }
 
 .blue {
-    color: #028BFF;
+    color: var(--color-accent-blue);
 }
 
 .scarlet {
-    color: #FF2803;
+    color: var(--color-accent-scarlet);
 }
 
 .green {
-    color: #16a34a;
+    color: var(--color-accent-green);
 }
 
 .purple {
-    color: #595AFF;
+    color: var(--color-accent-purple);
 }
 
 body {
-    /* background-color: #f1f1f1; */
-    background-color: oklch(97% 0.001 106.424);
+    background-color: var(--color-bg);
+    color: var(--color-text);
     position: relative;
 
     min-height: 100%;
@@ -112,7 +112,7 @@ body {
 article {
     padding-top: 1em;
     padding-bottom: 1em;
-    border-bottom: 1px lightgray solid;
+    border-bottom: 1px var(--color-border) solid;
 }
 
 article > time {
@@ -162,7 +162,7 @@ footer > p {
 /* Hero Section */
 .hero {
     padding: 2em 0;
-    border-bottom: 1px lightgray solid;
+    border-bottom: 1px var(--color-border) solid;
 }
 
 .hero .tagline {
@@ -174,7 +174,7 @@ footer > p {
 /* Sections */
 section {
     padding: 1.5em 0;
-    border-bottom: 1px lightgray solid;
+    border-bottom: 1px var(--color-border) solid;
 }
 
 section h2 {
@@ -182,7 +182,7 @@ section h2 {
     font-size: 1.5em;
     /* font-style: italic; */
     font-weight: bold;
-    color: oklch(26.9% 0 0);
+    color: var(--color-text);
     margin-bottom: 0.75em;
 }
 
@@ -207,8 +207,8 @@ section h2 {
 .platform-tag {
     font-size: 0.75em;
     font-weight: bold;
-    background-color: #e0e0e0;
-    color: #666;
+    background-color: var(--color-tag-bg);
+    color: var(--color-tag-text);
     padding: 0.125em 0.5em;
     border-radius: 0.75em;
     margin-left: 0.25em;
@@ -253,10 +253,10 @@ footer {
 
 footer p {
     font-size: 0.75em;
-    color: #666;
+    color: var(--color-text-muted);
 }
 
 footer a {
-    color: #666;
+    color: var(--color-text-muted);
 }
 
