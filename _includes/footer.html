@@ -1,0 +1,9 @@
+<footer>
+    <p>
+        {% for link in site.data.social %}
+        <a {% if link.rel %}rel="{{ link.rel }}"{% endif %} href="{{ link.url }}">{{ link.name }}</a>{% unless forloop.last %} &middot;{% endunless %}
+        {% endfor %}
+        &middot;
+        <a href="{{ '/resume.html' | relative_url }}">Resume</a>
+    </p>
+</footer>

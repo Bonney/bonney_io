@@ -1,0 +1,19 @@
+- name: Backpack
+  platforms:
+    - Swift
+    - SwiftUI
+    - UIKit
+  description: "<em>\"The stuff I take with me everywhere.\"</em> Backpack is my personal Swift and SwiftUI toolkit, full of the little things I carry with me between projects."
+  link:
+    url: https://github.com/Bonney/Backpack
+    text: View on GitHub
+
+- name: LayoutOrientation
+  platforms:
+    - Swift
+    - SwiftUI
+    - UIKit
+  description: "A Swift package that renders SwiftUI views in a specific orientation, independent of the device's actual orientation. Display landscape layouts within portrait apps and vice versa."
+  link:
+    url: https://github.com/Bonney/LayoutOrientation
+    text: View on GitHub

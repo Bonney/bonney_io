@@ -1,0 +1,20 @@
+<div class="project-card">
+    <div class="project-info">
+        {% if include.project.icon %}
+        <img src="{{ include.project.icon | relative_url }}" alt="{{ include.project.name }} app icon">
+        {% endif %}
+        <h3{% if include.project.color %} class="{{ include.project.color }}"{% endif %}>
+            {{ include.project.name }}
+            {% for platform in include.project.platforms %}
+            <span class="platform-tag">{{ platform }}</span>
+            {% endfor %}
+        </h3>
+        <p>{{ include.project.description }}</p>
+        {% if include.project.status %}
+        <em style="color: gray;">{{ include.project.status }}</em>
+        {% endif %}
+        {% if include.project.link %}
+        <a href="{{ include.project.link.url }}" class="project-link{% if include.project.color %} {{ include.project.color }}{% endif %}">{{ include.project.link.text }} &rarr;</a>
+        {% endif %}
+    </div>
+</div>
