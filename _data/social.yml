@@ -1,0 +1,15 @@
+- name: Mastodon
+  url: https://mastodon.social/@bonney
+  emoji: "\U0001F418"
+  color: purple
+  rel: me
+
+- name: Bluesky
+  url: https://bsky.app/profile/bonney.io
+  emoji: "\U0001F98B"
+  color: blue
+
+- name: GitHub
+  url: https://github.com/Bonney/
+  emoji: "\U0001F468\U0001F3FB\u200D\U0001F4BB"
+  color: scarlet

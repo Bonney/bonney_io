@@ -1,35 +1,32 @@
-@font-face { font-family: JetBrains Mono; src: url('fonts/JetBrains-Regular.wott2'); } 
-@font-face { font-family: JetBrains Mono; font-weight: bold; src: url('fonts/JetBrains-Bold.wott2');}
-
 @font-face {
     font-family: "Prelude";
     font-style: normal;
-    font-weight: regular;
-    src: url('../fonts/prelude/Prelude-Medium.ttf');
+    font-weight: normal;
+    src: url('/assets/fonts/Prelude/Prelude-Medium.ttf');
 }
 
 @font-face {
     font-family: "Prelude";
     font-style: italic;
-    font-weight: regular;
-    src: url('../fonts/prelude/Prelude-MediumOblique.ttf');
+    font-weight: normal;
+    src: url('/assets/fonts/Prelude/Prelude-MediumOblique.ttf');
 }
 
 @font-face {
     font-family: "Prelude";
     font-style: normal;
     font-weight: bold;
-    src: url('../fonts/prelude/Prelude-Bold.ttf');
+    src: url('/assets/fonts/Prelude/Prelude-Bold.ttf');
 }
 
 @font-face {
     font-family: "Prelude";
     font-style: italic;
     font-weight: bold;
-    src: url('../fonts/prelude/Prelude-BoldOblique.ttf');
+    src: url('/assets/fonts/Prelude/Prelude-BoldOblique.ttf');
 }
 
-header { 
+header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -104,7 +101,7 @@ body {
     flex-direction: column;
     justify-content: center;
 
-    font-family: "Prelude", sans-serif;;
+    font-family: "Prelude", sans-serif;
 
     max-width: 42em;
 }
@@ -129,13 +126,13 @@ article > h1 {
 
 article > h2 {
     font-size: 1.25em;
-    font-weight: regular;
+    font-weight: normal;
     line-height: 1.2;
 }
 
 article > h3 {
     font-size: 1.25em;
-    font-weight: regular;
+    font-weight: normal;
     line-height: 1.2;
     opacity: 0.6;
 }
@@ -178,9 +175,7 @@ section {
 }
 
 section h2 {
-    /* font-family: Georgia, "Times New Roman", serif; */
     font-size: 1.5em;
-    /* font-style: italic; */
     font-weight: bold;
     color: var(--color-text);
     margin-bottom: 0.75em;
@@ -259,4 +254,3 @@ footer p {
 footer a {
     color: var(--color-text-muted);
 }
-

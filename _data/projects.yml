@@ -1,0 +1,30 @@
+- name: Wotter
+  icon: /assets/images/Wotter-iOS.png
+  icon_alt: Wotter iOS app icon, a white droplet on a blue background.
+  color: blue
+  platforms:
+    - iPhone
+    - Apple Watch
+  description: "A simple and friendly water-tracking app for iPhone and Apple Watch. Private by design, with no subscriptions."
+  status: In progress.
+
+- name: Spindown
+  icon: /assets/images/Spindown-iOS.png
+  icon_alt: Spindown iOS app icon, a white 20-sided die on a purple background.
+  color: purple
+  platforms:
+    - iPhone
+    - iPad
+  description: "An iPhone app for <em>Magic: The Gathering</em> players to track life totals, with support for up to four players, commander damage, and customizable themes."
+  status: In progress.
+
+- name: Pips
+  icon: /assets/images/Pips-iOS.png
+  icon_alt: Pips iOS app icon, a stylized calculator layout on a scarlet background.
+  color: scarlet
+  platforms:
+    - iPhone
+  description: "An iPhone app for <em>Magic: The Gathering</em> players to calculate optimal land counts for their decks."
+  link:
+    url: https://bonney.github.io/MTG-Land-Calculator/
+    text: Available for free on the App Store
