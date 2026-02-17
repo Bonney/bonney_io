@@ -26,52 +26,32 @@
     src: url('/assets/fonts/Prelude/Prelude-BoldOblique.ttf');
 }
 
-.site-header {
+/* Site Header */
+body > header {
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
 }
 
-@media (max-width: 640px) {
-    .site-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-}
-
-.header-logo {
+body > header > a {
     display: flex;
     align-items: center;
     gap: 0.5em;
-}
-
-.header-logo > a {
     text-decoration: none;
     color: var(--color-text);
 }
 
-.header-logo > img {
+body > header > a > img {
     width: 2.75em;
     height: 2.75em;
-    border-radius: 1.5em;
+    border-radius: 0.85em;
 }
 
-.header-links {
+body > header > nav {
     display: flex;
     align-items: center;
     gap: 0.5em;
-}
-
-.nav-link {
-    color: var(--color-text);
-    text-decoration: none;
-    font-weight: bold;
-    padding: 0.25em 0.5em;
-    border-radius: 0.25em;
-}
-
-.nav-link:hover {
-    background-color: var(--color-tag-bg);
 }
 
 html {
@@ -109,7 +89,7 @@ body {
     color: var(--color-text);
     position: relative;
 
-    min-height: 100% vh;
+    min-height: 100vh;
     margin: 0 auto;
     padding: 1.25em;
     box-sizing: border-box;
@@ -123,139 +103,89 @@ body {
     max-width: 42em;
 }
 
-article {
-    padding-top: 1em;
-    padding-bottom: 1em;
-    border-bottom: 1px var(--color-border) solid;
-}
-
-article > time {
-    font-size: 1em;
-    line-height: 1.0;
-    opacity: 0.6;
-}
-
-article > h1 {
-    font-size: 2em;
-    font-weight: bold;
-    line-height: 1.2;
-}
-
-article > h2 {
-    font-size: 1.25em;
-    font-weight: normal;
-    line-height: 1.2;
-}
-
-article > h3 {
-    font-size: 1.25em;
-    font-weight: normal;
-    line-height: 1.2;
-    opacity: 0.6;
-}
-
-article > p {
-    font-size: 1em;
-    line-height: 1.6;
-}
-
-article > ul {
-    font-size: 1em;
-    line-height: 1.6;
-    padding-left: 1em;
-}
-
-article > ul > li {
-    margin-bottom: 0.5em;
-}
-
-footer > p {
-    color: grey;
-}
-
-/* Hero Section */
-.hero {
-    padding: 2em 0;
-    border-bottom: 1px var(--color-border) solid;
-}
-
-.hero .tagline {
-    font-size: 1.25em;
-    line-height: 1.5;
-    margin: 0;
-}
-
 /* Sections */
 section {
     padding: 1.5em 0;
     border-bottom: 1px var(--color-border) solid;
 }
 
-section h2 {
+section > h2 {
     font-size: 1.5em;
     font-weight: bold;
     color: var(--color-text);
     margin-bottom: 0.75em;
 }
 
-/* Featured Projects */
-.featured-projects .project-card {
+section > p {
+    font-size: 1em;
+    line-height: 1.5;
+    margin-bottom: 0.5em;
+}
+
+section > p:first-child {
+    font-size: 1.25em;
+}
+
+section > p:last-child {
+    margin-bottom: 0;
+}
+
+section > p > a {
+    color: inherit;
+}
+
+/* Project Lists */
+section > ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+section > ul > li {
     display: flex;
-    gap: 1em;
+    gap: 0.5em;
     align-items: flex-start;
+    flex-wrap: wrap;
     margin-top: 2.0em;
     margin-bottom: 2.0em;
 }
 
-.featured-projects .project-card:last-child {
+section > ul > li:last-child {
     margin-bottom: 0;
 }
 
-.featured-projects .project-info h3 {
-    font-size: 1.25em;
-    margin: 0 0 0.5em 0;
+section > ul > li > img {
+    width: 3em;
+    height: 3em;
+    border-radius: 0.5em;
 }
 
-.platform-tag {
-    font-size: 0.75em;
+section > ul > li > h3 {
+    font-size: 1.25em;
+    margin: 0 0 0 0;
+    width: 100%;
+}
+
+section > ul > li > h3 > small {
+    font-size: 0.6em;
     font-weight: bold;
     background-color: var(--color-tag-bg);
     color: var(--color-tag-text);
     padding: 0.125em 0.5em;
     border-radius: 0.75em;
     margin-left: 0.25em;
-    vertical-align: 0.125em;
+    vertical-align: 0.2em;
 }
 
-.featured-projects .project-info p {
+section > ul > li > p {
     font-size: 1em;
     line-height: 1.5;
     margin: 0 0 0.5em 0;
+    width: 100%;
 }
 
-.featured-projects .project-info img {
-    width: 3em;
-    height: 3em;
-    border-radius: 0.5em;
-}
-
-.featured-projects .project-link {
+section > ul > li > a {
     font-size: 1em;
-}
-
-/* About Section */
-.about p {
-    font-size: 1em;
-    line-height: 1.5;
-    margin-bottom: 0.5em;
-}
-
-.about p:last-child {
-    margin-bottom: 0;
-}
-
-.about a {
-    color: inherit;
 }
 
 /* Footer */
@@ -263,7 +193,7 @@ footer {
     padding: 1.5em 0;
 }
 
-footer p {
+footer > p {
     font-size: 0.75em;
     color: var(--color-text-muted);
 }
