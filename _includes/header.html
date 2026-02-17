@@ -1,10 +1,13 @@
-<header>
+<header class="site-header">
     <div id="header" class="header-logo">
         <img src="{{ '/assets/images/2026.png' | relative_url }}" alt="Avatar Image">
-        <h1>Matt Bonney</h1>
-    </div>
+        <a href="/">
+            <h1>Matt Bonney</h1>
+        </a>
+        </div>
 
     <div class="header-links">
+        <a href="{{ '/blog' | relative_url }}" class="nav-link">Blog</a>
         {% for link in site.data.social %}
         <a {% if link.rel %}rel="{{ link.rel }}"{% endif %} href="{{ link.url }}" class="{{ link.color }}">{{ link.emoji }} {{ link.name }}</a>
         {% endfor %}

@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:bonney_io}",
+            "name": "Debug build",
+            "target": "build",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug build"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:bonney_io}",
+            "name": "Release build",
+            "target": "build",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release build"
+        }
+    ]
+}

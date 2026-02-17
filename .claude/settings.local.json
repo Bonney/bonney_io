@@ -8,7 +8,25 @@
       "Bash(open:*)",
       "Bash(git checkout:*)",
       "Bash(git branch:*)",
-      "Bash(git restore:*)"
+      "Bash(git restore:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(git push:*)",
+      "WebFetch(domain:www.william-troup.com)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nRemove Syntax.js library\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "WebFetch(domain:prismjs.com)",
+      "WebFetch(domain:mxb.dev)",
+      "WebFetch(domain:docs.github.com)",
+      "WebFetch(domain:jekyllrb.com)",
+      "Bash(git -C /Users/bonney/Developer/Web/bonney_io diff --staged --stat)",
+      "Bash(git -C /Users/bonney/Developer/Web/bonney_io remote -v)",
+      "Bash(bundle exec jekyll build:*)",
+      "Bash(bundle exec jekyll serve:*)",
+      "Bash(bundle install:*)",
+      "Bash(rbenv versions:*)",
+      "Bash(rbenv install:*)",
+      "Bash(rbenv local:*)",
+      "Bash(ruby:*)"
     ]
   }
 }
