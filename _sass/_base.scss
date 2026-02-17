@@ -26,14 +26,14 @@
     src: url('/assets/fonts/Prelude/Prelude-BoldOblique.ttf');
 }
 
-header {
+.site-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
 @media (max-width: 640px) {
-    header {
+    .site-header {
         flex-direction: column;
         align-items: flex-start;
     }
@@ -43,6 +43,11 @@ header {
     display: flex;
     align-items: center;
     gap: 0.5em;
+}
+
+.header-logo > a {
+    text-decoration: none;
+    color: var(--color-text);
 }
 
 .header-logo > img {
@@ -55,6 +60,18 @@ header {
     display: flex;
     align-items: center;
     gap: 0.5em;
+}
+
+.nav-link {
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.25em 0.5em;
+    border-radius: 0.25em;
+}
+
+.nav-link:hover {
+    background-color: var(--color-tag-bg);
 }
 
 html {
@@ -92,7 +109,7 @@ body {
     color: var(--color-text);
     position: relative;
 
-    min-height: 100%;
+    min-height: 100% vh;
     margin: 0 auto;
     padding: 1.25em;
     box-sizing: border-box;

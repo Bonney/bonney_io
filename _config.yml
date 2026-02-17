@@ -35,9 +35,6 @@ exclude:
 include:
   - wotter
 
-# Collections (for future use)
-collections_dir: collections
-
 # Defaults
 defaults:
   - scope:
