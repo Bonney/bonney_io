@@ -26,7 +26,8 @@
       "Bash(rbenv versions:*)",
       "Bash(rbenv install:*)",
       "Bash(rbenv local:*)",
-      "Bash(ruby:*)"
+      "Bash(ruby:*)",
+      "Bash(git commit:*)"
     ]
   }
 }
