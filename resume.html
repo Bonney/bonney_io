@@ -1,41 +1,80 @@
----
-layout: resume
-title: Matthew Bonney - Resume
----
-
-<div class="name">Matthew Bonney</div>
-    <div class="contact">bonneym@gmail.com</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <div class="section-header">Work Experience</div>
+    <title>Bonney.io</title>
+    <meta name="description" content="The personal website of Matt Bonney, a software engineer and technology enthusiast. Explore my projects and blog posts on software development, programming languages, and technology trends.">
 
-    <div class="job-title">Maine Course Hospitality Group/Hampton Inn &amp; Suites</div>
-    <div class="job-location">Thomaston, ME</div>
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bonney.io">
+    <meta property="og:title" content="Bonney.io">
+    <meta property="og:description" content="The personal website of Matt Bonney, a software engineer and technology enthusiast. Explore my projects and blog posts on software development, programming languages, and technology trends.">
+    <meta property="og:image" content="src/images/avatar-200x200.png">
 
-    <div class="job-description">Working as a front desk guest service agent, overseeing all aspects of<br>guest check-in and in house experience. Later promoted to front desk<br>supervisor, with night and weekend manager-on-duty responsibilities.</div>
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:url" content="https://bonney.io">
+    <meta property="twitter:title" content="Bonney.io">
+    <meta property="twitter:description" content="The personal website of Matt Bonney, a software engineer and technology enthusiast. Explore my projects and blog posts on software development, programming languages, and technology trends.">
+    <meta property="twitter:image" content="src/images/avatar-200x200.png">
 
-    <div class="job-item">* 2022 – 2024&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Guest services representative</div>
-    <div class="job-item-last">* 2024 – Now&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Front Desk Supervisor</div>
 
-    <div class="job-title">Lincolnville General Store</div>
-    <div class="job-location">Lincolnville, ME</div>
+    <link rel="stylesheet" href="src/styles/base.css">
+    <script type="module" src="src/web-components/html-include.js"></script>
+</head>
+<body>
+    <html-include no-shadow src="src/views/header.html"></html-include>
 
-    <div class="job-description">Worked as a pizza chef, working to make fresh dough, prep ingredients,<br>and make pizzas to order in an authentic wood-fired brick oven.</div>
+    <section>
 
-    <div class="job-item-last">* 2012 – 2022&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Pizza chef</div>
+        <h2>Matthew Bonney</h2>
+        <p>bonneym@gmail.com</p>
 
-    <div class="job-title">Archangel Computers</div>
-    <div class="job-location">Belfast, Camden &amp; Rockland, ME</div>
+        <h2>Work Experience</h2>
+        <ul>
+            <li>
+                <h3>Maine Course Hospitality Group/Hampton Inn &amp; Suites</h3>
+                <p>Thomaston, Maine</p>
+                <p>Working as a front desk guest service agent, overseeing all aspects of<br>guest check-in and in house experience. Later promoted to front desk<br>supervisor, with night and weekend manager-on-duty responsibilities.</p>
+                <ul>
+                    <li>2022 – 2024: Guest services representative</li>
+                    <li>2024 – Now: Front Desk Supervisor</li>
+                </ul>
+            </li>
+            <li>
+                <h3>Lincolnville General Store</h3>
+                <p>Lincolnville, Maine</p>
+                <p>Worked as a pizza chef, working to make fresh dough, prep ingredients,<br>and make pizzas to order in an authentic wood-fired brick oven.</p>
+                <ul>
+                    <li>2012 – 2022: Pizza chef</li>
+                </ul>
+            </li>
+            <li>
+                <h3>Archangel Computers</h3>
+                <p>Belfast, Camden &amp; Rockland, Maine</p>
+                <p>Worked as a lead technician, and later (2016–) store manager for a<br>small (now defunct) computer repair business, offering both enterprise<br>and walk-in computer consulting and repairs. I specialized in Apple, Mac, ad iPhone related diagnostics and repairs.</p>
+                <ul>
+                    <li>2013 – 2016: Lead Mac repair technician</li>
+                    <li>2016 – 2021: Store manager, Rockland branch</li>
+                </ul>
+            </li>
+        </ul>
 
-    <div class="job-description">Worked as a lead technician, and later (2016–) store manager for a<br>small (now defunct) computer repair business, offering both enterprise<br>and walk-in computer consulting and repairs. I specialized in Apple/<br>Mac/iPhone related diagnostics and repairs.</div>
-
-    <div class="job-item">* 2013 – 2016&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lead Mac repair technician</div>
-    <div class="job-item-last">* 2016 – 2021&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Store manager, Rockland branch</div>
-
-    <div class="section-header">Technical Skills</div>
-
-    <div class="job-description">Self-taught iOS and web developer with 25+ Swift projects including<br>apps using HealthKit, WatchKit, and SwiftUI. Built modern web apps with<br>React, Next.js, and Astro. Passionate about clean code and intuitive UX.</div>
-
-    <div class="job-item">* Apple&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Swift, SwiftUI, iOS/macOS, HealthKit, WatchKit, SPM</div>
-    <div class="job-item">* Web&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TypeScript, React, Next.js, Tailwind CSS, Astro</div>
-    <div class="job-item">* Languages&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Swift, TypeScript, JavaScript, HTML, CSS</div>
-    <div class="job-item-last">* Tools&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Git, GitHub Actions, Xcode</div>
+        <h2>Technical Skills</h2>
+        <ul>
+            <li>
+                <p>Self-taught iOS and web developer with 25+ Swift projects including apps using HealthKit, WatchKit, and SwiftUI. Built modern web apps with React, Next.js, and Astro. Passionate about clean code and intuitive user experiences.</p>
+                <ul>
+                    <li>Apple: Swift, SwiftUI, iOS/macOS, HealthKit, WatchKit, SPM</li>
+                    <li>Web: TypeScript, React, Next.js, Tailwind CSS, Astro</li>
+                    <li>Languages: Swift, TypeScript, JavaScript, HTML, CSS</li>
+                    <li>Tools: Git, GitHub Actions, Xcode</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+    
+    <html-include no-shadow src="src/views/footer.html"></html-include>
+</body>
+</html>
