@@ -1,0 +1,31 @@
+<footer>
+    <p>Made in Maine</p>
+    <ol>
+        <li><a rel="me" href="https://mastodon.social/@bonney">Mastodon</a></li>
+        <li><a  href="https://bsky.app/profile/bonney.io">Bluesky</a></li>
+        <li><a  href="https://github.com/Bonney/">GitHub</a></li>
+        <li><a href="/resume.html">Resume</a></li>
+    </ol>
+</footer>
+<style>
+    footer {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    footer > p {
+        color: var(--secondary-text);
+    }
+    footer > ol {
+        list-style: none;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: end;
+        gap: 1.0em;
+    }
+    footer > ol > li > a {
+        color: var(--secondary-text);
+    }
+</style>

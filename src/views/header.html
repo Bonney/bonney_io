@@ -1,0 +1,44 @@
+<header>
+    <a href="/">
+        <img src="src/images/avatar-200x200.png" alt="Avatar">
+        <h1>bonney.io</h1>
+    </a>
+    <nav>
+        <ol>
+            <li><a href="https://mastodon.social/@bonney">Mastodon</a></li>
+            <li><a href="https://bksy.app/profile/bonney.io">Bluesky</a></li>
+            <li><a href="https://github.com/bonney">GitHub</a></li>
+        </ol>
+    </nav>
+</header>
+<style>
+    header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    header > a {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.5em;
+        text-decoration: none;
+        color: var(--primary-text);
+    }
+    header > a > h1 {
+        font-size: 1.5em;
+    }
+    header > a > img {
+        width: 2.75em;
+        height: 2.75em;
+        border-radius: 1.0em;
+    }
+    header > nav > ol {
+        list-style: none;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1.0em;
+    }
+</style>
