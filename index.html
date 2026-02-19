@@ -22,6 +22,8 @@
 
     <link rel="stylesheet" href="src/styles/base.css">
     <script type="module" src="src/web-components/html-include.js"></script>
+    <script type="module" src="src/web-components/mastodon-post.js"></script>
+    <script type="module" src="src/web-components/bluesky-post.js"></script>
 </head>
 <body>
     <html-include no-shadow src="src/views/header.html"></html-include>
@@ -87,6 +89,9 @@
 
     <section>
         <h2>About Me</h2>
+        <mastodon-post>
+            <a href="https://mastodon.social/@bonney/109645397991036866">View my introduction post on Mastodon.</a>
+        </mastodon-post>
         <p>I come from an IT and computer repair background, having spent nearly a decade as a technician specializing in Apple devices. That hands-on experience with hardware and software gave me a deep appreciation for how things work under the hood.</p>
         <p>Now I channel that curiosity into building iOS apps. I'm drawn to creating tools that are simple, focused, and respect user privacy.</p>
     </section>
