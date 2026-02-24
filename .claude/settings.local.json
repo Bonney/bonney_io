@@ -27,7 +27,8 @@
       "Bash(rbenv install:*)",
       "Bash(rbenv local:*)",
       "Bash(ruby:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "WebSearch"
     ]
   }
 }

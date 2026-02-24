@@ -19,6 +19,26 @@
             "target": "build",
             "configuration": "release",
             "preLaunchTask": "swift: Build Release build"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:bonney_io}/site-generator",
+            "name": "Debug Sonic (site-generator)",
+            "target": "Sonic",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug Sonic (site-generator)"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:bonney_io}/site-generator",
+            "name": "Release Sonic (site-generator)",
+            "target": "Sonic",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release Sonic (site-generator)"
         }
     ]
 }
