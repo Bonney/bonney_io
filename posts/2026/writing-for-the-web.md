@@ -9,6 +9,8 @@ The README that explains nothing. The error message that describes what went wro
 
 Most developers write a lot. Code comments, documentation, pull request descriptions, Slack messages, error messages, API documentation, internal wikis. Writing is a significant part of the job and it receives almost no deliberate practice.
 
+Here's a link to [[Valley Floodcaller]] on Scryfall.
+
 ---
 
 ## The mistake everyone makes first
