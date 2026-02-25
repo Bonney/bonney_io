@@ -42,6 +42,11 @@ module.exports = function(eleventyConfig) {
     });
   });
 
+  eleventyConfig.addFilter("excerpt", function(content) {
+    const match = content.match(/<p>([\s\S]*?)<\/p>/);
+    return match ? match[1] : "";
+  });
+
   eleventyConfig.addCollection("posts", function(collectionApi) {
     return collectionApi.getFilteredByGlob("posts/**/*.md")
       .sort((a, b) => b.date - a.date);
