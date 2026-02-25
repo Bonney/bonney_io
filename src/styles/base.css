@@ -87,7 +87,7 @@ body {
     padding: 1.25em;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     font-family: "Prelude", sans-serif;
     max-width: 42em;
 }
@@ -128,6 +128,18 @@ section > h2 {
     margin-bottom: 0.75em;
 }
 
+section > h3 {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 0.75em;
+}
+
+section > h4 {
+    font-size: 1.25em;
+    font-weight: bold;
+    margin-bottom: 0.75em;
+}
+
 section > ul {
     list-style: none;
     padding: 0;
@@ -139,9 +151,9 @@ section > ul {
 
 section > ul > li {
     display: flex;
+    flex-direction: column;
     align-items: flex-start;
     flex-wrap: wrap;
-    gap: 0.5em;
 }
 
 section > ul > li:last-child {
@@ -152,12 +164,6 @@ section > ul > li > img {
     width: 3em;
     height: 3em;
     border-radius: 0.0em;
-}
-
-section > ul > li > h3 {
-    font-size: 1.25em;
-    margin: 0 0 0 0;
-    width: 100%;
 }
 
 section > ul > li > h3 > small {

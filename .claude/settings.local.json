@@ -28,7 +28,9 @@
       "Bash(rbenv local:*)",
       "Bash(ruby:*)",
       "Bash(git commit:*)",
-      "WebSearch"
+      "WebSearch",
+      "Bash(head -50 /Users/bonney/Developer/Web/bonney_io/src/fonts/Prelude/*.ttf)",
+      "Bash(npm run build)"
     ]
   }
 }
