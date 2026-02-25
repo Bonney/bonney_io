@@ -102,6 +102,13 @@ a:hover {
     text-decoration-color: color-mix(in oklab, currentColor 75%, transparent);
 }
 
+section {
+    .ms {
+        font-size: 0.8em;
+        vertical-align: baseline;
+    }
+}
+
 /* Sections */
 
 section {

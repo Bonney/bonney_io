@@ -30,7 +30,8 @@
       "Bash(git commit:*)",
       "WebSearch",
       "Bash(head -50 /Users/bonney/Developer/Web/bonney_io/src/fonts/Prelude/*.ttf)",
-      "Bash(npm run build)"
+      "Bash(npm run build)",
+      "WebFetch(domain:cdn.jsdelivr.net)"
     ]
   }
 }

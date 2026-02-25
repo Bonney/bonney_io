@@ -4,6 +4,25 @@ module.exports = function(eleventyConfig) {
 
   // [[Card Name]] → Scryfall exact-name search link
   eleventyConfig.amendLibrary("md", mdLib => {
+    // {W}, {2/R}, {T}, etc. → mana symbols via mana-font
+    mdLib.inline.ruler.push("mtg_mana", (state, silent) => {
+      const src = state.src;
+      const pos = state.pos;
+      if (src.charCodeAt(pos) !== 123) return false; // '{'
+      const match = src.slice(pos).match(/^\{([WUBRGTQXYZCSE]|\d+|[WUBRG2C]\/[WUBRGP])\}/i);
+      if (!match) return false;
+      if (!silent) {
+        const code = match[1].toUpperCase();
+        let cssClass = code.toLowerCase().replace("/", "");
+        if (cssClass === "t") cssClass = "tap";
+        if (cssClass === "q") cssClass = "untap";
+        const token = state.push("html_inline", "", 0);
+        token.content = `<i class="ms ms-cost ms-${cssClass}" title="{${code}}"></i>`;
+      }
+      state.pos = pos + match[0].length;
+      return true;
+    });
+
     mdLib.inline.ruler.push("mtg_card", (state, silent) => {
       const src = state.src;
       const pos = state.pos;
