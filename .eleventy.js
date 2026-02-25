@@ -55,7 +55,7 @@ module.exports = function(eleventyConfig) {
   return {
     dir: {
       input: ".",
-      output: "_site",
+      output: "docs",
       includes: "_includes",
       layouts: "_includes/layouts",
       data: "_data",
