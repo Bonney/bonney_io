@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page.title | default: "Bonney.io" }}</title>
+    <meta name="description" content="{{ page.description | default: site.description }}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ page.url | prepend: site.url }}">
+    <meta property="og:title" content="{{ page.title | default: "Bonney.io" }}">
+    <meta property="og:description" content="{{ page.description | default: site.description }}">
+    <meta property="og:image" content="/src/images/avatar-200x200.png">
+
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:url" content="{{ page.url | prepend: site.url }}">
+    <meta property="twitter:title" content="{{ page.title | default: "Bonney.io" }}">
+    <meta property="twitter:description" content="{{ page.description | default: site.description }}">
+    <meta property="twitter:image" content="/src/images/avatar-200x200.png">
+
+    <link rel="stylesheet" href="/src/styles/base.css">
+    <link rel="stylesheet" href="/src/styles/typography.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mana-font@latest/css/mana.min.css">
+    <script type="module" src="/src/web-components/mastodon-post.js"></script>
+    <script type="module" src="/src/web-components/bluesky-post.js"></script>
+    <script type="module" src="/src/web-components/mtg-tooltip.js"></script>
+</head>
+<body>
+    {% include header.html %}
+    {{ content }}
+    {% include footer.html %}
+</body>
+</html>
