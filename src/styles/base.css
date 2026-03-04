@@ -8,7 +8,7 @@
     --background: oklch(0.95 0.005 235);
     
     --ruby: oklch(0.5469 0.2448 24.35);
-    --sapphire: oklch(0.6411 0.2103 247.76);
+    --sapphire: oklch(0.5 0.2103 247.76);
     --emerald: oklch(0.5969 0.2424 144);
     --amethyst: oklch(0.4675 0.2794 283.76);
     --topaz: oklch(0.7146 0.2276 44.47);
@@ -80,6 +80,7 @@ html {
 }
 
 body {
+    max-width: 42em;
     background-color: var(--background);
     color: var(--primary-text);
     min-height: 100%;
@@ -89,11 +90,10 @@ body {
     flex-direction: column;
     justify-content: flex-start;
     font-family: "Prelude", sans-serif;
-    max-width: 42em;
 }
 
 a {
-    color: var(--amethyst);
+    color: var(--sapphire);
     text-decoration: underline;
     text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
 }
