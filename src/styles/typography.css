@@ -60,7 +60,7 @@ article li, article dt, article dd, article p, article pre, article caption, art
   line-height: 1.5;
 }
 article caption, article dl, article dd, article div, article figcaption, article figure, article h1, article h2, article h3, article h4, article h5, article h6, article p, article pre, article table, article ol, article ul {
-  margin: 0 0 1.5em 0;
+  margin: 0 0 1.25em 0;
 }
 article blockquote, article ol, article ul {
   margin-left: 2.5em;
@@ -199,7 +199,7 @@ article h1, article h2, article h3, article h4, article h5, article h6 {
 article h1 {
   font-size: 2em;
   line-height: 1.25;
-  margin: 0 0 .75em 0;
+  margin: 0 0 .5em 0;
 }
 article h2 {
   font-size: 1.5em;
@@ -298,6 +298,10 @@ article th {
 }
 article td {
   /* no style */
+}
+
+article time {
+    color: var(--secondary-text);
 }
 
 /*
