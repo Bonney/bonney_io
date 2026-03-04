@@ -5,6 +5,8 @@ date: 2026-03-04 11:00 AM
 
 The sub-$1,000 MacBook exists, [and it's called Neo](https://www.apple.com/macbook-neo/). I don't care for the name (although I didn't like "Air" at first, either), but aside from that I love the product.
 
+![MacBook Neo]({{ "/src/images/assets/macbook-neo-colors.jpg" | relative_url }})
+
 How long have folks been asking Apple for a less costly laptop? Easily since the netbook era of the mid 2000s. Now that Apple's silicon is so good, they can do it. I have no doubt the A18 Pro will be sufficient for the folks buying this computer.
 
 I believe the right way to view this laptop is by comparing it to the other sub-$1,000 laptop Apple has quietly been selling for the last few years: the [$649 Walmart-exclusive M1 MacBook Air](https://www.walmart.com/ip/Apple-MacBook-Air-13-3-inch-Laptop-Silver-M1-Chip-8GB-RAM-256GB-storage/715596133).
