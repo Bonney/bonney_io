@@ -39,10 +39,6 @@ list[spacing=xs] > * {
   padding: var(--spacing-xs) 0;
 }
 
-list[spacing=xxs] > * {
-  padding: var(--spacing-xxs) 0;
-}
-
 /* List specific alignments */
 
 list[align-x=left] {

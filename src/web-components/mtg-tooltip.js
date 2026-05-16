@@ -14,12 +14,18 @@ tooltip.style.cssText = `
 document.body.appendChild(tooltip);
 
 async function fetchImage(cardName, setCode, number) {
-  const key = setCode && number ? `${setCode}/${number}` : cardName;
+  const key = setCode && number
+    ? `${setCode}/${number}`
+    : setCode
+      ? `${setCode}/${cardName}`
+      : cardName;
   if (cache.has(key)) return cache.get(key);
   try {
     const endpoint = setCode && number
       ? `https://api.scryfall.com/cards/${encodeURIComponent(setCode)}/${encodeURIComponent(number)}`
-      : `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(cardName)}`;
+      : setCode
+        ? `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(cardName)}&set=${encodeURIComponent(setCode)}`
+        : `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(cardName)}`;
     const res = await fetch(endpoint);
     if (!res.ok) { cache.set(key, null); return null; }
     const data = await res.json();
@@ -45,7 +51,7 @@ function position(anchor) {
 }
 
 document.body.addEventListener('mouseover', async (e) => {
-  const link = e.target.closest('a[data-card]');
+  const link = e.target.closest('a[data-card]:not([data-card-image])');
   if (!link) return;
   const url = await fetchImage(link.dataset.card, link.dataset.set, link.dataset.number);
   if (!url) return;
@@ -55,6 +61,26 @@ document.body.addEventListener('mouseover', async (e) => {
 });
 
 document.body.addEventListener('mouseout', (e) => {
-  const link = e.target.closest('a[data-card]');
+  const link = e.target.closest('a[data-card]:not([data-card-image])');
   if (!link || !link.contains(e.relatedTarget)) tooltip.style.display = 'none';
 });
+
+async function hydrateInlineImages() {
+  const links = document.querySelectorAll('a[data-card][data-card-image]');
+  await Promise.all([...links].map(async (link) => {
+    const url = await fetchImage(link.dataset.card, link.dataset.set, link.dataset.number);
+    if (!url) return;
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = link.dataset.card;
+    img.loading = 'lazy';
+    img.style.cssText = 'display:inline-block; max-width:220px; width:100%; height:auto; border-radius:4.75% / 3.5%;';
+    link.replaceChildren(img);
+  }));
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', hydrateInlineImages);
+} else {
+  hydrateInlineImages();
+}

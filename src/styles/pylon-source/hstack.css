@@ -5,6 +5,10 @@ hstack {
   flex-direction: row;
 }
 
+hstack > * {
+  margin-right: var(--spacing-xs);
+}
+
 hstack[spacing=xl] > * {
   margin-right: var(--spacing-xl);
 }
@@ -25,11 +29,7 @@ hstack[spacing=xs] > * {
   margin-right: var(--spacing-xs);
 }
 
-hstack[spacing=xxs] > * {
-  margin-right: var(--spacing-xxs);
-}
-
-hstack[spacing] > *:last-child {
+hstack > *:last-child {
   margin-right: 0;
 }
 

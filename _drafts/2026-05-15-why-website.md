@@ -3,6 +3,32 @@ title: Sometimes you just need a fake post on your site to play around in.
 date: 2026-05-15
 ---
 
+## Magic: the Gathering
+ 
+<list spacing="xxs">
+<row>
+[[Lumra, Bellow of the Woods | BLB 342]]
+{4}{G}{G}
+</row>
+<row>
+[[Sword of Fire and Ice | SPG 62]]
+{3}
+</row>
+<row>
+[[Rottenmouth Viper | BLB 290]]
+{5}{B}
+</row>
+<row>
+[[Ruby Medallion | MH3 348]]
+{2}
+</row>
+<row>
+[[Swords to Plowshares | MB2 153]]
+{2}
+</row>
+</list>
+
+
 ## Shapes
 
 All basic shapes can be expressed by the various limitations on it's height, width, and corner radii. I'm going to express this using Swift, because that's what I know.
@@ -29,37 +55,4 @@ func Rectangle(cornerRadiusRatio: Double = 0.0) -> Shape {
     return Shape(aspectRatio: nil, cornerRadiusRatio: cornerRadiusRatio)
 }
 ```
-
-## Magic: the Gathering
-
-Lets see if the Magic: the Gathering stuff is working. What if I type {4}{G}{G}, does that render? What about this link to [[Lumra, Bellow of the Woods | BLB 342]]?
-
-## More fun with lists 
-
-<list spacing="xxs">
-<row>
-[[Lumra, Bellow of the Woods | BLB 342]]
-{4}{G}{G}
-</row>
-<row>
-[[Bristly Bill, Spine Sower]]
-{1}{G}
-</row>
-<row>
-[[Mossborn Hydra]]
-{2}{G}
-</row>
-<row>
-[[Sword of Fire and Ice | SPG 62]]
-{3}
-</row>
-<row>
-[[Force of Negation | TLE 13]]
-{1}{U}{U}
-</row>
-<row>
-[[Rottenmouth Viper | BLB 290]]
-{5}{B}
-</row>
-</list>
 

@@ -1,3 +1,5 @@
+require 'kramdown'
+
 module Jekyll
   module PylonFilters
     PYLON_CONTAINERS = %w[list vstack hstack row view].freeze
@@ -15,7 +17,7 @@ module Jekyll
             if stripped.empty? || stripped.start_with?('<') || stripped.start_with?("\x01")
               line
             else
-              line.sub(stripped, "<text>#{stripped}</text>")
+              line.sub(stripped, "<text>#{render_inline_markdown(stripped)}</text>")
             end
           end.join
           "\x01#{open_tag[1..]}#{wrapped}\x01#{close_tag[1..]}"
@@ -23,6 +25,15 @@ module Jekyll
         break unless matched
       end
       content.gsub("\x01", '<')
+    end
+
+    private
+
+    def render_inline_markdown(text)
+      protected_text = text.gsub('|', "\x02")
+      html = Kramdown::Document.new(protected_text).to_html.strip
+      html = html.sub(/\A<p>/, '').sub(/<\/p>\z/, '')
+      html.gsub("\x02", '|')
     end
   end
 end

@@ -142,6 +142,10 @@ img, embed, iframe, object {
 figure {
     max-width: 100%;
 }
+article p:has(> img),
+article p:has(> a > img) {
+    text-align: center;
+}
 figcaption {
     font-size: 0.82em;
     text-align: left;
