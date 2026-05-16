@@ -31,7 +31,9 @@
       "WebSearch",
       "Bash(head -50 /Users/bonney/Developer/Web/bonney_io/src/fonts/Prelude/*.ttf)",
       "Bash(npm run build)",
-      "WebFetch(domain:cdn.jsdelivr.net)"
+      "WebFetch(domain:cdn.jsdelivr.net)",
+      "Bash(gh api *)",
+      "Bash(gh run *)"
     ]
   }
 }
