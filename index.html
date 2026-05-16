@@ -5,14 +5,14 @@ title: Bonney.io
 {% if site.posts.size > 0 %}
 <section>
     <h2>Recent Posts</h2>
-    <ul>
+    <list spacing="s">
         {% for post in site.posts limit:3 %}
-        <li>
+        <vstack align-x="left" spacing="xxs">
             <a href="{{ post.url }}">{{ post.title }}</a>
             <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-        </li>
+        </vstack>
         {% endfor %}
-    </ul>
+    </list>
     <a href="/posts">All posts &rarr;</a>
 </section>
 {% endif %}
