@@ -1,0 +1,98 @@
+/* Mastodon Post Styling */
+
+mastodon-post {
+    font-family: sans-serif;
+    padding: 0.5em;
+    background-color: color-mix(in oklab, var(--amethyst) 10%, var(--background));
+    border-radius: 1em;
+    display: block;
+    max-inline-size: max-content;
+}
+
+mastodon-post:not(:defined) figure,
+mastodon-post:defined > a {
+    display: none;
+}
+
+mastodon-post blockquote {
+    margin: 0;
+    border-inline-start: 2px solid currentColor;
+    padding-inline-start: 1rem;
+}
+
+mastodon-post figure {
+    margin: 0;
+}
+
+mastodon-post figcaption,
+mastodon-post dl {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1rem;
+}
+
+mastodon-post dl {
+    justify-content: end;
+    gap: 0.25rem;
+    margin-inline-start: auto;
+}
+
+mastodon-post dt {
+    margin-inline-start: 1rem;
+}
+
+mastodon-post dd {
+    margin-inline-start: 0;
+}
+
+/* Bluesky Post Styling */
+
+bluesky-post {
+    font-family: sans-serif;
+    padding: 0.5em;
+    background-color: color-mix(in oklab, var(--sapphire) 10%, var(--background));
+    border-radius: 1em;
+    max-inline-size: max-content;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+bluesky-post:not(:defined) figure,
+bluesky-post:defined > a {
+    display: none;
+}
+
+bluesky-post blockquote {
+    border-inline-start: 2px solid currentColor;
+    padding-inline-start: 1rem;
+}
+
+bluesky-post figure {
+    margin: 0;
+}
+
+bluesky-post figcaption,
+bluesky-post dl {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1rem;
+}
+
+bluesky-post dl {
+    justify-content: end;
+    gap: 0.25rem;
+    margin-inline-start: auto;
+}
+
+bluesky-post dt {
+    margin-inline-start: 1rem;
+}
+
+bluesky-post dd {
+    margin-inline-start: 0;
+}
