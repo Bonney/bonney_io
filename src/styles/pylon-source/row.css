@@ -6,6 +6,6 @@ row {
   gap: var(--spacing-s);
 }
 
-row > :last-child {
+row > :last-child:not(:only-child) {
   margin-left: auto;
 }

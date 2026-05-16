@@ -5,6 +5,10 @@ vstack {
   flex-direction: column;
 }
 
+vstack > * {
+  margin-bottom: var(--spacing-xs);
+}
+
 vstack[spacing=xl] > * {
   margin-bottom: var(--spacing-xl);
 }
@@ -25,11 +29,7 @@ vstack[spacing=xs] > * {
   margin-bottom: var(--spacing-xs);
 }
 
-vstack[spacing=xxs] > * {
-  margin-bottom: var(--spacing-xxs);
-}
-
-vstack[spacing] > *:last-child {
+vstack > *:last-child {
   margin-bottom: 0;
 }
 
