@@ -13,17 +13,21 @@ tooltip.style.cssText = `
 `;
 document.body.appendChild(tooltip);
 
-async function fetchImage(cardName) {
-  if (cache.has(cardName)) return cache.get(cardName);
+async function fetchImage(cardName, setCode, number) {
+  const key = setCode && number ? `${setCode}/${number}` : cardName;
+  if (cache.has(key)) return cache.get(key);
   try {
-    const res = await fetch(`https://api.scryfall.com/cards/named?exact=${encodeURIComponent(cardName)}`);
-    if (!res.ok) { cache.set(cardName, null); return null; }
+    const endpoint = setCode && number
+      ? `https://api.scryfall.com/cards/${encodeURIComponent(setCode)}/${encodeURIComponent(number)}`
+      : `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(cardName)}`;
+    const res = await fetch(endpoint);
+    if (!res.ok) { cache.set(key, null); return null; }
     const data = await res.json();
     const url = data.image_uris?.normal ?? data.card_faces?.[0]?.image_uris?.normal ?? null;
-    cache.set(cardName, url);
+    cache.set(key, url);
     return url;
   } catch {
-    cache.set(cardName, null);
+    cache.set(key, null);
     return null;
   }
 }
@@ -43,7 +47,7 @@ function position(anchor) {
 document.body.addEventListener('mouseover', async (e) => {
   const link = e.target.closest('a[data-card]');
   if (!link) return;
-  const url = await fetchImage(link.dataset.card);
+  const url = await fetchImage(link.dataset.card, link.dataset.set, link.dataset.number);
   if (!url) return;
   tooltip.innerHTML = `<img src="${url}" width="220" style="display:block;">`;
   position(link);

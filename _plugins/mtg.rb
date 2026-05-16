@@ -15,10 +15,21 @@ module Jekyll
 
     def mtg_card(content)
       content.gsub(/\[\[([^\]]+)\]\]/) do
-        name = $1.strip
-        href = "https://scryfall.com/search?q=#{URI.encode_www_form_component("!\"#{name}\"")}"
+        name, print_info = $1.split('|', 2).map(&:strip)
+        set_code, number = nil, nil
+        if print_info && print_info =~ /\A(\S+)\s+(\S+)\z/
+          set_code = $1.downcase
+          number = $2
+        end
         safe = CGI.escapeHTML(name)
-        "<a href=\"#{href}\" data-card=\"#{safe}\" target=\"_blank\" rel=\"noopener noreferrer\">#{safe}</a>"
+        attrs = "data-card=\"#{safe}\""
+        if set_code && number
+          attrs += " data-set=\"#{CGI.escapeHTML(set_code)}\" data-number=\"#{CGI.escapeHTML(number)}\""
+          href = "https://scryfall.com/card/#{URI.encode_www_form_component(set_code)}/#{URI.encode_www_form_component(number)}"
+        else
+          href = "https://scryfall.com/search?q=#{URI.encode_www_form_component("!\"#{name}\"")}"
+        end
+        "<a href=\"#{href}\" #{attrs} target=\"_blank\" rel=\"noopener noreferrer\">#{safe}</a>"
       end
     end
   end
