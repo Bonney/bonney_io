@@ -3,7 +3,7 @@ title: Some Recent Magic the Gathering Favorites
 date: 2026-05-15
 ---
 
-*Magic* has been on a roll lately. *Secrets of Strixhaven* is full of good stuff, *Lorwny Eclipsed* was great, and the upcoming *Reality Fracture*, a "what if?" set, sounds very exciting.
+*Magic* has been on a roll lately. *Secrets of Strixhaven* is full of good stuff, *Lorwyn Eclipsed* was great, and the upcoming *Reality Fracture*, a "what if?" set, sounds very exciting.
 
 <hstack spacing="xs">
 ![[Joined Researchers]]
