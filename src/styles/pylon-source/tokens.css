@@ -1,0 +1,19 @@
+:root {
+  /* Spacing */
+  --spacing-xl: 40px;
+  --spacing-l: 28px;
+  --spacing-m: 20px;
+  --spacing-s: 15px;
+  --spacing-xs: 10px;
+  --spacing-xxs: 6px;
+
+  /* Fonts */
+  --font-xl: 24px;
+  --font-l: 18px;
+  --font-m: 15px;
+  --font-s: 13px;
+  --caption-color: var(--secondary-text);
+
+  /* Borders/dividers used by list.css + divider.css */
+  --light-grey: color-mix(in oklab, var(--primary-text) 15%, transparent);
+}
