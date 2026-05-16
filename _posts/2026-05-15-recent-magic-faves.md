@@ -27,7 +27,7 @@ I know I'm too new of a player to have nostalgia *(I've only played Magic since 
 ![[How To Keep an Izzet Mage Busy]]
 </hstack>
 
-As I collect more, I'm starting to understand the appeal of building a cube. *(A cube is a curated selection of cards, built to be repeatably drafted.)* Maybe one day I'll build a *Bloomburrow* cube; that would at least give me a home for the white-bordered [[Sword of the Meek | MB2]] I pulled in a *Mystery Booster 2* draft, or the very well worn [[Shuko]] I bought knowing it would be a great combo piece with [[Heartfire Hero]].
+As I collect more, I'm starting to understand the appeal of building a cube. *(A curated selection of cards, built to be repeatably drafted.)* Maybe one day I'll build a *Bloomburrow* cube; that would at least give me a home for the white-bordered [[Sword of the Meek | MB2]] I pulled in a *Mystery Booster 2* draft, or the very well worn [[Shuko]] I bought knowing it would be a great combo piece with [[Heartfire Hero]].
 
 <hstack spacing="xs">
 ![[Heartfire Hero]]
