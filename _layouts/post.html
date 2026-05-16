@@ -9,6 +9,6 @@ layout: base
                     {{ page.date | date: "%B %-d, %Y" }}
             </time>
         </p>
-        {{ content | mtg_mana | mtg_card }}
+        {{ content | pylon_wrap | mtg_mana | mtg_card }}
     </article>
 </section>
