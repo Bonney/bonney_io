@@ -35,3 +35,9 @@ a {
 a:hover {
     text-decoration-color: color-mix(in oklab, currentColor 75%, transparent);
 }
+
+article {
+    display: flex;
+    flex-direction: column;
+    gap: 1.0em;
+}

@@ -1,5 +1,3 @@
-/* Sections */
-
 section {
     padding: 1.5em 0;
     border-bottom: 1px var(--secondary-text) solid;
@@ -56,9 +54,3 @@ section > ul > li > h3 > small {
     border-radius: 0.75em;
 }
 
-/* Long-form articles compose blocks with vertical rhythm via gap. */
-article {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25em;
-}

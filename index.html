@@ -6,9 +6,11 @@ title: Bonney.io
 <section>
     <h2>Recent Posts</h2>
     <list spacing="s">
-        {% for post in site.posts limit:3 %}
-        <vstack align-x="left" spacing="xxs">
-            <a href="{{ post.url }}">{{ post.title }}</a>
+        {% for post in site.posts limit:50 %}
+        <vstack align-x="left" spacing="xs">
+            <h4>
+                <a href="{{ post.url }}">{{ post.title }}</a>
+            </h4>
             <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
         </vstack>
         {% endfor %}

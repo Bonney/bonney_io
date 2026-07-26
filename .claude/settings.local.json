@@ -35,5 +35,8 @@
       "Bash(gh api *)",
       "Bash(gh run *)"
     ]
-  }
+  },
+  "enabledMcpjsonServers": [
+    "apple-notes"
+  ]
 }

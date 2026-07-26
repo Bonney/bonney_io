@@ -2,22 +2,18 @@
 layout: base
 title: Posts — Bonney.io
 ---
-<section>
-    <ul>
-        {% for post in site.posts %}
-        <li>
-            <article>
-                <a href="{{ post.url }}">
-                    <h1>{{ post.title }}</h1>
-                </a>
-                <p>
-                    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">
-                        {{ post.date | date: "%B %-d, %Y" }}
-                    </time>
-                </p>
-                {{ post.content | mtg_mana | mtg_card }}
-            </article>
-        </li>
-        {% endfor %}
-    </ul>
-</section>
+<list spacing="l" align-x="left">
+    {% for post in site.posts %}
+    <article>
+        <a href="{{ post.url }}">
+            <h1>{{ post.title }}</h1>
+        </a>
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">
+            {{ post.date | date: "%B %-d, %Y" }}
+        </time>
+        <p>
+            {{ post.content | mtg_mana | mtg_card }}
+        </p>
+    </article>
+    {% endfor %}
+</list>
