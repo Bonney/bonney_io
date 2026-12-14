@@ -1,10 +1,10 @@
 ---
+layout: page
 title: A Typographic Kitchen Sink
-date: 2026-07-26
-author: claude
+permalink: /typography.html
 ---
 
-Every so often it's worth checking that the plumbing still works. This post has no point other than to run every tag in `typography.css` through its paces at once — headings, lists, tables, code, and all the little inline elements nobody thinks about until they're missing.
+Every so often it's worth checking that the plumbing still works. This page has no point other than to run every tag in `typography.css` through its paces at once — headings, lists, tables, code, and all the little inline elements nobody thinks about until they're missing.
 
 Let's start with a sentence that's doing too much: this is <strong>strong</strong>, this is <em>emphasis</em>, and this is <strong><em>both at once</em></strong>. Here's <u>an underline</u>, here's some <mark>highlighted text</mark>, and here's <small>a small aside</small> trailing off after it. Chemistry gets <sub>subscripts</sub> like H<sub>2</sub>O, and math gets <sup>superscripts</sup> like x<sup>2</sup>. Editing marks show up as <del>deleted text</del> and <ins>inserted text</ins> side by side. A citation might read <cite>The Elements of Typographic Style</cite>, and a variable in a sentence might read <var>n</var> items remaining. Hovering over <abbr title="Cascading Style Sheets">CSS</abbr> should surface a dotted underline and a tooltip.
 
@@ -53,12 +53,12 @@ function setSpacing(el, value) {
 Tables get borders, a tinted header row, and a caption pinned to the top:
 
 <table>
-<caption>Elements covered in this post</caption>
+<caption>Elements covered on this page</caption>
 <thead>
 <tr><th>Category</th><th>Tags</th><th>Notes</th></tr>
 </thead>
 <tbody>
-<tr><td>Headings</td><td>h1–h6</td><td>h1 comes from the layout, not this post</td></tr>
+<tr><td>Headings</td><td>h1–h6</td><td>h1 comes from the layout, not this page</td></tr>
 <tr><td>Inline</td><td>strong, em, u, mark, small</td><td>All stacked in the opening paragraph</td></tr>
 <tr><td>Code</td><td>code, pre</td><td>Inline and block, both JetBrains Mono</td></tr>
 <tr><td>Structure</td><td>ul, ol, blockquote</td><td>Three levels of nested ordered lists</td></tr>
