@@ -10,7 +10,7 @@ Let's start with a sentence that's doing too much: this is <strong>strong</stron
 
 ## Heading Two Sets the Scene
 
-Section headings use `Prelude`, balanced line wrapping, and a slightly tightened letter-spacing. Body copy underneath just wants to be read.
+Section headings use `IBM Plex Sans`, balanced line wrapping, and a slightly tightened letter-spacing. Body copy underneath just wants to be read.
 
 ### Heading Three Narrows the Focus
 

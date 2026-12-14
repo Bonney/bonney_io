@@ -16,11 +16,11 @@ table, caption {
 
 /* Headings */
 h1, h2, h3, h4, h5, h6 {
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.25;
     text-wrap: balance;
     letter-spacing: -0.01em;
-    font-family: Prelude;
+    font-family: "IBM Plex Sans", sans-serif;
 }
 h1 { font-size: 2em; }
 h2 { font-size: 1.5em; line-height: 1.5em; }

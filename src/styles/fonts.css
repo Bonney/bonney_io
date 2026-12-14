@@ -1,35 +1,19 @@
 /* Fonts */
 
 @font-face {
-    font-family: "Prelude";
+    font-family: "IBM Plex Sans";
     font-style: normal;
-    font-weight: normal;
+    font-weight: 100 700;
     font-display: swap;
-    src: url('../fonts/Prelude/Prelude-Medium.ttf');
+    src: url('../fonts/IBMPlexSansVariable/IBM Plex Sans Var-Roman.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: "Prelude";
+    font-family: "IBM Plex Sans";
     font-style: italic;
-    font-weight: normal;
+    font-weight: 100 700;
     font-display: swap;
-    src: url('../fonts/Prelude/Prelude-MediumOblique.ttf');
-}
-
-@font-face {
-    font-family: "Prelude";
-    font-style: normal;
-    font-weight: bold;
-    font-display: swap;
-    src: url('../fonts/Prelude/Prelude-Bold.ttf');
-}
-
-@font-face {
-    font-family: "Prelude";
-    font-style: italic;
-    font-weight: bold;
-    font-display: swap;
-    src: url('../fonts/Prelude/Prelude-BoldOblique.ttf');
+    src: url('../fonts/IBMPlexSansVariable/IBM Plex Sans Var-Italic.woff2') format('woff2');
 }
 
 @font-face {
