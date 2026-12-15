@@ -5,7 +5,7 @@
 
 'use strict';
 
-const REPO = { owner: 'Bonney', name: 'bonney_io', branch: 'main' };
+const REPO = { owner: 'Bonney', name: 'bonneycc', branch: 'main' };
 const SITE = 'https://bonney.cc';
 const TIME_ZONE = 'America/New_York';
 const IMAGE_DIR = 'src/images/assets';
