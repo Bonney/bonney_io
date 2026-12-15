@@ -25,3 +25,4 @@ exclude:
   - .eleventy.js
   - posts/posts.11tydata.json
   - posts/2026/
+  - "*.zone"
