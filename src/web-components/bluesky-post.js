@@ -38,7 +38,12 @@ class BlueskyPost extends HTMLElement {
       slot.dataset.key.split(",").forEach((keyItem) => {
         const value = this.getValue(keyItem, data);
         if (keyItem === "record.text") {
-          slot.innerHTML = value.replace(/\n/g, "<br/>");
+          // Post text is plain text: add it as text, never as HTML.
+          slot.replaceChildren(
+            ...String(value ?? "").split("\n").flatMap((line, i) =>
+              i ? [document.createElement("br"), line] : [line]
+            )
+          );
         } else {
           this.populateSlot(slot, value);
         }
