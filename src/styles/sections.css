@@ -94,9 +94,11 @@
 
 /* Home sections */
 .block { padding-block: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); }
-.block-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; margin-bottom: 48px; }
+.block-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px 48px; margin-bottom: 48px; }
+.block-head > p, .block-head > a { margin-bottom: 0.4em; }
+@media (max-width: 760px) { .block-head { grid-template-columns: 1fr; } }
 .block-head h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.05; letter-spacing: -0.03em; max-width: 13em; }
-.block-head p { max-width: 26em; color: var(--secondary-text); }
+.block-head > p { max-width: 24em; color: var(--secondary-text); }
 
 /* Featured apps: each card ends in screenshots that rise out of its bottom edge. */
 .featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
@@ -116,14 +118,18 @@
     box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -30px rgb(0 10 40 / 0.6);
     text-decoration: none;
     isolation: isolate;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
+.app-card:hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3), 0 40px 70px -30px rgb(0 10 40 / 0.7); }
 .app-card.queue { --tint: #6a3dff; }
 .app-card.wotter { --tint: #2ab2ff; }
 
 .app-card .body { padding: clamp(28px, 4vw, 44px) clamp(26px, 4vw, 44px) 0; display: flex; flex-direction: column; gap: 14px; }
 .app-title { display: flex; align-items: center; gap: 16px; }
+.app-title .badge { margin-left: auto; align-self: flex-start; margin-top: 4px; }
+.meta { color: var(--secondary-text); font-size: 0.95rem; margin-top: 2px; }
 .app-title img { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.5); }
-.app-title h3 { font-size: 1.9rem; line-height: 1.1; }
+.app-title h3 { font-size: 1.75rem; line-height: 1.1; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .tag {
     font: 400 0.68rem/1 "JetBrains Mono", ui-monospace, monospace;
@@ -135,13 +141,25 @@
     color: var(--secondary-text);
 }
 .tag.status { background: var(--white); color: var(--blue-ink); }
-.app-card .pitch { font-size: clamp(1.35rem, 2.2vw, 1.7rem); font-weight: bold; line-height: 1.25; letter-spacing: -0.015em; }
+.badge {
+    display: inline-block;
+    font: bold 0.78rem/1 "Charter", Georgia, serif;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--blue-ink);
+    white-space: nowrap;
+}
+.badge.quiet { background: rgb(255 255 255 / 0.12); color: var(--secondary-text); font-weight: normal; }
+.app-card .pitch { margin-top: 10px; font-size: clamp(1.35rem, 2.2vw, 1.65rem); font-weight: bold; line-height: 1.25; letter-spacing: -0.015em; }
 .app-card .desc { color: var(--secondary-text); }
 .app-card .more { font-weight: bold; text-decoration: underline; text-underline-offset: 0.18em; text-decoration-color: rgb(255 255 255 / 0.5); }
 .app-card:hover .more { text-decoration-color: currentColor; }
 
 .phones {
-    margin-top: 36px;
+    margin-top: auto;
+    padding-top: 36px;
+    box-sizing: content-box;
     display: flex;
     justify-content: center;
     align-items: flex-end;
@@ -185,7 +203,7 @@
 }
 .card .glyph svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .card > div { display: flex; flex-direction: column; gap: 8px; }
-.card h3 { font-size: 1.35rem; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.card h3 { font-size: 1.3rem; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .card p { color: var(--secondary-text); font-size: 1rem; }
 .card a { font-weight: bold; font-size: 1rem; }
 .sub-head { font: 400 0.8rem/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--secondary-text); margin-top: 64px; }
@@ -231,4 +249,9 @@
 .resume ul.jobs > li { display: flex; flex-direction: column; gap: 0.4em; }
 
 /* Wotter's screenshots are shorter, so show them a little larger. */
-.app-card.wotter .phones img { width: 50%; max-width: 280px; }
+.app-card.wotter .phones img { width: 46%; max-width: 260px; }
+.app-card.wotter .phones { height: clamp(250px, 26vw, 310px); }
+@media (max-width: 480px) {
+    .app-title { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+    .app-title .badge { grid-column: 1 / -1; grid-row: 1; justify-self: start; margin: 0 0 4px; }
+}
