@@ -17,9 +17,8 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background:
-        radial-gradient(90% 60% at 85% -10%, rgb(120 170 255 / 0.28), transparent 60%),
-        var(--background);
+    /* Flat, so the page meets the browser's safe areas and toolbars without a seam. */
+    background-color: var(--background);
     color: var(--primary-text);
     font-family: "Charter", Georgia, Palatino, "Palatino Linotype", Times, "Times New Roman", serif;
     font-size: 18px;
