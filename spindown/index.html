@@ -55,20 +55,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cell.pick::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 5px #fff, inset 0 0 50px rgba(255,255,255,.45); pointer-events: none; z-index: 9; }
 
 /* Themes. Night: muted tints with glowing numerals. Bright: Spindown's saturated colors. */
-.night .mat { --tint: color-mix(in oklab, var(--bg) 34%, #121216); color: color-mix(in oklab, var(--bg) 14%, #e6e6ea); background: radial-gradient(130% 100% at 50% 35%, color-mix(in oklab, var(--bg) 42%, #141418), var(--tint)); }
+.night .mat { --tint: color-mix(in oklab, var(--bg) 55%, #101014); color: color-mix(in oklab, var(--bg) 6%, #fff); background: radial-gradient(130% 100% at 50% 35%, color-mix(in oklab, var(--bg) 70%, #141418), var(--tint)); }
 /* Wide-gamut path: relative OKLCH keeps each player's hue and most of its chroma, so P3 screens show the full color. */
 @supports (color: oklch(from red l c h)) {
   .night .mat {
-    --tint: oklch(from var(--bg) calc(l * .46) calc(c * .74) h);
-    color: oklch(from var(--bg) .95 calc(c * .2) h);
-    background: radial-gradient(130% 100% at 50% 35%, oklch(from var(--bg) calc(l * .57) calc(c * .85) h), var(--tint));
+    --tint: oklch(from var(--bg) calc(l * .6) calc(c * .95) h);
+    color: oklch(from var(--bg) .99 calc(c * .1) h);
+    background: radial-gradient(130% 100% at 50% 35%, oklch(from var(--bg) calc(l * .76) c h), var(--tint));
   }
   .bright .mat { background: linear-gradient(180deg, oklch(from var(--bg) calc(l + .07) calc(c * .9) h), var(--bg) 70%); }
   .menup { background: oklch(from var(--bg) .2 calc(c * .3) h); }
   .flash { background: oklch(from var(--tint, black) calc(l * .75) c h); }
   .nameform input:focus { outline-color: oklch(from var(--bg) .8 c h); }
 }
-.night .glow { text-shadow: 0 0 .09em color-mix(in srgb, currentColor 55%, transparent), 0 0 .25em color-mix(in srgb, currentColor 18%, transparent); }
+.night .mat { background: var(--mesh, var(--tint)); }
+.night .glow { text-shadow: 0 0 .08em color-mix(in srgb, currentColor 70%, transparent), 0 0 .28em color-mix(in srgb, currentColor 30%, transparent); }
 .bright .mat { --tint: var(--bg); color: var(--fg); background: linear-gradient(180deg, color-mix(in oklab, var(--bg), #fff 16%), var(--bg) 70%); }
 .mat.dead { filter: saturate(.2) brightness(.6); }
 
@@ -304,6 +305,28 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const uid = () => Math.random().toString(36).slice(2, 10);
 const fmt = (n) => String(n).replace('-', '−');
 const signed = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+// Night-theme mesh gradient: a few soft blobs at hues near the player's, laid out by a seed from
+// their id so every player gets their own pattern that stays put between visits.
+const meshCache = new Map();
+function mesh(id, color) {
+  const key = id + color;
+  if (meshCache.has(key)) return meshCache.get(key);
+  let x = 2166136261;
+  for (const ch of id) x = Math.imul(x ^ ch.charCodeAt(0), 16777619);
+  const r = () => { x = Math.imul(x ^ (x >>> 15), 2246822507); x = Math.imul(x ^ (x >>> 13), 3266489909); return ((x ^= x >>> 16) >>> 0) / 4294967296; };
+  const h = hueOf(color) || 0, sign = r() < 0.5 ? -1 : 1;
+  const blobs = [
+    [0.56, 0.155, 0, 95], [0.5, 0.15, sign * (20 + r() * 25), 80],
+    [0.46, 0.145, -sign * (15 + r() * 25), 75], [0.64, 0.12, sign * (35 + r() * 25), 50],
+  ].map(([l, c, o, size]) => {
+    const col = `${l} ${c} ${Math.round(h + o + 360) % 360}`;
+    const w = size * (0.8 + r() * 0.5), hh = size * (0.8 + r() * 0.5);
+    return `radial-gradient(${w.toFixed(0)}% ${hh.toFixed(0)}% at ${(r() * 100).toFixed(0)}% ${(r() * 100).toFixed(0)}%, oklch(${col}), oklch(${col} / 0))`;
+  });
+  const out = `${blobs.join(', ')}, oklch(0.3 0.09 ${Math.round(h)})`;
+  meshCache.set(key, out);
+  return out;
+}
 const rand = (n) => (crypto.getRandomValues(new Uint32Array(1))[0] % n);
 
 // Black or white text, whichever reads better: OKLCH lightness is perceptual, so a single cut-off works.
@@ -623,6 +646,7 @@ function update(pid) {
   e.pm.textContent = q < 0 ? -q : '';
   e.pp.textContent = q > 0 ? q : '';
   e.mat.style.setProperty('--bg', p.color);
+  e.mat.style.setProperty('--mesh', mesh(p.id, p.color));
   e.mat.style.setProperty('--fg', fg(p.color));
   e.srs[0].textContent = `${p.name}: lose 1 life (life ${txt})`;
   e.srs[1].textContent = `${p.name}: gain 1 life (life ${txt})`;
@@ -1149,7 +1173,7 @@ function openTheme() {
   const preview = (theme) => S.players.slice(0, 4).concat(S.players.slice(0, 4)).slice(0, 4).map((p) => {
     const st = theme === 'bright'
       ? `background:${p.color};color:${fg(p.color)}`
-      : `background:color-mix(in oklab, ${p.color} 40%, #141418);background:oklch(from ${p.color} calc(l * .45) calc(c * .78) h);color:oklch(from ${p.color} .95 calc(c * .2) h);text-shadow:0 0 6px rgba(255,255,255,.35)`;
+      : `background:${mesh(p.id, p.color)};color:oklch(from ${p.color} .99 calc(c * .1) h);text-shadow:0 0 6px rgba(255,255,255,.5)`;
     return `<i style="${st}">40</i>`;
   }).join('');
   openSheet('Theme', `
