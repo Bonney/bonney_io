@@ -11,21 +11,24 @@
     --blue-ink: #13306f;
     --sky: #9fc2ff;
 
-    --background: #ffffff;
-    --surface: #f6f7f9;
-    --surface-hover: #eef0f4;
-    --primary-text: #1d1d1f;
-    --secondary-text: #5f6368;
-    --tertiary-text: #8a8f98;
-    --line: rgb(0 0 0 / 0.09);
-    --line-strong: rgb(0 0 0 / 0.16);
+    /* Warm paper ground, soft charcoal type. */
+    --background: #fffdfb;
+    --surface: rgb(0 0 0 / 0.025);
+    --surface-hover: rgb(0 0 0 / 0.05);
+    --surface-solid: #f6f4f2;
+    --primary-text: #353535;
+    --secondary-text: #737373;
+    --subtitle-text: #424242;
+    --tertiary-text: #8f8c89;
+    --line: #dfdddb;
+    --line-strong: #cfccc9;
     --accent: var(--blue);
-    --accent-soft: rgb(37 80 164 / 0.08);
-    --code-bg: #f6f7f9;
-    --header-bg: rgb(255 255 255 / 0.8);
+    --accent-soft: rgb(37 80 164 / 0.1);
+    --code-bg: #f6f4f2;
+    --pill-bg: rgb(0 0 0 / 0.05);
 
     /* Kept for components (social posts, pylon, MTG cards). */
-    --panel: var(--surface);
+    --panel: var(--surface-solid);
     --panel-hover: var(--surface-hover);
     --ruby: #c62f2f;
     --sapphire: var(--blue);
@@ -38,18 +41,20 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --background: #16171a;
-        --surface: #1f2024;
-        --surface-hover: #26282d;
-        --primary-text: #ececef;
-        --secondary-text: #a1a4ab;
-        --tertiary-text: #73777f;
-        --line: rgb(255 255 255 / 0.09);
-        --line-strong: rgb(255 255 255 / 0.18);
+        --background: #2c2a28;
+        --surface: rgb(255 255 255 / 0.03);
+        --surface-hover: rgb(255 255 255 / 0.08);
+        --surface-solid: #211f1e;
+        --primary-text: #dfdfdf;
+        --secondary-text: #9a9a9a;
+        --subtitle-text: #bdbdbd;
+        --tertiary-text: #7d7a77;
+        --line: #3c3a38;
+        --line-strong: #4a4846;
         --accent: #8fb3ff;
-        --accent-soft: rgb(143 179 255 / 0.1);
-        --code-bg: #1f2024;
-        --header-bg: rgb(22 23 26 / 0.8);
+        --accent-soft: rgb(143 179 255 / 0.14);
+        --code-bg: #211f1e;
+        --pill-bg: rgb(255 255 255 / 0.08);
 
         --ruby: #ff8a8a;
         --sapphire: var(--sky);
