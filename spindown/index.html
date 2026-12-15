@@ -64,7 +64,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .bright .mat { background: linear-gradient(180deg, oklch(from var(--bg) calc(l + .07) calc(c * .9) h), var(--bg) 70%); }
   .menup { background: oklch(from var(--bg) .2 calc(c * .3) h); }
   .flash { background: oklch(from var(--tint, black) calc(l * .75) c h); }
-  .night .sw { background: oklch(from var(--c) calc(l * .54) calc(c * .84) h); }
   .nameform input:focus { outline-color: oklch(from var(--bg) .8 c h); }
 }
 .night .glow { text-shadow: 0 0 .09em color-mix(in srgb, currentColor 55%, transparent), 0 0 .25em color-mix(in srgb, currentColor 18%, transparent); }
@@ -139,9 +138,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tb:active { background: rgba(255,255,255,.24); }
 .tv { flex: 1.1; display: grid; place-items: center; font: 600 min(15cqh, 9cqw)/1 var(--cond); font-variant-numeric: tabular-nums; }
 .tile.hot .tv { color: oklch(.72 .25 27); }
-.swatches { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1fr 1fr; gap: 2.5cqh; }
-.sw { border: 0; border-radius: min(4cqh, 14px); background: var(--c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
-.sw[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #fff; }
+.huebox { flex: 1; min-height: 0; display: grid; align-items: center; padding: 0 4cqw; }
+.hue { --pos: 0; position: relative; height: min(22cqh, 64px); border-radius: 999px; touch-action: none; cursor: pointer;
+  background: linear-gradient(90deg, oklch(0.7 0.155 0), oklch(0.7 0.155 30), oklch(0.7 0.155 60), oklch(0.7 0.155 90), oklch(0.7 0.155 120), oklch(0.7 0.155 150), oklch(0.7 0.155 180), oklch(0.7 0.155 210), oklch(0.7 0.155 240), oklch(0.7 0.155 270), oklch(0.7 0.155 300), oklch(0.7 0.155 330), oklch(0.7 0.155 360));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+.hue:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.knob { position: absolute; top: 50%; left: calc(var(--pos) * 100%); width: min(30cqh, 84px); aspect-ratio: 1; translate: -50% -50%;
+  border-radius: 50%; background: oklch(0.7 0.155 calc(var(--pos) * 360)); box-shadow: 0 0 0 4px #fff, 0 4px 14px rgba(0,0,0,.5); pointer-events: none; }
 .nameform { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3cqh; }
 .nameform input { font: 600 min(12cqh, 22px) var(--cond); letter-spacing: .02em; color: #fff; background: rgba(255,255,255,.1); border: 0; border-radius: 12px; padding: .5em .7em; width: 100%; -webkit-user-select: text; user-select: text; }
 .nameform input:focus { outline: 2px solid color-mix(in oklab, var(--bg) 70%, #fff); }
@@ -239,23 +242,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- Constants ---------- */
 const KEY = 'spindown:v1';
-const PALETTE = [
-  ['Yellow', 'oklch(0.88 0.21 97)'], ['Magenta', 'oklch(0.64 0.3 345)'], ['Blue', 'oklch(0.6 0.26 262)'], ['Green', 'oklch(0.8 0.27 148)'],
-  ['Red', 'oklch(0.64 0.28 27)'], ['Orange', 'oklch(0.76 0.21 55)'], ['Purple', 'oklch(0.6 0.29 302)'], ['Teal', 'oklch(0.8 0.17 192)'],
-  ['Pink', 'oklch(0.76 0.21 0)'], ['Brown', 'oklch(0.6 0.11 60)'], ['White', 'oklch(0.96 0.01 270)'], ['Black', 'oklch(0.32 0.02 270)'],
-];
-// Saved games from earlier versions stored sRGB hex; move them to the matching OKLCH color.
+// Every player color shares one OKLCH lightness and chroma, so all hues read equally bright.
+// C 0.155 at L 0.7 is the most chroma that stays inside Display P3 at every hue.
+const HUE_L = 0.7, HUE_C = 0.155;
+const hueColor = (h) => `oklch(${HUE_L} ${HUE_C} ${Math.round(((h % 360) + 360) % 360)})`;
+const hueOf = (c) => { const m = /oklch\(\s*[\d.]+%?\s+[\d.]+\s+([\d.]+)/i.exec(c || ''); return m ? +m[1] : NaN; };
+const DEFAULT_HUES = [97, 345, 262, 148, 27, 302];
+// Saved games from earlier versions stored sRGB hex; map them to a nearby hue.
 const LEGACY = {
-  '#2f7bff': 'Blue', '#3f7bff': 'Blue', '#30c85a': 'Green', '#2fbf7a': 'Green', '#ff453a': 'Red', '#ff4b3e': 'Red',
-  '#ececf0': 'White', '#9a5cf5': 'Purple', '#ff9f0a': 'Orange', '#ffd60a': 'Yellow', '#e3c21b': 'Yellow',
-  '#2ec4c4': 'Teal', '#ff5fa2': 'Pink', '#ff6fae': 'Pink', '#5e5ce6': 'Purple', '#a2845e': 'Brown',
-  '#2a2a2e': 'Black', '#3a3a40': 'Black', '#d0479f': 'Magenta',
+  '#2f7bff': 262, '#3f7bff': 262, '#30c85a': 148, '#2fbf7a': 148, '#ff453a': 27, '#ff4b3e': 27,
+  '#9a5cf5': 302, '#ff9f0a': 55, '#ffd60a': 97, '#e3c21b': 97, '#2ec4c4': 192, '#ff5fa2': 0, '#ff6fae': 0,
+  '#5e5ce6': 280, '#a2845e': 60, '#d0479f': 345,
 };
-const COLOR_RE = /^oklch\(\s*[\d.]+%?\s+[\d.]+\s+[\d.]+\s*\)$/i;
 function normColor(c, i) {
-  if (typeof c === 'string' && COLOR_RE.test(c)) return c;
-  const name = typeof c === 'string' && LEGACY[c.toLowerCase()];
-  return name ? PALETTE.find(([n]) => n === name)[1] : PALETTE[i % PALETTE.length][1];
+  let h = hueOf(c);
+  if (Number.isNaN(h) && typeof c === 'string') h = LEGACY[c.toLowerCase()];
+  return hueColor(Number.isFinite(h) ? h : DEFAULT_HUES[i % DEFAULT_HUES.length]);
 }
 const DEFAULTS = { startLife: 40, cmdLife: true, partners: false, hold: 10, haptics: true, wake: true, theme: 'night' };
 const COUNTERS = [
@@ -303,7 +305,7 @@ const signed = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 const rand = (n) => (crypto.getRandomValues(new Uint32Array(1))[0] % n);
 
 // Black or white text, whichever reads better: OKLCH lightness is perceptual, so a single cut-off works.
-const fg = (c) => { const m = /oklch\(\s*([\d.]+)/i.exec(c); return m && +m[1] > 0.62 ? '#000' : '#fff'; };
+const fg = (c) => { const m = /oklch\(\s*([\d.]+)/i.exec(c); return m && +m[1] > 0.6 ? '#000' : '#fff'; };
 
 function buzz(ms) {
   if (S.settings.haptics && navigator.vibrate) { try { navigator.vibrate(ms); } catch {} }
@@ -326,8 +328,8 @@ function makePlayers(n, life, prev) {
   const keep = prev.slice(0, n);
   for (let i = 0; i < n; i++) {
     const o = keep[i];
-    const taken = new Set([...out.map((p) => p.color), ...keep.map((p) => p.color)]);
-    const color = o ? o.color : (PALETTE.find(([, c]) => !taken.has(c)) || PALETTE[i % PALETTE.length])[1];
+    const taken = new Set([...out, ...keep].map((p) => Math.round(hueOf(p.color))));
+    const color = o ? o.color : hueColor(DEFAULT_HUES.find((h) => !taken.has(h)) ?? DEFAULT_HUES[i % DEFAULT_HUES.length]);
     out.push({
       id: o ? o.id : uid(), name: o ? o.name : `Player ${i + 1}`, color, flip: o ? !!o.flip : false,
       life, poison: 0, tax: 0, energy: 0, exp: 0, cmd: {}, out: false,
@@ -545,7 +547,7 @@ function build() {
           <div class="mtitle"><span class="mname"></span></div>
           <div class="mgrid">
             <button class="mb" data-act="counters">${icon('counters')}Counters</button>
-            <button class="mb" data-act="colors">${icon('brush')}Background</button>
+            <button class="mb" data-act="colors">${icon('brush')}Color</button>
             <button class="mb" data-act="name">${icon('tag')}Name</button>
             <button class="mb" data-act="kill">${icon('skull')}<span>Kill</span></button>
             <button class="mb" data-act="monarch">${icon('crown')}Monarch</button>
@@ -855,8 +857,8 @@ function openSub(pid, kind) {
       $$('.tb', t).forEach((b) => bindRepeat(b, () => adjustCounter(pid, c.k, +b.dataset.d * c.step)));
     });
   } else if (kind === 'colors') {
-    e.msub.innerHTML = head('Background') + `<div class="swatches">${PALETTE.map(([n, c]) => `<button class="sw" style="--c:${c}" data-c="${c}" aria-label="${n}"></button>`).join('')}</div>`;
-    $$('.sw', e.msub).forEach((b) => b.addEventListener('click', () => { p.color = b.dataset.c; updateAll(); save(); }));
+    e.msub.innerHTML = head('Color') + `<div class="huebox"><div class="hue" role="slider" tabindex="0" aria-label="Hue" aria-valuemin="0" aria-valuemax="359"><i class="knob"></i></div></div>`;
+    bindHue(pid, $('.hue', e.msub));
   } else if (kind === 'name') {
     e.msub.innerHTML = head('Name') + `<div class="nameform"><input maxlength="20" aria-label="Player name" autocomplete="off" spellcheck="false" enterkeyhint="done"></div>`;
     const input = $('input', e.msub);
@@ -881,8 +883,37 @@ function refreshSub(pid) {
       t.classList.toggle('hot', !!c.lethal && p[c.k] >= c.lethal);
     });
   } else if (kind === 'colors') {
-    $$('.sw', e.msub).forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === p.color));
+    const h = Math.round(hueOf(p.color)) || 0, t = $('.hue', e.msub);
+    t.style.setProperty('--pos', h / 360);
+    t.setAttribute('aria-valuenow', h);
   }
+}
+
+// Hue slider. Pointer positions go through toLocal so it tracks the finger on rotated mats.
+function bindHue(pid, t) {
+  const e = els[pid];
+  const set = (h) => { const p = P(pid); p.color = hueColor(h); updateAll(); refreshSub(pid); saveSoon(); };
+  const at = (ev) => {
+    const r = t.getBoundingClientRect();
+    const [lx] = toLocal(e.rot, ev.clientX - (r.left + r.width / 2), ev.clientY - (r.top + r.height / 2));
+    set(Math.max(0, Math.min(359, (lx / t.offsetWidth + 0.5) * 360)));
+  };
+  t.addEventListener('pointerdown', (ev) => {
+    ev.stopPropagation(); ev.preventDefault();
+    try { t.setPointerCapture(ev.pointerId); } catch {}
+    at(ev);
+    const move = (m) => at(m);
+    const up = () => { t.removeEventListener('pointermove', move); save(); };
+    t.addEventListener('pointermove', move);
+    t.addEventListener('pointerup', up, { once: true });
+    t.addEventListener('pointercancel', up, { once: true });
+  });
+  t.addEventListener('keydown', (ev) => {
+    const d = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 }[ev.key];
+    if (!d) return;
+    ev.preventDefault();
+    set((Math.round(hueOf(P(pid).color)) + d + 360) % 360);
+  });
 }
 
 function closeSub(pid) {
@@ -1120,7 +1151,7 @@ function openTheme() {
       <button data-t="bright" aria-pressed="${S.settings.theme === 'bright'}"><div class="pv">${preview('bright')}</div>Bright</button>
     </div>
     <button class="btn" data-shuffle>Shuffle player colors</button>
-    <p class="note">Each player can pick their own color: slide their side up or down and choose Background.</p>`, (b) => {
+    <p class="note">Each player can pick their own color: slide their side up or down and choose Color.</p>`, (b) => {
     $$('.themes button', b).forEach((x) => x.addEventListener('click', () => {
       S.settings.theme = x.dataset.t;
       document.body.className = x.dataset.t === 'bright' ? 'bright' : 'night';
@@ -1128,9 +1159,11 @@ function openTheme() {
       save();
     }));
     $('[data-shuffle]', b).addEventListener('click', () => {
-      const pool = PALETTE.map(([, c]) => c);
+      // Evenly spaced hues from a random start, dealt out in random order.
+      const n = S.players.length, start = rand(360);
+      const pool = Array.from({ length: n }, (_, i) => start + (i * 360) / n);
       for (let i = pool.length - 1; i > 0; i--) { const j = rand(i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-      S.players.forEach((p, i) => { p.color = pool[i]; });
+      S.players.forEach((p, i) => { p.color = hueColor(pool[i]); });
       updateAll();
       save();
       openTheme();
