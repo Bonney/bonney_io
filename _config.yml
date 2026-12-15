@@ -1,6 +1,6 @@
 title: Bonney.io
 description: "The personal website of Matt Bonney, a software engineer and technology enthusiast."
-url: https://bonney.io
+url: https://bonney.cc
 destination: docs
 
 markdown: kramdown
@@ -25,3 +25,4 @@ exclude:
   - .eleventy.js
   - posts/posts.11tydata.json
   - posts/2026/
+  - "*.zone"
