@@ -5,114 +5,132 @@ description: "Matt Bonney is an independent developer in Maine making simple, pr
 ---
 <section class="hero">
     <h1>Simple, private apps for iPhone.</h1>
-    <p class="lead">I&rsquo;m Matt Bonney, an independent developer in Maine. I make focused apps for iPhone, iPad and Mac that do one job well and keep your data to&nbsp;yourself.</p>
+    <p class="lead">I&rsquo;m Matt Bonney, an independent developer in Maine. I make focused apps for iPhone, iPad and Mac that do one job well, feel at home on your device, and keep your data to yourself.</p>
+    <div class="cta">
+        <a class="btn btn-light" href="#apps">See the apps</a>
+        <a class="btn btn-outline" href="/posts">Read my writing</a>
+    </div>
 </section>
 
 <section class="block" id="apps">
-    <p class="eyebrow">Apps</p>
+    <div class="block-head">
+        <div>
+            <p class="eyebrow">Apps</p>
+            <h2>Made for iPhone, built in SwiftUI.</h2>
+        </div>
+        <p>No accounts, no ads, no servers collecting what you do. Each app keeps your data on your device and in your own iCloud or Health.</p>
+    </div>
 
-    <article class="showcase queue">
-        <div class="showcase-copy">
-            <div class="app-name">
-                <img src="/src/images/Queue-iOS.png" width="56" height="56" alt="">
-                <div>
-                    <h2>Queue</h2>
-                    <p class="meta">Podcasts &middot; iPhone, iPad &amp; Mac</p>
+    <div class="featured">
+        <a class="app-card queue" href="/queue/">
+            <div class="body">
+                <div class="app-title">
+                    <img src="/src/images/Queue-iOS.png" width="64" height="64" alt="">
+                    <div>
+                        <h3>Queue</h3>
+                        <div class="tags"><span class="tag status">Coming soon</span><span class="tag">iPhone</span><span class="tag">iPad</span><span class="tag">Mac</span></div>
+                    </div>
                 </div>
+                <p class="pitch">A podcast player built around an Inbox.</p>
+                <p class="desc">New episodes wait in your Inbox until you queue them or archive them, so nothing plays until you choose it. Chapters, show notes, a sleep timer and iCloud sync, with no Queue server in between.</p>
+                <span class="more">Visit the Queue website &rarr;</span>
             </div>
-            <p class="pitch">A podcast player built around an Inbox.</p>
-            <p class="desc">New episodes wait in your Inbox until you queue them or archive them, so nothing plays until you choose it. Chapters, show notes and iCloud sync, with no Queue server in between.</p>
-            <div class="actions">
-                <a class="arrow-link" href="/queue/">Visit the website</a>
-                <span class="status">Coming soon</span>
+            <div class="phones" aria-hidden="true">
+                <img src="/queue/images/inbox.webp" width="750" height="1512" loading="lazy" alt="">
+                <img src="/queue/images/now-playing.webp" width="750" height="1512" loading="lazy" alt="">
+            </div>
+        </a>
+
+        <a class="app-card wotter" href="/wotter/">
+            <div class="body">
+                <div class="app-title">
+                    <img src="/src/images/Wotter-iOS.png" width="64" height="64" alt="">
+                    <div>
+                        <h3>Wotter</h3>
+                        <div class="tags"><span class="tag status">In beta</span><span class="tag">iPhone</span><span class="tag">Widgets</span></div>
+                    </div>
+                </div>
+                <p class="pitch">Drink enough water, one tap at a time.</p>
+                <p class="desc">Log a drink in a single tap, see whether you&rsquo;re on pace for your daily goal, and keep every drink in Apple Health. Widgets, reminders, streaks and awards. No account, and no network at all.</p>
+                <span class="more">Visit the Wotter website &rarr;</span>
+            </div>
+            <div class="phones" aria-hidden="true">
+                <img src="/wotter/images/today.webp" width="750" height="1048" loading="lazy" alt="">
+                <img src="/wotter/images/history.webp" width="750" height="1048" loading="lazy" alt="">
+            </div>
+        </a>
+    </div>
+
+    <p class="sub-head">For Magic: The Gathering players</p>
+    <div class="cards">
+        <div class="card">
+            <img src="/src/images/Pips-iOS.png" width="56" height="56" alt="Pips app icon, a white stylized calculator on a red background">
+            <div>
+                <h3>Pips <span class="tag status">Free</span></h3>
+                <p>Calculates the right number of lands for your deck, so your mana works the way you want it to.</p>
+                <a href="https://bonney.github.io/MTG-Land-Calculator/">Available on the App Store &rarr;</a>
             </div>
         </div>
-        <a class="stage" href="/queue/" tabindex="-1" aria-hidden="true">
-            <img src="/queue/images/now-playing.webp" width="750" height="1512" loading="lazy" alt="">
-        </a>
-    </article>
-
-    <article class="showcase wotter">
-        <div class="showcase-copy">
-            <div class="app-name">
-                <img src="/src/images/Wotter-iOS.png" width="56" height="56" alt="">
-                <div>
-                    <h2>Wotter</h2>
-                    <p class="meta">Health &middot; iPhone</p>
-                </div>
-            </div>
-            <p class="pitch">Drink enough water, one tap at a time.</p>
-            <p class="desc">Log a drink in a single tap, see whether you&rsquo;re on pace for your daily goal, and keep every drink in Apple&nbsp;Health. No account, and no network at all.</p>
-            <div class="actions">
-                <a class="arrow-link" href="/wotter/">Visit the website</a>
-                <span class="status">In beta</span>
+        <div class="card">
+            <img src="/src/images/Spindown-iOS.png" width="56" height="56" alt="Spindown app icon, a white twenty-sided die on a purple background">
+            <div>
+                <h3>Spindown <span class="tag">In progress</span></h3>
+                <p>A life counter for up to four players, with commander damage and customizable themes.</p>
             </div>
         </div>
-        <a class="stage" href="/wotter/" tabindex="-1" aria-hidden="true">
-            <img src="/wotter/images/today.webp" width="750" height="1048" loading="lazy" alt="">
-        </a>
-    </article>
+    </div>
 
-    <ul class="index-list">
-        <li>
-            <a href="https://bonney.github.io/MTG-Land-Calculator/">
-                <img src="/src/images/Pips-iOS.png" width="40" height="40" alt="">
-                <span class="t"><b>Pips</b> <span>Land counts for <em>Magic: The Gathering</em> decks.</span></span>
-                <span class="s">App Store</span>
-            </a>
-        </li>
-        <li>
-            <div class="row">
-                <img src="/src/images/Spindown-iOS.png" width="40" height="40" alt="">
-                <span class="t"><b>Spindown</b> <span>A <em>Magic</em> life counter for up to four players.</span></span>
-                <span class="s muted">In progress</span>
+    <p class="sub-head">Open source</p>
+    <div class="cards">
+        <div class="card">
+            <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7"/><rect x="4" y="7" width="16" height="14" rx="3"/><path d="M4 13h16M10 13v2h4v-2"/></svg></span>
+            <div>
+                <h3>Backpack</h3>
+                <p><em>&ldquo;The stuff I take with me everywhere.&rdquo;</em> My Swift and SwiftUI toolkit, full of the little things I carry between projects.</p>
+                <a href="https://github.com/Bonney/Backpack">View on GitHub &rarr;</a>
             </div>
-        </li>
-    </ul>
-</section>
-
-<section class="block" id="open-source">
-    <p class="eyebrow">Open source</p>
-    <ul class="index-list">
-        <li>
-            <a href="https://github.com/Bonney/Backpack">
-                <span class="t"><b>Backpack</b> <span>My Swift and SwiftUI toolkit, the stuff I take everywhere.</span></span>
-                <span class="s">GitHub</span>
-            </a>
-        </li>
-        <li>
-            <a href="https://github.com/Bonney/LayoutOrientation">
-                <span class="t"><b>LayoutOrientation</b> <span>Render SwiftUI views in a fixed orientation.</span></span>
-                <span class="s">GitHub</span>
-            </a>
-        </li>
-    </ul>
+        </div>
+        <div class="card">
+            <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="17" rx="2.5"/><path d="M3.5 16.5a9 9 0 0 0 7 5M20.5 7.5a9 9 0 0 0-7-5"/><path d="M13.5 2.5l1.5 1.5M10.5 21.5L9 20"/></svg></span>
+            <div>
+                <h3>LayoutOrientation</h3>
+                <p>A Swift package that renders SwiftUI views in a fixed orientation: landscape layouts in portrait apps, and the other way around.</p>
+                <a href="https://github.com/Bonney/LayoutOrientation">View on GitHub &rarr;</a>
+            </div>
+        </div>
+    </div>
 </section>
 
 {% if site.posts.size > 0 %}
 <section class="block" id="writing">
-    <p class="eyebrow">Writing</p>
-    <ul class="index-list posts">
+    <div class="block-head">
+        <div>
+            <p class="eyebrow">Writing</p>
+            <h2>Notes and posts.</h2>
+        </div>
+        <a href="/posts">All posts &rarr;</a>
+    </div>
+    <ol class="posts">
         {% for post in site.posts limit:5 %}
         <li>
             <a href="{{ post.url }}">
-                <span class="t"><b>{{ post.title }}</b></span>
-                <time class="s" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+                <h3>{{ post.title }}</h3>
+                <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
             </a>
         </li>
         {% endfor %}
-    </ul>
-    <p class="more"><a href="/posts">All posts</a></p>
+    </ol>
 </section>
 {% endif %}
 
-<section class="block about" id="about">
+<section class="block" id="about">
     <p class="eyebrow">About</p>
-    <div class="about-body">
-        <img src="/src/images/avatar-200x200.png" width="64" height="64" alt="Matt Bonney">
-        <div>
-            <p>I spent nearly a decade as a technician specializing in Apple devices, which gave me a deep appreciation for how things work under the hood. Now I build apps for them: simple, focused, and respectful of your privacy.</p>
-            <p>Say hello on <a rel="me" href="https://mastodon.social/@bonney">Mastodon</a> or <a href="https://bsky.app/profile/bonney.io">Bluesky</a>, or see my <a href="/resume.html">resume</a>.</p>
+    <div class="about">
+        <img src="/src/images/avatar-200x200.png" width="120" height="120" alt="Matt Bonney">
+        <div class="text">
+            <p>I come from an IT and computer repair background, having spent nearly a decade as a technician specializing in Apple devices. That hands-on experience with hardware and software gave me a deep appreciation for how things work under the hood.</p>
+            <p>Now I channel that curiosity into building apps. I&rsquo;m drawn to tools that are simple, focused, and respect your privacy.</p>
+            <p class="muted">Say hello on <a rel="me" href="https://mastodon.social/@bonney">Mastodon</a> or <a href="https://bsky.app/profile/bonney.io">Bluesky</a>, or see my <a href="/resume.html">resume</a>.</p>
         </div>
     </div>
 </section>
