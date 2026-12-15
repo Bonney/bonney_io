@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#fffdfb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#2c2a28" media="(prefers-color-scheme: dark)">
+    <title>Write · bonney.cc</title>
+    <link rel="manifest" href="/editor/manifest.webmanifest">
+    <link rel="icon" href="/editor/icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="/editor/icons/icon-192.png">
+    <link rel="stylesheet" href="/editor/editor.css">
+    <script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/dist/markdown-it.min.js"
+            integrity="sha384-wLhprpjsmjc/XYIcF+LpMxd8yS1gss6jhevOp6F6zhiIoFK6AmHtm4bGKtehTani"
+            crossorigin="anonymous"></script>
+    <script src="/editor/editor.js" defer></script>
+</head>
+<body data-view="write">
+    <header class="bar">
+        <div class="tabs" role="tablist" aria-label="View">
+            <button type="button" role="tab" data-show="write" aria-selected="true">Write</button>
+            <button type="button" role="tab" data-show="preview" aria-selected="false">Preview</button>
+        </div>
+        <span class="status" id="status" aria-live="polite"></span>
+        <button type="button" class="icon" id="menu-button" aria-label="Menu" aria-haspopup="dialog">&#8943;</button>
+        <button type="button" class="primary" id="publish-button">Publish</button>
+    </header>
+
+    <main class="panes">
+        <section class="pane write" aria-label="Write">
+            <input id="title" class="title" type="text" placeholder="Title" autocomplete="off" enterkeyhint="next">
+            <div class="slug-row">
+                <span>/posts/<span id="slug-ym"></span>/</span>
+                <input id="slug" type="text" placeholder="slug" autocomplete="off" autocapitalize="none" spellcheck="false">
+                <span>.html</span>
+            </div>
+            <div class="toolbar" role="toolbar" aria-label="Formatting">
+                <button type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button>
+                <button type="button" data-cmd="italic" aria-label="Italic"><i>I</i></button>
+                <button type="button" data-cmd="link" aria-label="Link">Link</button>
+                <button type="button" data-cmd="quote" aria-label="Quote">&ldquo;&rdquo;</button>
+                <button type="button" data-cmd="heading" aria-label="Heading">H2</button>
+                <label class="button" aria-label="Add image">Image
+                    <input id="image-input" type="file" accept="image/*" multiple hidden>
+                </label>
+            </div>
+            <textarea id="body" placeholder="Write in Markdown…" autocapitalize="sentences"></textarea>
+            <ul class="attachments" id="attachments" aria-label="Images"></ul>
+        </section>
+        <section class="pane preview" aria-label="Preview">
+            <iframe id="preview" src="/editor/preview.html" title="Post preview"></iframe>
+        </section>
+    </main>
+
+    <dialog id="menu">
+        <form method="dialog">
+            <h2>Editor</h2>
+            <p id="token-state"></p>
+            <button type="button" id="token-button">Set GitHub token…</button>
+            <button type="button" id="new-draft-button">New draft</button>
+            <button type="button" id="sign-out-button" class="danger">Sign out (wipe token and drafts)</button>
+            <button value="close">Close</button>
+        </form>
+    </dialog>
+
+    <dialog id="token-dialog">
+        <form id="token-form" method="dialog">
+            <h2>GitHub token</h2>
+            <p>Paste a fine-grained token for <code>Bonney/bonney_io</code> only, with <em>Contents: read and write</em> and an expiry. It's kept on this device and never leaves it except to talk to GitHub.</p>
+            <label>Token <input id="token-input" type="password" autocomplete="off" required></label>
+            <label>Passcode (optional) <input id="passcode-input" type="password" inputmode="numeric" autocomplete="off" placeholder="Lock the token with a passcode"></label>
+            <p class="error" id="token-error"></p>
+            <div class="actions">
+                <button value="cancel" formnovalidate>Cancel</button>
+                <button type="submit" class="primary" value="save">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="unlock-dialog">
+        <form id="unlock-form" method="dialog">
+            <h2>Unlock</h2>
+            <label>Passcode <input id="unlock-input" type="password" inputmode="numeric" autocomplete="off" required></label>
+            <p class="error" id="unlock-error"></p>
+            <div class="actions">
+                <button value="cancel" formnovalidate>Cancel</button>
+                <button type="submit" class="primary" value="unlock">Unlock</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="result-dialog">
+        <form method="dialog">
+            <h2 id="result-title"></h2>
+            <div id="result-body"></div>
+            <div class="actions"><button value="close" class="primary">OK</button></div>
+        </form>
+    </dialog>
+</body>
+</html>
