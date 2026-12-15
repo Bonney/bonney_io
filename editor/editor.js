@@ -192,14 +192,9 @@ function setupFrame() {
                 if (a.closest('#post-body')) window.open(a.href, '_blank', 'noopener');
             });
 
-            // toc.js adds a scroll listener each time it runs; keep track so
-            // re-running it for a new draft doesn't pile them up.
-            const add = win.addEventListener.bind(win);
-            win.__tocScroll = [];
-            win.addEventListener = (type, fn, opts) => {
-                if (type === 'scroll') win.__tocScroll.push(fn);
-                return add(type, fn, opts);
-            };
+            // The frame is sandboxed without scripts, so the table of
+            // contents is built from here; one scroll listener highlights it.
+            win.addEventListener('scroll', () => highlightToc(doc), { passive: true });
             resolve(doc);
         }, { once: true });
     });
@@ -240,6 +235,8 @@ async function renderPreview() {
     updateToc(doc, body);
 }
 
+// Same markup and behaviour as /src/web-components/toc.js, which can't run
+// inside the sandboxed preview.
 function updateToc(doc, body) {
     const layout = doc.querySelector('.post-layout');
     const toc = doc.querySelector('nav.toc');
@@ -248,17 +245,37 @@ function updateToc(doc, body) {
     layout?.classList.toggle('has-toc', hasToc);
     if (toc) toc.hidden = !hasToc;
     if (!list) return;
-
-    const win = els.frame.contentWindow;
-    win.__tocScroll.splice(0).forEach((fn) => win.removeEventListener('scroll', fn));
     list.replaceChildren();
-    doc.querySelectorAll('script[data-editor-toc]').forEach((s) => s.remove());
     if (!hasToc) return;
 
-    const script = doc.createElement('script');
-    script.src = '/src/web-components/toc.js';
-    script.dataset.editorToc = '';
-    doc.body.append(script);
+    for (const h of body.querySelectorAll('h2[id], h3[id]')) {
+        const label = h.textContent.trim();
+        const anchor = doc.createElement('a');
+        anchor.className = 'anchor';
+        anchor.href = `#${h.id}`;
+        anchor.textContent = '#';
+        anchor.setAttribute('aria-hidden', 'true');
+        h.append(anchor);
+
+        const li = doc.createElement('li');
+        if (h.tagName === 'H3') li.className = 'sub';
+        const a = doc.createElement('a');
+        a.href = `#${h.id}`;
+        a.textContent = label;
+        li.append(a);
+        list.append(li);
+    }
+    highlightToc(doc);
+}
+
+function highlightToc(doc) {
+    const body = doc.getElementById('post-body');
+    const list = doc.getElementById('toc-list');
+    if (!body || !list) return;
+    const headings = [...body.querySelectorAll('h2[id], h3[id]')];
+    let current = headings[0];
+    for (const h of headings) if (h.getBoundingClientRect().top < 120) current = h;
+    list.querySelectorAll('a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${current?.id}`));
 }
 
 // ---------------------------------------------------------------------------

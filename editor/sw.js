@@ -2,7 +2,7 @@
 // uses the latest site CSS and layout when online), falling back to the cache
 // when offline. Never touches GitHub API requests.
 
-const CACHE = 'bonney-editor-v2';
+const CACHE = 'bonney-editor-v3';
 
 const SHELL = [
     '/editor/',

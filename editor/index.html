@@ -50,7 +50,8 @@
             <ul class="attachments" id="attachments" aria-label="Images"></ul>
         </section>
         <section class="pane preview" aria-label="Preview">
-            <iframe id="preview" src="/editor/preview.html" title="Post preview"></iframe>
+            <!-- No allow-scripts: markup in the draft can't run code next to the token. -->
+            <iframe id="preview" src="/editor/preview.html" title="Post preview" sandbox="allow-same-origin"></iframe>
         </section>
     </main>
 
