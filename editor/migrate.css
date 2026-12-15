@@ -1,0 +1,11 @@
+:root { color-scheme: light dark; font: 17px/1.5 system-ui, -apple-system, sans-serif; }
+body { margin: 0; padding: max(24px, env(safe-area-inset-top)) 20px 24px; }
+main { max-width: 34rem; margin: 0 auto; }
+h1 { font-size: 26px; margin: 0 0 12px; }
+h2 { font-size: 19px; margin: 28px 0 8px; }
+li { margin: 10px 0; }
+button { font: inherit; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid currentColor; background: none; color: inherit; }
+#delete-button { color: #c0392b; }
+#copy-status, #status { color: GrayText; }
+textarea { display: block; width: 100%; min-height: 8em; margin-top: 8px; font: 12px/1.4 ui-monospace, Menlo, monospace; box-sizing: border-box; }
+[hidden] { display: none !important; }
