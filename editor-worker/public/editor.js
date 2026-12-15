@@ -759,6 +759,8 @@ async function updateTokenState() {
     $('#token-button').textContent = record ? 'Replace GitHub token…' : 'Set GitHub token…';
 }
 
+const cleanToken = (value) => value.replace(/[\s\u00A0\u200B-\u200D\u2060\uFEFF]/g, '');
+
 async function askForToken() {
     const dialog = $('#token-dialog');
     const form = $('#token-form');
@@ -790,10 +792,15 @@ async function askForToken() {
         let saved = false;
         const onSubmit = async (e) => {
             e.preventDefault();
-            const token = $('#token-input').value.trim();
+            // Pasted tokens can carry invisible characters (spaces, zero-width
+            // or non-breaking spaces) that make the browser refuse the request.
+            const token = cleanToken($('#token-input').value);
             const usePasskey = passkeyRadio.checked;
             try {
                 if (!token) throw new PublishError('Paste a token first.');
+                if (!/^(github_pat_|ghp_)[A-Za-z0-9_]+$/.test(token)) {
+                    throw new PublishError("That doesn't look like a GitHub token. It should start with github_pat_ and contain only letters, numbers and underscores.");
+                }
                 let lockKey, params;
                 if (usePasskey) {
                     // Straight from the tap, before any network wait.
@@ -869,8 +876,9 @@ async function gh(token, path, { method = 'GET', body } = {}) {
             },
             body: body ? JSON.stringify(body) : undefined,
         });
-    } catch {
-        throw new PublishError("Couldn't reach GitHub. Check your connection and try again.");
+    } catch (err) {
+        console.error(err);
+        throw new PublishError(`Couldn't reach GitHub (${err.message}). Check your connection and try again.`);
     }
     if (res.status === 401) throw new PublishError('GitHub rejected the token. It may be wrong, revoked or expired: set a new one from the menu.');
     if (res.status === 403 && res.headers.get('x-ratelimit-remaining') === '0') throw new PublishError('GitHub rate limit reached. Try again in a few minutes.');

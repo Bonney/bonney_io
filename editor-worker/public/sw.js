@@ -2,7 +2,7 @@
 // the latest site CSS and layout when online), falling back to the cache
 // when offline. Never touches GitHub API requests.
 
-const CACHE = 'editor-v1';
+const CACHE = 'editor-v2';
 
 const SHELL = [
     '/',
