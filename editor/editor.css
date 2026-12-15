@@ -286,6 +286,7 @@ dialog input {
 dialog .actions { display: flex; gap: 8px; justify-content: flex-end; }
 dialog a { color: var(--accent); word-break: break-all; }
 .error { color: var(--danger); margin: 0; min-height: 1em; }
+.hint { margin: 0; font-size: 13px; opacity: 0.75; }
 .error:empty { display: none; }
 
 .attachments li.unused img { opacity: 0.4; }

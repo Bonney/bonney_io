@@ -505,7 +505,7 @@ function renderAttachments() {
 
 // ---------------------------------------------------------------------------
 // Token: stored in IndexedDB on this device only, optionally encrypted with
-// AES-GCM under a key derived (PBKDF2) from a passcode.
+// AES-GCM under a key derived (PBKDF2) from a passphrase.
 
 let sessionToken = null;
 
@@ -553,7 +553,7 @@ function unlockToken(record) {
                 sessionToken = new TextDecoder().decode(plain);
                 dialog.close('unlocked');
             } catch {
-                error.textContent = 'Wrong passcode.';
+                error.textContent = 'Wrong passphrase.';
                 input.select();
             }
         };
@@ -570,7 +570,7 @@ async function updateTokenState() {
     const record = await db.get('token');
     $('#token-state').textContent = !record
         ? 'No GitHub token on this device yet.'
-        : record.locked ? 'Token saved on this device, locked with a passcode.' : 'Token saved on this device.';
+        : record.locked ? 'Token saved on this device, locked with a passphrase.' : 'Token saved on this device.';
     $('#token-button').textContent = record ? 'Replace GitHub token…' : 'Set GitHub token…';
 }
 
@@ -587,6 +587,10 @@ function askForToken() {
             e.preventDefault();
             const token = $('#token-input').value.trim();
             const passcode = $('#passcode-input').value;
+            if (passcode && passcode.length < 10) {
+                error.textContent = 'Use a passphrase of at least 10 characters, or leave it empty.';
+                return;
+            }
             error.textContent = 'Checking token…';
             try {
                 await checkToken(token);

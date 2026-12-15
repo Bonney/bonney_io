@@ -72,7 +72,8 @@
             <h2>GitHub token</h2>
             <p>Paste a fine-grained token for <code>Bonney/bonneycc</code> only, with <em>Contents: read and write</em> and an expiry. It's kept on this device and never leaves it except to talk to GitHub.</p>
             <label>Token <input id="token-input" type="password" autocomplete="off" required></label>
-            <label>Passcode (optional) <input id="passcode-input" type="password" inputmode="numeric" autocomplete="off" placeholder="Lock the token with a passcode"></label>
+            <label>Passphrase (optional) <input id="passcode-input" type="password" autocomplete="off" minlength="10" placeholder="At least 10 characters"></label>
+            <p class="hint">Locks the token on this device. A short PIN can be guessed by anyone who copies the phone's data, so use a passphrase.</p>
             <p class="error" id="token-error"></p>
             <div class="actions">
                 <button value="cancel" formnovalidate>Cancel</button>
@@ -84,7 +85,7 @@
     <dialog id="unlock-dialog">
         <form id="unlock-form" method="dialog">
             <h2>Unlock</h2>
-            <label>Passcode <input id="unlock-input" type="password" inputmode="numeric" autocomplete="off" required></label>
+            <label>Passphrase <input id="unlock-input" type="password" autocomplete="off" required></label>
             <p class="error" id="unlock-error"></p>
             <div class="actions">
                 <button value="cancel" formnovalidate>Cancel</button>
