@@ -22,6 +22,7 @@
     <meta property="twitter:image" content="{{ site.url }}/src/images/avatar-200x200.png">
 
     {% feed_meta %}
+    {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
     <link rel="canonical" href="{{ page.url | prepend: site.url }}">
     <link rel="icon" href="/src/images/favicon.png" type="image/png">
     <link rel="stylesheet" href="/src/styles/base.css?v={{ site.time | date: '%s' }}">
