@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spindown">
+<title>Spindown</title>
+<meta name="description" content="A life counter for Magic: The Gathering Commander. One to six players, commander damage, poison, the monarch, dice and more.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root {
+  --gap: 4px;
+  --r: 22px;
+  --sheet: #1c1c1f;
+  --raise: #2a2a2f;
+  --line: #34343a;
+  --ink: #f2f2f5;
+  --fade: #9a9aa3;
+  --accent: #6b5cff;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, Roboto, sans-serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font-family: var(--sans); overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; }
+body { position: fixed; inset: 0; touch-action: manipulation; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* The table: a grid of seats; each seat holds a playmat turned to face its player. */
+#field {
+  position: absolute; inset: 0; display: grid; gap: var(--gap);
+  padding: max(var(--gap), env(safe-area-inset-top)) max(var(--gap), env(safe-area-inset-right)) max(var(--gap), env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left));
+}
+.cell { position: relative; container-type: size; border-radius: var(--r); overflow: hidden; min-width: 0; min-height: 0; }
+.mat {
+  position: absolute; inset: 0; container-type: size; overflow: hidden;
+  color: var(--fg); background: linear-gradient(180deg, color-mix(in oklab, var(--bg), #fff 16%), var(--bg) 70%);
+  transition: filter .35s;
+}
+.cell.r180 .mat { transform: rotate(180deg); }
+.cell.r90 .mat, .cell.r270 .mat { inset: auto; left: 50%; top: 50%; width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(90deg); }
+.cell.r270 .mat { transform: translate(-50%, -50%) rotate(-90deg); }
+.cell.pick::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 5px #fff, inset 0 0 40px rgba(255,255,255,.5); pointer-events: none; z-index: 9; }
+
+.life {
+  position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; pointer-events: none;
+  font-size: min(50cqh, calc(84cqw / (var(--chars, 2) * .62 + .9)));
+  font-weight: 600; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums;
+  padding-bottom: 4cqh;
+}
+.mat.dead { filter: saturate(.3) brightness(.72); }
+.mat.dead .life { opacity: .5; }
+
+.half {
+  position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2; border: 0; background: none; padding: 0 max(12px, 5cqw);
+  display: flex; align-items: center; touch-action: none; outline: none;
+}
+.half.minus { left: 0; justify-content: flex-start; }
+.half.plus { right: 0; justify-content: flex-end; }
+.half::after { content: ""; position: absolute; inset: 6px; border-radius: calc(var(--r) - 6px); background: currentColor; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.half.pressed::after { opacity: .13; transition: none; }
+.half:focus-visible::after { opacity: .1; }
+.sign { display: flex; align-items: center; gap: .12em; font-size: clamp(18px, min(14cqh, 8cqw), 48px); font-weight: 500; font-variant-numeric: tabular-nums; padding-bottom: 4cqh; }
+.sign > span:first-child { opacity: .75; }
+.pend { font-weight: 650; }
+
+.foot { position: absolute; left: 0; right: 0; bottom: max(6px, 3.5cqh); z-index: 3; display: flex; justify-content: center; align-items: center; gap: 6px; padding: 0 14px; pointer-events: none; font-size: clamp(11px, 6cqh, 17px); }
+.who { pointer-events: auto; border: 0; display: flex; align-items: center; gap: .4em; font-weight: 600; line-height: 1; padding: .5em .75em; border-radius: 99px; background: color-mix(in srgb, currentColor 14%, transparent); max-width: 55%; min-width: 0; }
+.who .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who .i { opacity: .7; }
+.badges { display: flex; gap: 4px; min-width: 0; overflow: hidden; }
+.chip { display: flex; align-items: center; gap: .25em; font-weight: 650; font-size: .88em; line-height: 1; padding: .42em .5em; border-radius: 99px; background: color-mix(in srgb, currentColor 12%, transparent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chip.hot { background: #000; color: #ff5a4f; }
+.dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px color-mix(in srgb, currentColor 55%, transparent); flex: none; }
+
+/* Per-player counters panel, inside the mat so it faces its player. */
+.panel { position: absolute; inset: 0; z-index: 5; display: none; flex-direction: column; color: #fff; background: color-mix(in oklab, var(--bg) 22%, #101012); font-size: 14px; -webkit-user-select: none; }
+.mat.open .panel { display: flex; }
+.ph { display: flex; gap: 8px; align-items: center; padding: 8px 8px 6px; }
+.ph input { flex: 1; min-width: 0; font: 600 16px var(--sans); color: #fff; background: rgba(255,255,255,.1); border: 0; border-radius: 10px; padding: 8px 10px; -webkit-user-select: text; user-select: text; }
+.ph input:focus { outline: 2px solid var(--bg); }
+.done { border: 0; background: var(--bg); color: var(--fg); font-weight: 700; padding: 8px 14px; border-radius: 10px; }
+.pb { flex: 1; overflow: auto; padding: 0 8px 10px; touch-action: pan-y; overscroll-behavior: contain; }
+.pb h4 { margin: 10px 2px 6px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 6px; }
+.tile { background: rgba(255,255,255,.08); border-radius: 12px; padding: 7px 6px 6px; min-width: 0; }
+.tl { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.8); padding: 0 3px 5px; min-width: 0; }
+.tl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ts { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.tb { width: 36px; height: 32px; border: 0; border-radius: 9px; background: rgba(255,255,255,.12); font-size: 20px; line-height: 1; touch-action: manipulation; }
+.tb:active { background: rgba(255,255,255,.25); }
+.tv { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; flex: 1; }
+.tile.hot .tv { color: #ff5a4f; }
+.toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+.tog { display: flex; align-items: center; gap: 6px; border: 0; background: rgba(255,255,255,.1); padding: 8px 11px; border-radius: 10px; font-weight: 600; font-size: 13px; }
+.tog[aria-pressed="true"] { background: #fff; color: #000; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px; }
+.sw { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+.sw[aria-pressed="true"] { box-shadow: 0 0 0 2px #101012, 0 0 0 4px #fff; }
+
+.flash { position: absolute; inset: 0; z-index: 4; display: none; place-items: center; align-content: center; gap: 2cqh; background: color-mix(in oklab, var(--bg), #000 30%); text-align: center; }
+.mat.flashing .flash { display: grid; animation: pop .35s cubic-bezier(.2,1.4,.4,1); }
+.flash b { font-size: min(42cqh, 34cqw); line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: .1em; }
+.flash small { font-size: clamp(12px, 8cqh, 22px); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .8; }
+@keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* The hub: Spindown's menu button where the seats meet. */
+#hub { position: fixed; z-index: 20; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; border: 4px solid #000; background: #111; color: #fff; display: grid; place-items: center; font-size: 26px; box-shadow: 0 2px 10px rgba(0,0,0,.5); touch-action: manipulation; }
+#hub:active { transform: scale(.92); }
+#hub[hidden] { display: none; }
+
+#radial { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: none; }
+#radial.show { display: block; }
+.ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.ri { position: absolute; left: 0; top: 0; width: 84px; margin: -36px 0 0 -42px; display: grid; justify-items: center; gap: 6px; border: 0; background: none; padding: 0; font-size: 13px; font-weight: 600; color: #fff; transform: translate(0, 0) scale(.4); opacity: 0; transition: transform .32s cubic-bezier(.2,1.3,.4,1), opacity .2s; transition-delay: calc(var(--n) * 25ms); }
+#radial.on .ri { transform: translate(var(--x), var(--y)) scale(1); opacity: 1; }
+.ri span { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: var(--t); color: var(--tf); box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+.ri:active span { transform: scale(.92); }
+.rx { position: absolute; left: 0; top: 0; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; border: 0; background: #fff; color: #000; font-size: 24px; display: grid; place-items: center; }
+
+/* Sheets: upright cards for whoever is holding the device. */
+#scrim { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)); }
+#scrim.on { display: flex; }
+.sheet { width: min(440px, 100%); max-height: 100%; overflow: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 22px; padding: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.6); animation: pop .3s cubic-bezier(.2,1.2,.4,1); overscroll-behavior: contain; }
+.sh { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.sh h2 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+.x { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--raise); color: var(--fade); font-size: 18px; display: grid; place-items: center; }
+.lbl { display: block; font-size: 13px; font-weight: 600; color: var(--fade); margin: 16px 0 8px; }
+.lbl:first-child { margin-top: 0; }
+.seg { display: flex; background: #000; border-radius: 11px; padding: 3px; gap: 2px; }
+.seg button { flex: 1; border: 0; background: none; color: var(--fade); font-weight: 650; font-size: 16px; padding: 9px 0; border-radius: 9px; font-variant-numeric: tabular-nums; }
+.seg button[aria-pressed="true"] { background: var(--raise); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.row:last-child { border-bottom: 0; }
+.row small { display: block; color: var(--fade); font-size: 12.5px; margin-top: 2px; }
+.row input[type="number"] { width: 90px; font: 600 16px var(--sans); color: var(--ink); background: #000; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; text-align: right; -webkit-user-select: text; user-select: text; }
+.switch { appearance: none; -webkit-appearance: none; flex: none; width: 50px; height: 30px; border-radius: 99px; background: var(--raise); position: relative; cursor: pointer; transition: background .2s; margin: 0; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.switch:checked { background: #34c759; }
+.switch:checked::after { transform: translateX(20px); }
+.btn { display: block; width: 100%; border: 0; border-radius: 13px; padding: 13px; font-weight: 650; font-size: 16px; background: var(--raise); margin-top: 10px; }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.danger { background: #ff453a; color: #fff; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btns { display: flex; gap: 10px; }
+.btns .btn { flex: 1; }
+.note { color: var(--fade); font-size: 13.5px; line-height: 1.45; margin: 12px 0 0; }
+.note a { color: var(--ink); }
+.dice { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.dice button { border: 0; background: var(--raise); border-radius: 12px; padding: 14px 0; font-weight: 700; font-size: 16px; }
+.dice button:active { background: var(--line); }
+.result { text-align: center; padding: 18px 0 6px; min-height: 120px; display: grid; align-content: center; gap: 4px; }
+.result b { font-size: 64px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.result small { color: var(--fade); font-size: 13px; }
+.result.rolling b { opacity: .45; }
+.hist { list-style: none; margin: 8px 0 0; padding: 0; }
+.hist li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.hist li:last-child { border-bottom: 0; }
+.hist .dot { box-shadow: none; width: 10px; height: 10px; }
+.hist .what { flex: 1; min-width: 0; }
+.hist time { color: var(--fade); font-size: 12px; font-variant-numeric: tabular-nums; }
+.hist .d { font-weight: 700; font-variant-numeric: tabular-nums; }
+.hist .neg { color: #ff6b61; } .hist .pos { color: #4cd964; }
+.stat { display: flex; justify-content: space-between; color: var(--fade); font-size: 13.5px; }
+.empty { color: var(--fade); text-align: center; padding: 24px 0 10px; font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main id="field" aria-label="Players"></main>
+<button id="hub" aria-label="Game menu"></button>
+<div id="radial" role="dialog" aria-label="Game menu"><div class="ring"></div></div>
+<div id="scrim"><div class="sheet" role="dialog" aria-modal="true"><div class="sh"><h2></h2><button class="x" aria-label="Close">✕</button></div><div class="sb"></div></div></div>
+
+<script>
+'use strict';
+
+/* ---------- Constants ---------- */
+const KEY = 'spindown:v1';
+const PALETTE = [
+  ['Blue', '#2f7bff'], ['Green', '#30c85a'], ['Red', '#ff453a'], ['White', '#ececf0'],
+  ['Purple', '#9a5cf5'], ['Orange', '#ff9f0a'], ['Yellow', '#ffd60a'], ['Teal', '#2ec4c4'],
+  ['Pink', '#ff5fa2'], ['Indigo', '#5e5ce6'], ['Brown', '#a2845e'], ['Black', '#2a2a2e'],
+];
+const DEFAULTS = { startLife: 40, cmdLife: true, partners: false, hold: 10, haptics: true, wake: true };
+const COUNTERS = [
+  { k: 'poison', label: 'Poison', icon: 'poison', step: 1, lethal: 10 },
+  { k: 'tax', label: 'Commander tax', icon: 'tax', step: 2 },
+  { k: 'energy', label: 'Energy', icon: 'energy', step: 1 },
+  { k: 'exp', label: 'Experience', icon: 'exp', step: 1 },
+];
+const CMD_LETHAL = 21;
+const TOKENS = { monarch: 'the monarch', initiative: 'the initiative' };
+const COMMIT_DELAY = 1300;
+
+const ICONS = {
+  d20: '<path d="M12 2 20.7 7v10L12 22l-8.7-5V7z"/><path d="M12 6.5 17.5 16h-11zM12 6.5V2M12 6.5 3.3 7M12 6.5 20.7 7M6.5 16 3.3 7M6.5 16l-3.2 1M6.5 16 12 22M17.5 16l3.2-9M17.5 16l3.2 1M17.5 16 12 22"/>',
+  more: '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
+  crown: '<path d="M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z"/>',
+  initiative: '<path d="M5 21V9l7-6 7 6v12zM10 21v-5a2 2 0 0 1 4 0v5"/>',
+  poison: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  energy: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  exp: '<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',
+  tax: '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.9 2.1L9.5 15h5"/>',
+  skull: '<path d="M12 3a8 8 0 0 0-8 8c0 2.8 1.3 4.6 3 5.7V20h10v-3.3c1.7-1.1 3-2.9 3-5.7a8 8 0 0 0-8-8z"/><circle cx="9" cy="11.5" r="1.6"/><circle cx="15" cy="11.5" r="1.6"/>',
+  players: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
+  restart: '<path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 1 0 1.8-8.3L4 10"/>',
+  history: '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',
+  options: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  flip: '<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+};
+const icon = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+
+/* ---------- Helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const fmt = (n) => String(n).replace('-', '−');
+const signed = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+const rand = (n) => (crypto.getRandomValues(new Uint32Array(1))[0] % n);
+
+function luminance(hex) {
+  const v = hex.replace('#', '').match(/../g).map((h) => {
+    const c = parseInt(h, 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+}
+// Pick whichever of black or white reads better on the player's colour, as Spindown's themes do.
+const fg = (hex) => (luminance(hex) > 0.179 ? '#000' : '#fff');
+
+function buzz(ms) {
+  if (S.settings.haptics && navigator.vibrate) { try { navigator.vibrate(ms); } catch {} }
+}
+
+/* ---------- State ---------- */
+let S = load() || freshState(4);
+const pend = {}; // pid -> { d, t }: life changes still accumulating, as in Spindown's Accumulator.
+
+function freshState(n) {
+  const s = { v: 1, settings: { ...DEFAULTS }, players: [], monarch: null, initiative: null, history: [], started: Date.now() };
+  s.players = makePlayers(n, s.settings.startLife, []);
+  return s;
+}
+
+function makePlayers(n, life, prev) {
+  const out = [];
+  const keep = prev.slice(0, n);
+  for (let i = 0; i < n; i++) {
+    const o = keep[i];
+    const taken = new Set([...out.map((p) => p.color), ...keep.map((p) => p.color)]);
+    const color = o ? o.color : (PALETTE.find(([, c]) => !taken.has(c)) || PALETTE[i % PALETTE.length])[1];
+    out.push({
+      id: o ? o.id : uid(), name: o ? o.name : `Player ${i + 1}`, color, flip: o ? !!o.flip : false,
+      life, poison: 0, tax: 0, energy: 0, exp: 0, cmd: {},
+    });
+  }
+  return out;
+}
+
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (!s || !Array.isArray(s.players) || !s.players.length || s.players.length > 6) return null;
+    s.settings = { ...DEFAULTS, ...s.settings };
+    s.history = Array.isArray(s.history) ? s.history : [];
+    s.players.forEach((p, i) => {
+      p.id = p.id || uid(); p.name = String(p.name || `Player ${i + 1}`); p.color = /^#[0-9a-f]{6}$/i.test(p.color) ? p.color : PALETTE[i][1];
+      p.life = Number.isFinite(+p.life) ? +p.life : s.settings.startLife; p.cmd = p.cmd && typeof p.cmd === 'object' ? p.cmd : {};
+      COUNTERS.forEach((c) => { p[c.k] = Math.max(0, +p[c.k] || 0); });
+    });
+    return s;
+  } catch { return null; }
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+let saveTimer;
+function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 250); }
+
+const P = (pid) => S.players.find((p) => p.id === pid);
+const shownLife = (p) => p.life + (pend[p.id] ? pend[p.id].d : 0);
+const isOut = (p) => shownLife(p) <= 0 || p.poison >= 10 || Object.values(p.cmd).some((v) => v >= CMD_LETHAL);
+function srcInfo(key) {
+  const [id, partner] = key.split('#');
+  const p = P(id);
+  return p ? { name: p.name + (partner ? ' (partner)' : ''), color: p.color } : { name: 'Former player', color: '#666666' };
+}
+
+/* ---------- Game actions ---------- */
+function record(e) {
+  e.t = Date.now();
+  const h = S.history;
+  const last = h[h.length - 1];
+  // Merge rapid taps on the same counter into one entry, so undo and the log stay readable.
+  if (last && e.k !== 'life' && !(e.k in TOKENS) && last.k === e.k && last.pid === e.pid && last.src === e.src && e.t - last.t < 4000) {
+    last.d += e.d; last.ld = (last.ld || 0) + (e.ld || 0); last.t = e.t;
+    if (!last.d) h.pop();
+  } else {
+    h.push(e);
+  }
+  if (h.length > 1000) h.splice(0, h.length - 1000);
+}
+
+function adjustLife(pid, d) {
+  if (!P(pid)) return;
+  const q = pend[pid] || (pend[pid] = { d: 0, t: 0 });
+  q.d += d;
+  clearTimeout(q.t);
+  q.t = setTimeout(() => commit(pid), COMMIT_DELAY);
+  update(pid);
+}
+function commit(pid) {
+  const q = pend[pid];
+  if (!q) return;
+  clearTimeout(q.t);
+  delete pend[pid];
+  const p = P(pid);
+  if (p && q.d) { p.life += q.d; record({ k: 'life', pid, d: q.d }); saveSoon(); }
+  update(pid);
+}
+const commitAll = () => Object.keys(pend).forEach(commit);
+function dropPending() { for (const k in pend) { clearTimeout(pend[k].t); delete pend[k]; } }
+
+function adjustCounter(pid, k, d, src) {
+  const p = P(pid);
+  if (!p) return;
+  if (k === 'cmd') {
+    const cur = p.cmd[src] || 0;
+    const a = Math.max(0, cur + d) - cur;
+    if (!a) return;
+    if (cur + a) p.cmd[src] = cur + a; else delete p.cmd[src];
+    let ld = 0;
+    if (S.settings.cmdLife) { p.life -= a; ld = -a; }
+    record({ k, pid, src, d: a, ld });
+  } else {
+    const cur = p[k] || 0;
+    const a = Math.max(0, cur + d) - cur;
+    if (!a) return;
+    p[k] = cur + a;
+    record({ k, pid, d: a });
+  }
+  buzz(6);
+  update(pid);
+  saveSoon();
+}
+
+function toggleToken(k, pid) {
+  const from = S[k] || null;
+  const to = from === pid ? null : pid;
+  S[k] = to;
+  record({ k, from, to });
+  updateAll();
+  saveSoon();
+}
+
+function undo() {
+  commitAll();
+  const e = S.history.pop();
+  if (!e) return null;
+  const p = e.pid && P(e.pid);
+  if (e.k === 'life') { if (p) p.life -= e.d; }
+  else if (e.k === 'cmd') {
+    if (p) {
+      const v = (p.cmd[e.src] || 0) - e.d;
+      if (v > 0) p.cmd[e.src] = v; else delete p.cmd[e.src];
+      p.life -= e.ld || 0;
+    }
+  } else if (e.k in TOKENS) { S[e.k] = e.from; }
+  else if (p) { p[e.k] = Math.max(0, (p[e.k] || 0) - e.d); }
+  updateAll();
+  save();
+  return e;
+}
+
+function newGame(n, life) {
+  dropPending();
+  S.settings.startLife = life;
+  S.players = makePlayers(n, life, S.players);
+  S.monarch = null; S.initiative = null; S.history = []; S.started = Date.now();
+  save();
+  build();
+}
+
+/* ---------- Seating ---------- */
+// Seats run clockwise from player 1. Rotation turns each mat to face its edge of the table.
+const LAYOUTS = {
+  portrait: {
+    1: { c: '1fr', r: '1fr', a: ['a'], s: [0] },
+    2: { c: '1fr', r: '1fr 1fr', a: ['b', 'a'], s: [0, 180] },
+    3: { c: '1fr 1fr', r: '1fr .62fr', a: ['b c', 'a a'], s: [0, 90, 270] },
+    4: { c: '1fr 1fr', r: '1fr 1fr', a: ['b c', 'a d'], s: [90, 90, 270, 270] },
+    5: { c: '1fr 1fr', r: '1fr 1fr .7fr', a: ['c d', 'b e', 'a a'], s: [0, 90, 90, 270, 270] },
+    6: { c: '1fr 1fr', r: '1fr 1fr 1fr', a: ['c d', 'b e', 'a f'], s: [90, 90, 90, 270, 270, 270] },
+  },
+  landscape: {
+    1: { c: '1fr', r: '1fr', a: ['a'], s: [0] },
+    2: { c: '1fr', r: '1fr 1fr', a: ['b', 'a'], s: [0, 180] },
+    3: { c: '1fr 1fr', r: '1fr 1fr', a: ['b c', 'a a'], s: [0, 180, 180] },
+    4: { c: '1fr 1fr', r: '1fr 1fr', a: ['b c', 'a d'], s: [0, 180, 180, 0] },
+    5: { c: 'repeat(6, 1fr)', r: '1fr 1fr', a: ['b b c c d d', 'a a a e e e'], s: [0, 180, 180, 180, 0] },
+    6: { c: '1fr 1fr 1fr', r: '1fr 1fr', a: ['b c d', 'a f e'], s: [0, 180, 180, 180, 0, 0] },
+  },
+};
+const AREAS = 'abcdef';
+
+/* ---------- Rendering ---------- */
+const field = $('#field');
+const hub = $('#hub');
+hub.innerHTML = icon('d20');
+let els = {};
+let orientation = null;
+
+function build() {
+  field.innerHTML = '';
+  els = {};
+  S.players.forEach((p) => {
+    const cell = document.createElement('section');
+    cell.className = 'cell';
+    cell.innerHTML = `<div class="mat">
+      <div class="life"></div>
+      <button class="half minus"><span class="sign"><span>−</span><span class="pend"></span></span></button>
+      <button class="half plus"><span class="sign"><span>+</span><span class="pend"></span></span></button>
+      <div class="foot"><button class="who"><span class="nm"></span>${icon('more')}</button><div class="badges"></div></div>
+      <div class="panel"></div>
+      <div class="flash"></div>
+    </div>`;
+    field.append(cell);
+    const e = {
+      cell, mat: $('.mat', cell), life: $('.life', cell), minus: $('.minus', cell), plus: $('.plus', cell),
+      pm: $('.minus .pend', cell), pp: $('.plus .pend', cell), nm: $('.nm', cell), who: $('.who', cell),
+      badges: $('.badges', cell), panel: $('.panel', cell), flash: $('.flash', cell),
+    };
+    els[p.id] = e;
+    bindLife(e.minus, p.id, -1);
+    bindLife(e.plus, p.id, 1);
+    e.who.addEventListener('click', () => openPanel(p.id));
+    e.flash.addEventListener('click', () => hideFlash(p.id));
+  });
+  orientation = null;
+  layout();
+  updateAll();
+}
+
+function layout() {
+  orientation = innerWidth > innerHeight * 1.1 ? 'landscape' : 'portrait';
+  const n = S.players.length;
+  const L = LAYOUTS[orientation][n];
+  field.style.gridTemplateColumns = L.c;
+  field.style.gridTemplateRows = L.r;
+  field.style.gridTemplateAreas = L.a.map((r) => `"${r}"`).join(' ');
+  S.players.forEach((p, i) => {
+    const e = els[p.id];
+    if (!e) return;
+    const rot = (L.s[i] + (p.flip ? 180 : 0)) % 360;
+    e.cell.style.gridArea = AREAS[i];
+    e.cell.className = `cell r${rot}`;
+  });
+  placeHub();
+}
+
+function placeHub() {
+  const r = field.getBoundingClientRect();
+  const cs = getComputedStyle(field);
+  const left = r.left + parseFloat(cs.paddingLeft), right = r.right - parseFloat(cs.paddingRight);
+  const top = r.top + parseFloat(cs.paddingTop), bottom = r.bottom - parseFloat(cs.paddingBottom);
+  let x = (left + right) / 2, y = (top + bottom) / 2;
+  if (S.players.length === 1) { x = right - 38; y = top + 38; } // keep the life total clear
+  hub.style.left = `${x}px`;
+  hub.style.top = `${y}px`;
+}
+
+function updateAll() { S.players.forEach((p) => update(p.id)); }
+
+function update(pid) {
+  const p = P(pid), e = els[pid];
+  if (!p || !e) return;
+  const q = pend[pid] ? pend[pid].d : 0;
+  const txt = fmt(p.life + q);
+  e.life.textContent = txt;
+  e.life.style.setProperty('--chars', txt.length);
+  e.pm.textContent = q < 0 ? -q : '';
+  e.pp.textContent = q > 0 ? q : '';
+  e.mat.style.setProperty('--bg', p.color);
+  e.mat.style.setProperty('--fg', fg(p.color));
+  e.nm.textContent = p.name;
+  e.minus.setAttribute('aria-label', `${p.name}: lose life (life ${txt})`);
+  e.plus.setAttribute('aria-label', `${p.name}: gain life (life ${txt})`);
+  e.who.setAttribute('aria-label', `${p.name}: counters and settings`);
+  const out = isOut(p);
+  e.mat.classList.toggle('dead', out);
+  e.badges.innerHTML = badges(p, out);
+  if (e.mat.classList.contains('open')) refreshPanel(pid);
+}
+
+function badges(p, out) {
+  let h = '';
+  if (out) h += `<span class="chip hot" title="Out of the game">${icon('skull')}</span>`;
+  if (S.monarch === p.id) h += `<span class="chip" title="The monarch">${icon('crown')}</span>`;
+  if (S.initiative === p.id) h += `<span class="chip" title="The initiative">${icon('initiative')}</span>`;
+  for (const [src, v] of Object.entries(p.cmd)) {
+    if (v <= 0) continue;
+    const s = srcInfo(src);
+    h += `<span class="chip${v >= CMD_LETHAL ? ' hot' : ''}" title="Commander damage from ${esc(s.name)}"><i class="dot" style="--c:${s.color}"></i>${v}</span>`;
+  }
+  for (const c of COUNTERS) {
+    if (p[c.k] > 0) h += `<span class="chip${c.lethal && p[c.k] >= c.lethal ? ' hot' : ''}" title="${c.label}">${icon(c.icon)}${p[c.k]}</span>`;
+  }
+  return h;
+}
+
+/* ---------- Input ---------- */
+// Tap for 1; hold to step by 10 (or 5) and keep going, like holding a button in Spindown.
+function bindLife(btn, pid, sign) {
+  let timer = null, held = false, id = null;
+  btn.addEventListener('pointerdown', (ev) => {
+    if (ev.button > 0 || id !== null) return;
+    ev.preventDefault();
+    id = ev.pointerId; held = false;
+    try { btn.setPointerCapture(id); } catch {}
+    btn.classList.add('pressed');
+    timer = setTimeout(function step() {
+      held = true;
+      adjustLife(pid, sign * S.settings.hold);
+      buzz(18);
+      timer = setTimeout(step, 600);
+    }, 450);
+  });
+  const end = (apply) => (ev) => {
+    if (ev.pointerId !== id) return;
+    clearTimeout(timer); id = null;
+    btn.classList.remove('pressed');
+    if (apply && !held) { adjustLife(pid, sign); buzz(8); }
+  };
+  btn.addEventListener('pointerup', end(true));
+  btn.addEventListener('pointercancel', end(false));
+  btn.addEventListener('lostpointercapture', end(false));
+  btn.addEventListener('click', (ev) => { if (ev.detail === 0) adjustLife(pid, sign); }); // keyboard
+  btn.addEventListener('contextmenu', (ev) => ev.preventDefault());
+}
+
+// Counter buttons: act on release (so a scroll that starts on a button does nothing), repeat while held.
+function bindRepeat(btn, fn) {
+  let timer = null, held = false, id = null;
+  btn.addEventListener('pointerdown', (ev) => {
+    if (ev.button > 0 || id !== null) return;
+    id = ev.pointerId; held = false;
+    timer = setTimeout(function step() { held = true; fn(); timer = setTimeout(step, 110); }, 450);
+  });
+  const end = (apply) => (ev) => {
+    if (ev.pointerId !== id) return;
+    clearTimeout(timer); id = null;
+    if (apply && !held) fn();
+  };
+  btn.addEventListener('pointerup', end(true));
+  btn.addEventListener('pointercancel', end(false));
+  btn.addEventListener('pointerleave', end(false));
+  btn.addEventListener('click', (ev) => { if (ev.detail === 0) fn(); });
+  btn.addEventListener('contextmenu', (ev) => ev.preventDefault());
+}
+
+/* ---------- Player panel ---------- */
+function opponents(pid) {
+  const list = [];
+  for (const o of S.players) {
+    if (o.id === pid) continue;
+    list.push({ key: o.id, name: o.name, color: o.color });
+    if (S.settings.partners) list.push({ key: `${o.id}#2`, name: `${o.name} (partner)`, color: o.color });
+  }
+  return list;
+}
+
+function tile(k, src, label, lead) {
+  return `<div class="tile" data-k="${k}"${src ? ` data-src="${esc(src)}"` : ''}>
+    <div class="tl">${lead}<span>${esc(label)}</span></div>
+    <div class="ts"><button class="tb" data-d="-1" aria-label="${esc(label)} down">−</button><b class="tv">0</b><button class="tb" data-d="1" aria-label="${esc(label)} up">+</button></div>
+  </div>`;
+}
+
+function openPanel(pid) {
+  closePanels();
+  const p = P(pid), e = els[pid];
+  if (!p || !e) return;
+  const opps = opponents(pid);
+  e.panel.innerHTML = `
+    <div class="ph"><input class="nmi" maxlength="20" aria-label="Player name" autocomplete="off" spellcheck="false"><button class="done">Done</button></div>
+    <div class="pb">
+      ${opps.length ? `<h4>Commander damage taken</h4><div class="tiles">${opps.map((o) => tile('cmd', o.key, o.name, `<i class="dot" style="--c:${o.color}"></i>`)).join('')}</div>` : ''}
+      <h4>Counters</h4><div class="tiles">${COUNTERS.map((c) => tile(c.k, null, c.label, icon(c.icon))).join('')}</div>
+      <h4>Table</h4><div class="toggles">
+        <button class="tog" data-tok="monarch">${icon('crown')}Monarch</button>
+        <button class="tog" data-tok="initiative">${icon('initiative')}Initiative</button>
+        <button class="tog" data-flip>${icon('flip')}Turn 180°</button>
+      </div>
+      <h4>Color</h4><div class="swatches">${PALETTE.map(([n, c]) => `<button class="sw" style="--c:${c}" data-c="${c}" aria-label="${n}"></button>`).join('')}</div>
+    </div>`;
+  const input = $('.nmi', e.panel);
+  input.value = p.name;
+  input.addEventListener('input', () => { p.name = input.value; e.nm.textContent = p.name; saveSoon(); });
+  input.addEventListener('change', () => { p.name = input.value.trim() || `Player ${S.players.indexOf(p) + 1}`; input.value = p.name; updateAll(); save(); });
+  input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') input.blur(); });
+  $('.done', e.panel).addEventListener('click', closePanels);
+  $$('.tile', e.panel).forEach((t) => {
+    const k = t.dataset.k, src = t.dataset.src;
+    const step = k === 'cmd' ? 1 : COUNTERS.find((c) => c.k === k).step;
+    $$('.tb', t).forEach((b) => bindRepeat(b, () => adjustCounter(pid, k, +b.dataset.d * step, src)));
+  });
+  $$('[data-tok]', e.panel).forEach((b) => b.addEventListener('click', () => toggleToken(b.dataset.tok, pid)));
+  $('[data-flip]', e.panel).addEventListener('click', () => { p.flip = !p.flip; layout(); save(); });
+  $$('.sw', e.panel).forEach((b) => b.addEventListener('click', () => { p.color = b.dataset.c; updateAll(); save(); }));
+  e.mat.classList.add('open');
+  refreshPanel(pid);
+}
+
+function refreshPanel(pid) {
+  const p = P(pid), e = els[pid];
+  $$('.tile', e.panel).forEach((t) => {
+    const k = t.dataset.k;
+    const v = k === 'cmd' ? (p.cmd[t.dataset.src] || 0) : p[k];
+    const lethal = k === 'cmd' ? CMD_LETHAL : (COUNTERS.find((c) => c.k === k).lethal || Infinity);
+    $('.tv', t).textContent = v;
+    t.classList.toggle('hot', v >= lethal);
+  });
+  $$('[data-tok]', e.panel).forEach((b) => b.setAttribute('aria-pressed', S[b.dataset.tok] === pid));
+  $('[data-flip]', e.panel).setAttribute('aria-pressed', !!p.flip);
+  $$('.sw', e.panel).forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === p.color));
+}
+
+function closePanels() {
+  for (const pid in els) {
+    const e = els[pid];
+    if (!e.mat.classList.contains('open')) continue;
+    const input = $('.nmi', e.panel);
+    if (input && document.activeElement === input) input.blur();
+    e.mat.classList.remove('open');
+    e.panel.innerHTML = '';
+  }
+}
+
+/* ---------- Flashes (per-player results) ---------- */
+const flashTimers = {};
+function showFlash(pid, big, small, ms) {
+  const e = els[pid];
+  if (!e) return;
+  e.flash.innerHTML = `<b>${big}</b><small>${small}</small>`;
+  e.mat.classList.remove('flashing');
+  void e.mat.offsetWidth;
+  e.mat.classList.add('flashing');
+  clearTimeout(flashTimers[pid]);
+  flashTimers[pid] = setTimeout(() => hideFlash(pid), ms);
+}
+function hideFlash(pid) {
+  clearTimeout(flashTimers[pid]);
+  if (els[pid]) els[pid].mat.classList.remove('flashing');
+}
+
+/* ---------- Radial menu ---------- */
+const MENU = [
+  { id: 'dice', label: 'Dice', icon: 'd20', tint: '#ffd60a', run: openDice },
+  { id: 'players', label: 'Players', icon: 'players', tint: '#2f7bff', run: openPlayers },
+  { id: 'restart', label: 'Restart', icon: 'restart', tint: '#ff453a', run: openRestart },
+  { id: 'first', label: 'Who’s first', icon: 'crown', tint: '#bf5af2', run: pickFirst },
+  { id: 'history', label: 'History', icon: 'history', tint: '#30c85a', run: openHistory },
+  { id: 'options', label: 'Options', icon: 'options', tint: '#8e8e93', run: openOptions },
+];
+const radial = $('#radial');
+const ring = $('.ring', radial);
+
+function openRadial() {
+  closePanels();
+  commitAll();
+  const R = Math.max(96, Math.min(130, Math.min(innerWidth, innerHeight) * 0.3));
+  ring.innerHTML = `<button class="rx" aria-label="Close menu">${icon('close')}</button>` + MENU.map((m, i) => {
+    const a = (-90 + i * (360 / MENU.length)) * Math.PI / 180;
+    return `<button class="ri" data-id="${m.id}" style="--n:${i};--x:${(Math.cos(a) * R).toFixed(1)}px;--y:${(Math.sin(a) * R).toFixed(1)}px;--t:${m.tint};--tf:${fg(m.tint)}"><span>${icon(m.icon)}</span>${m.label}</button>`;
+  }).join('');
+  radial.classList.add('show');
+  hub.hidden = true;
+  requestAnimationFrame(() => requestAnimationFrame(() => radial.classList.add('on')));
+}
+function closeRadial() {
+  radial.classList.remove('on', 'show');
+  hub.hidden = $('#scrim').classList.contains('on');
+}
+radial.addEventListener('click', (ev) => {
+  const b = ev.target.closest('.ri');
+  closeRadial();
+  if (b) MENU.find((m) => m.id === b.dataset.id).run();
+});
+hub.addEventListener('click', openRadial);
+
+/* ---------- Sheets ---------- */
+const scrim = $('#scrim');
+function openSheet(title, html, bind) {
+  closeRadial();
+  closePanels();
+  $('.sh h2', scrim).textContent = title;
+  const body = $('.sb', scrim);
+  body.innerHTML = html;
+  scrim.classList.add('on');
+  hub.hidden = true;
+  $('.sheet', scrim).scrollTop = 0;
+  if (bind) bind(body);
+}
+function closeSheet() {
+  scrim.classList.remove('on');
+  $('.sb', scrim).innerHTML = '';
+  hub.hidden = false;
+}
+scrim.addEventListener('click', (ev) => { if (ev.target === scrim) closeSheet(); });
+$('.x', scrim).addEventListener('click', closeSheet);
+
+function seg(name, values, current, labels = values) {
+  return `<div class="seg" data-g="${name}">${values.map((v, i) => `<button data-v="${v}" aria-pressed="${v === current}">${labels[i]}</button>`).join('')}</div>`;
+}
+function bindSeg(root, name, onPick) {
+  const g = $(`[data-g="${name}"]`, root);
+  g.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    $$('button', g).forEach((x) => x.setAttribute('aria-pressed', x === b));
+    onPick(b.dataset.v);
+  });
+}
+
+function openDice() {
+  openSheet('Dice', `
+    <div class="dice">${[4, 6, 8, 10, 12, 20, 100].map((n) => `<button data-n="${n}">d${n}</button>`).join('')}<button data-n="coin">Coin</button></div>
+    <div class="result" aria-live="polite"><b>–</b><small>Tap a die to roll</small></div>
+    <button class="btn primary" data-all>Roll a d20 for each player</button>`, (b) => {
+    const res = $('.result', b);
+    let anim = null;
+    $('.dice', b).addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button');
+      if (!btn) return;
+      const n = btn.dataset.n;
+      const roll = () => (n === 'coin' ? (rand(2) ? 'Heads' : 'Tails') : 1 + rand(+n));
+      clearInterval(anim);
+      let frames = 9;
+      res.classList.add('rolling');
+      buzz(10);
+      anim = setInterval(() => {
+        $('b', res).textContent = roll();
+        $('small', res).textContent = n === 'coin' ? 'Flipping…' : `Rolling d${n}…`;
+        if (--frames <= 0) {
+          clearInterval(anim);
+          res.classList.remove('rolling');
+          $('b', res).textContent = roll();
+          $('small', res).textContent = n === 'coin' ? 'Coin flip' : `d${n}`;
+          buzz(20);
+        }
+      }, 45);
+    });
+    $('[data-all]', b).addEventListener('click', () => { closeSheet(); rollForAll(); });
+  });
+}
+
+function rollForAll() {
+  const rolls = S.players.map(() => 1 + rand(20));
+  const max = Math.max(...rolls);
+  const top = rolls.filter((r) => r === max).length;
+  S.players.forEach((p, i) => {
+    const best = rolls[i] === max && S.players.length > 1;
+    showFlash(p.id, rolls[i], best ? (top > 1 ? 'Tied for highest' : 'Highest') : 'd20', 6000);
+  });
+  buzz(20);
+}
+
+let picking = false;
+function pickFirst() {
+  const n = S.players.length;
+  if (picking) return;
+  if (n < 2) { showFlash(S.players[0].id, icon('crown'), 'You go first', 2500); return; }
+  picking = true;
+  const start = rand(n), winner = rand(n);
+  const steps = n * 2 + ((winner - start + n) % n);
+  let i = 0;
+  const cells = S.players.map((p) => els[p.id].cell);
+  (function tick() {
+    cells.forEach((c) => c.classList.remove('pick'));
+    const idx = (start + i) % n;
+    cells[idx].classList.add('pick');
+    buzz(5);
+    if (i >= steps) {
+      setTimeout(() => {
+        cells[idx].classList.remove('pick');
+        showFlash(S.players[idx].id, icon('crown'), 'Goes first', 4000);
+        buzz(30);
+        picking = false;
+      }, 450);
+      return;
+    }
+    const t = i / steps;
+    i++;
+    setTimeout(tick, 60 + t * t * 320);
+  })();
+}
+
+function openPlayers() {
+  let n = S.players.length, life = S.settings.startLife;
+  const presets = [20, 25, 30, 40];
+  openSheet('New game', `
+    <span class="lbl">Players</span>${seg('n', [1, 2, 3, 4, 5, 6], n)}
+    <span class="lbl">Starting life</span>${seg('life', presets, life)}
+    <div class="row"><span>Custom starting life</span><input type="number" inputmode="numeric" min="1" max="999" value="${presets.includes(life) ? '' : life}" placeholder="—"></div>
+    <p class="note">Names and colors carry over. Life, counters and history reset.</p>
+    <button class="btn primary" data-go>Start new game</button>`, (b) => {
+    const custom = $('input', b);
+    bindSeg(b, 'n', (v) => { n = +v; });
+    bindSeg(b, 'life', (v) => { life = +v; custom.value = ''; });
+    custom.addEventListener('input', () => {
+      const v = Math.round(+custom.value);
+      if (v > 0 && v < 1000) { life = v; $$('[data-g="life"] button', b).forEach((x) => x.setAttribute('aria-pressed', +x.dataset.v === v)); }
+    });
+    $('[data-go]', b).addEventListener('click', () => { closeSheet(); newGame(n, life); });
+  });
+}
+
+function openRestart() {
+  openSheet('Restart game?', `
+    <p class="note" style="margin-top:0">Everyone goes back to ${S.settings.startLife} life with ${S.players.length} player${S.players.length > 1 ? 's' : ''}. Counters, commander damage and history are cleared.</p>
+    <div class="btns"><button class="btn" data-no>Cancel</button><button class="btn danger" data-yes>Restart</button></div>`, (b) => {
+    $('[data-no]', b).addEventListener('click', closeSheet);
+    $('[data-yes]', b).addEventListener('click', () => { closeSheet(); newGame(S.players.length, S.settings.startLife); });
+  });
+}
+
+function describe(e) {
+  const who = (id) => { const p = P(id); return p ? esc(p.name) : 'A former player'; };
+  const dot = (id) => `<i class="dot" style="--c:${P(id) ? P(id).color : '#666666'}"></i>`;
+  const cls = (d) => (d < 0 ? 'neg' : 'pos');
+  switch (e.k) {
+    case 'life': return `${dot(e.pid)}<span class="what">${who(e.pid)} <span class="d ${cls(e.d)}">${signed(e.d)}</span> life</span>`;
+    case 'cmd': return `${dot(e.pid)}<span class="what">${who(e.pid)} <span class="d ${cls(-e.d)}">${signed(e.d)}</span> commander damage from ${esc(srcInfo(e.src).name)}</span>`;
+    case 'monarch': case 'initiative':
+      return e.to ? `${dot(e.to)}<span class="what">${who(e.to)} took ${TOKENS[e.k]}</span>` : `<i class="dot" style="--c:#666666"></i><span class="what">No one has ${TOKENS[e.k]}</span>`;
+    default: {
+      const c = COUNTERS.find((x) => x.k === e.k);
+      return `${dot(e.pid)}<span class="what">${who(e.pid)} <span class="d">${signed(e.d)}</span> ${c ? c.label.toLowerCase() : e.k}</span>`;
+    }
+  }
+}
+
+function openHistory() {
+  commitAll();
+  const render = (b) => {
+    const mins = Math.floor((Date.now() - S.started) / 60000);
+    const h = S.history.slice().reverse();
+    b.innerHTML = `
+      <div class="stat"><span>Game time ${mins >= 60 ? `${Math.floor(mins / 60)}h ` : ''}${mins % 60}m</span><span>${S.history.length} change${S.history.length === 1 ? '' : 's'}</span></div>
+      <button class="btn" data-undo ${h.length ? '' : 'disabled'}>Undo last change</button>
+      ${h.length ? `<ul class="hist">${h.map((e) => `<li>${describe(e)}<time>${new Date(e.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</time></li>`).join('')}</ul>` : '<p class="empty">Nothing has happened yet.</p>'}`;
+    $('[data-undo]', b).addEventListener('click', () => { undo(); render(b); });
+  };
+  openSheet('History', '', render);
+}
+
+function openOptions() {
+  const s = S.settings;
+  const sw = (k, title, sub) => `<label class="row"><span>${title}${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" class="switch" data-k="${k}" ${s[k] ? 'checked' : ''}></label>`;
+  openSheet('Options', `
+    ${sw('cmdLife', 'Commander damage costs life', 'Taking commander damage also lowers life.')}
+    ${sw('partners', 'Partner commanders', 'Track two commanders per opponent.')}
+    <div class="row"><span>Press and hold changes life by</span></div>
+    ${seg('hold', [5, 10], s.hold, ['5', '10'])}
+    ${sw('haptics', 'Vibration', 'On devices that support it.')}
+    ${'wakeLock' in navigator ? sw('wake', 'Keep screen awake', 'While Spindown is open.') : ''}
+    ${document.fullscreenEnabled ? '<button class="btn" data-fs>Full screen</button>' : ''}
+    <button class="btn" data-reset>Reset everything</button>
+    <p class="note">Tap the left or right side of a player to lose or gain 1 life; hold to change it faster. Tap a name for commander damage, poison, the monarch and colors. Add Spindown to your home screen to play full screen, even offline.</p>
+    <p class="note">Spindown by <a href="/">Matt Bonney</a>.</p>`, (b) => {
+    $$('.switch', b).forEach((x) => x.addEventListener('change', () => {
+      s[x.dataset.k] = x.checked;
+      save();
+      if (x.dataset.k === 'wake') { x.checked ? wake() : releaseWake(); }
+    }));
+    bindSeg(b, 'hold', (v) => { s.hold = +v; save(); });
+    const fs = $('[data-fs]', b);
+    if (fs) fs.addEventListener('click', () => { closeSheet(); document.documentElement.requestFullscreen().catch(() => {}); });
+    $('[data-reset]', b).addEventListener('click', (ev) => {
+      const btn = ev.currentTarget;
+      if (!btn.classList.contains('danger')) { btn.classList.add('danger'); btn.textContent = 'Tap again to erase names, colors and settings'; return; }
+      dropPending();
+      S = freshState(4);
+      save();
+      closeSheet();
+      build();
+    });
+  });
+}
+
+/* ---------- Screen wake lock ---------- */
+let lock = null;
+async function wake() {
+  if (!S.settings.wake || !('wakeLock' in navigator) || lock || document.visibilityState !== 'visible') return;
+  try { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } catch {}
+}
+function releaseWake() { if (lock) { lock.release().catch(() => {}); lock = null; } }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); else { commitAll(); save(); } });
+document.addEventListener('pointerdown', wake, { passive: true });
+
+/* ---------- Global events ---------- */
+addEventListener('resize', () => {
+  const o = innerWidth > innerHeight * 1.1 ? 'landscape' : 'portrait';
+  if (o !== orientation) layout(); else placeHub();
+});
+addEventListener('pagehide', () => { commitAll(); save(); });
+addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Escape') return;
+  if (scrim.classList.contains('on')) closeSheet();
+  else if (radial.classList.contains('show')) closeRadial();
+  else closePanels();
+});
+addEventListener('storage', (ev) => { if (ev.key === KEY) { const s = load(); if (s) { dropPending(); S = s; build(); } } });
+
+build();
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
