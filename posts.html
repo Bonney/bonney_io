@@ -1,19 +1,16 @@
 ---
 layout: base
-title: Posts — Bonney.io
+title: Writing — Matt Bonney
 ---
-<list spacing="l" align-x="left">
-    {% for post in site.posts %}
-    <article>
-        <a href="{{ post.url }}">
-            <h1>{{ post.title }}</h1>
-        </a>
-        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">
-            {{ post.date | date: "%B %-d, %Y" }}
-        </time>
-        <p>
+<div class="prose">
+    <p class="eyebrow">Writing</p>
+    <div class="post-list">
+        {% for post in site.posts %}
+        <article>
+            <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
             {{ post.content | mtg_mana | mtg_card }}
-        </p>
-    </article>
-    {% endfor %}
-</list>
+        </article>
+        {% endfor %}
+    </div>
+</div>

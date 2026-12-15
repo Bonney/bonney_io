@@ -1,9 +1,7 @@
 ---
 layout: base
 ---
-<section>
-    <article>
-        <h1>{{ page.title }}</h1>
-        {{ content | pylon_wrap | mtg_mana | mtg_card }}
-    </article>
-</section>
+<article class="prose">
+    <h1>{{ page.title }}</h1>
+    {{ content | pylon_wrap | mtg_mana | mtg_card }}
+</article>
