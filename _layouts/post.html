@@ -7,28 +7,30 @@ layout: base
 <div class="post-layout{% if has_toc %} has-toc{% endif %}">
     <article>
         <header class="post-header">
-            <p class="eyebrow"><a href="/posts">Writing</a></p>
             <h1>{{ page.title }}</h1>
-            <p class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time><span class="dot">&middot;</span>{{ minutes }} min read</p>
+            {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
         </header>
+        <p class="byline"><img src="/src/images/avatar-200x200.png" width="24" height="24" alt=""><strong>Matt Bonney</strong><span class="dot">&middot;</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%b %-d, %Y" }}</time><span class="dot">&middot;</span>{{ minutes }} min</p>
         <div class="prose" id="post-body">
             {{ content | pylon_wrap | mtg_mana | mtg_card }}
         </div>
 
         <nav class="post-nav" aria-label="More posts">
-            {% if page.previous %}<a class="prev" href="{{ page.previous.url }}"><span>&larr; Previous</span>{{ page.previous.title }}</a>{% endif %}
-            {% if page.next %}<a class="next" href="{{ page.next.url }}"><span>Next &rarr;</span>{{ page.next.title }}</a>{% endif %}
+            {% if page.previous %}<a class="card prev" href="{{ page.previous.url }}"><span>&larr; Previous</span>{{ page.previous.title }}</a>{% endif %}
+            {% if page.next %}<a class="card next" href="{{ page.next.url }}"><span>Next &rarr;</span>{{ page.next.title }}</a>{% endif %}
         </nav>
 
-        <aside class="author-card">
+        <aside class="card author-card">
             <img src="/src/images/avatar-200x200.png" width="48" height="48" alt="">
             <p><strong>Matt Bonney</strong> makes simple, private apps for iPhone, iPad and Mac in Maine. Find him on <a rel="me" href="https://mastodon.social/@bonney">Mastodon</a> or <a href="https://bsky.app/profile/bonney.io">Bluesky</a>.</p>
         </aside>
     </article>
     {% if has_toc %}
     <nav class="toc" aria-label="On this page">
-        <p>On this page</p>
-        <ol id="toc-list"></ol>
+        <div>
+            <p>On this page</p>
+            <ol id="toc-list"></ol>
+        </div>
     </nav>
     <script src="/src/web-components/toc.js" defer></script>
     {% endif %}
