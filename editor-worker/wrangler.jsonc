@@ -1,0 +1,15 @@
+// The phone post editor, served as static files from new.bonney.cc: its own
+// origin, so nothing on bonney.cc can reach the GitHub token it stores.
+// Deploy: npx wrangler deploy (from this folder).
+{
+  "name": "bonneycc-editor",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "new.bonney.cc", "custom_domain": true }]
+}

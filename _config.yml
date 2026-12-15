@@ -31,3 +31,4 @@ exclude:
   - posts/2026/
   - "*.zone"
   - EditorApp/
+  - editor-worker/
