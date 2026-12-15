@@ -11,21 +11,24 @@
     --blue-ink: #13306f;
     --sky: #9fc2ff;
 
-    --background: #ffffff;
-    --surface: #f6f7f9;
-    --surface-hover: #eef0f4;
-    --primary-text: #1d1d1f;
-    --secondary-text: #5f6368;
-    --tertiary-text: #8a8f98;
-    --line: rgb(0 0 0 / 0.09);
-    --line-strong: rgb(0 0 0 / 0.16);
+    /* Warm paper ground, soft charcoal type. */
+    --background: #fffdfb;
+    --surface: rgb(0 0 0 / 0.025);
+    --surface-hover: rgb(0 0 0 / 0.05);
+    --surface-solid: #f6f4f2;
+    --primary-text: #353535;
+    --secondary-text: #737373;
+    --subtitle-text: #424242;
+    --tertiary-text: #8f8c89;
+    --line: #dfdddb;
+    --line-strong: #cfccc9;
     --accent: var(--blue);
-    --accent-soft: rgb(37 80 164 / 0.08);
-    --code-bg: #f6f7f9;
-    --header-bg: rgb(255 255 255 / 0.8);
+    --accent-soft: rgb(37 80 164 / 0.1);
+    --code-bg: #f6f4f2;
+    --pill-bg: rgb(0 0 0 / 0.05);
 
     /* Kept for components (social posts, pylon, MTG cards). */
-    --panel: var(--surface);
+    --panel: var(--surface-solid);
     --panel-hover: var(--surface-hover);
     --ruby: #c62f2f;
     --sapphire: var(--blue);
@@ -37,22 +40,25 @@
 }
 
 @media (prefers-color-scheme: dark) {
+    /* The deep bonney blue as the ground, with white type. */
     :root {
-        --background: #16171a;
-        --surface: #1f2024;
-        --surface-hover: #26282d;
-        --primary-text: #ececef;
-        --secondary-text: #a1a4ab;
-        --tertiary-text: #73777f;
-        --line: rgb(255 255 255 / 0.09);
-        --line-strong: rgb(255 255 255 / 0.18);
-        --accent: #8fb3ff;
-        --accent-soft: rgb(143 179 255 / 0.1);
-        --code-bg: #1f2024;
-        --header-bg: rgb(22 23 26 / 0.8);
+        --background: var(--blue);
+        --surface: rgb(10 30 90 / 0.22);
+        --surface-hover: rgb(10 30 90 / 0.38);
+        --surface-solid: var(--blue-deep);
+        --primary-text: #ffffff;
+        --secondary-text: #c5d4f2;
+        --subtitle-text: #dfe8fa;
+        --tertiary-text: #8fa8dc;
+        --line: rgb(255 255 255 / 0.18);
+        --line-strong: rgb(255 255 255 / 0.28);
+        --accent: var(--sky);
+        --accent-soft: rgb(159 194 255 / 0.16);
+        --code-bg: var(--blue-deep);
+        --pill-bg: rgb(255 255 255 / 0.12);
 
         --ruby: #ff8a8a;
-        --sapphire: var(--sky);
+        --sapphire: #ffffff;
         --emerald: #7ee2a8;
         --amethyst: #c3a8ff;
         --topaz: #ffc27a;

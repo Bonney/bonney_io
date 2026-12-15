@@ -22,6 +22,43 @@ if (!document.getElementById(mastodonPostTemplate.id)) {
   document.body.appendChild(mastodonPostTemplate);
 }
 
+// The instance supplies the post as HTML. Rebuild it from a short allow-list
+// (paragraphs, line breaks, links, spans) so nothing else, such as event
+// handlers, scripts or javascript: links, reaches the page.
+function sanitizeMastodonHTML(html) {
+  const source = new DOMParser().parseFromString(String(html ?? ""), "text/html");
+  const out = document.createDocumentFragment();
+  const copy = (from, to) => {
+    for (const node of from.childNodes) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        to.append(node.textContent);
+        continue;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) continue;
+      const tag = node.localName;
+      if (!["p", "br", "a", "span"].includes(tag)) {
+        if (!["script", "style", "template", "iframe", "object", "embed"].includes(tag)) copy(node, to);
+        continue;
+      }
+      const el = document.createElement(tag);
+      const cls = node.getAttribute("class");
+      if (cls && /^[\w -]+$/.test(cls)) el.className = cls;
+      if (tag === "a") {
+        try {
+          const url = new URL(node.getAttribute("href") ?? "");
+          if (url.protocol === "https:" || url.protocol === "http:") el.href = url.href;
+        } catch {}
+        el.rel = "nofollow noopener noreferrer";
+        el.target = "_blank";
+      }
+      copy(node, el);
+      to.append(el);
+    }
+  };
+  copy(source.body, out);
+  return out;
+}
+
 class MastodonPost extends HTMLElement {
   static register(tagName) {
     if ("customElements" in window) {
@@ -38,7 +75,7 @@ class MastodonPost extends HTMLElement {
       slot.dataset.key.split(",").forEach((keyItem) => {
         const value = this.getValue(keyItem, data);
         if (keyItem === "content") {
-          slot.innerHTML = value;
+          slot.replaceChildren(sanitizeMastodonHTML(value));
         } else {
           this.populateSlot(slot, value);
         }

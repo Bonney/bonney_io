@@ -1,6 +1,7 @@
 title: bonney.cc
 description: "The personal website of Matt Bonney, a software engineer and technology enthusiast."
 url: https://bonney.cc
+timezone: America/New_York
 destination: docs
 
 plugins:
@@ -29,3 +30,4 @@ exclude:
   - posts/posts.11tydata.json
   - posts/2026/
   - "*.zone"
+  - EditorApp/

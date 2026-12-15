@@ -4,6 +4,8 @@ title: A Typographic Kitchen Sink
 permalink: /typography.html
 ---
 
+*(This content is AI-generated.)*
+
 Every so often it's worth checking that the plumbing still works. This page has no point other than to run every tag in `typography.css` through its paces at once — headings, lists, tables, code, and all the little inline elements nobody thinks about until they're missing.
 
 Let's start with a sentence that's doing too much: this is <strong>strong</strong>, this is <em>emphasis</em>, and this is <strong><em>both at once</em></strong>. Here's <u>an underline</u>, here's some <mark>highlighted text</mark>, and here's <small>a small aside</small> trailing off after it. Chemistry gets <sub>subscripts</sub> like H<sub>2</sub>O, and math gets <sup>superscripts</sup> like x<sup>2</sup>. Editing marks show up as <del>deleted text</del> and <ins>inserted text</ins> side by side. A citation might read <cite>The Elements of Typographic Style</cite>, and a variable in a sentence might read <var>n</var> items remaining. Hovering over <abbr title="Cascading Style Sheets">CSS</abbr> should surface a dotted underline and a tooltip.

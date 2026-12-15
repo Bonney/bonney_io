@@ -8,7 +8,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: 24px;
     -webkit-text-size-adjust: 100%;
     background-color: var(--background);
 }
@@ -21,8 +21,8 @@ body {
     background-color: var(--background);
     color: var(--primary-text);
     font-family: var(--sans);
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: 18px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
@@ -30,6 +30,7 @@ body {
 
 :root {
     --sans: system-ui, -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+    --display: "Bricolage Grotesque", var(--sans);
     --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
 }
 
@@ -62,13 +63,13 @@ img {
 /* Page container. Long-form content narrows itself inside it. */
 .wrap {
     width: 100%;
-    max-width: 1080px;
+    max-width: calc(730px + 2 * var(--gutter));
     margin-inline: auto;
-    padding-inline: max(32px, env(safe-area-inset-left, 0px));
+    padding-inline: var(--gutter);
 }
-
+:root { --gutter: max(16px, env(safe-area-inset-left, 0px)); --inset: 30px; }
 @media (max-width: 600px) {
-    .wrap { padding-inline: 20px; }
+    :root { --inset: 4px; }
 }
 
 main {
