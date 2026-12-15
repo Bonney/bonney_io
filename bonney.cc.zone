@@ -1,4 +1,4 @@
-; BIND zone file for bonney.cc -> GitHub Pages (Bonney/bonney_io)
+; BIND zone file for bonney.cc -> GitHub Pages (Bonney/bonneycc)
 ; Import in Cloudflare: DNS > Records > Import and Export > Import
 ; Leave "Proxy imported DNS records" unchecked so GitHub can issue the HTTPS cert.
 $ORIGIN bonney.cc.

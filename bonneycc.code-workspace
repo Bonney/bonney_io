@@ -11,21 +11,21 @@
                 "type": "swift",
                 "request": "launch",
                 "args": [],
-                "cwd": "${workspaceFolder:bonney_io}/site-generator",
-                "name": "Debug Sonic (bonney_io/site-generator)",
+                "cwd": "${workspaceFolder:bonneycc}/site-generator",
+                "name": "Debug Sonic (bonneycc/site-generator)",
                 "target": "Sonic",
                 "configuration": "debug",
-                "preLaunchTask": "swift: Build Debug Sonic (bonney_io/site-generator)"
+                "preLaunchTask": "swift: Build Debug Sonic (bonneycc/site-generator)"
             },
             {
                 "type": "swift",
                 "request": "launch",
                 "args": [],
-                "cwd": "${workspaceFolder:bonney_io}/site-generator",
-                "name": "Release Sonic (bonney_io/site-generator)",
+                "cwd": "${workspaceFolder:bonneycc}/site-generator",
+                "name": "Release Sonic (bonneycc/site-generator)",
                 "target": "Sonic",
                 "configuration": "release",
-                "preLaunchTask": "swift: Build Release Sonic (bonney_io/site-generator)"
+                "preLaunchTask": "swift: Build Release Sonic (bonneycc/site-generator)"
             }
         ]
     }
