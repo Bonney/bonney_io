@@ -28,9 +28,11 @@
   --ink: #f2f2f5;
   --fade: #9a9aa3;
   --accent: #a24fa8;
+  --accent: oklch(.62 .26 328);
   --cond: "Barlow Condensed", "DIN Condensed", "Arial Narrow", sans-serif-condensed, sans-serif;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, Roboto, sans-serif;
   --rainbow: conic-gradient(from 200deg, #9be3a6, #8db8ff, #c08cff, #ff93c9, #ffd08c, #9be3a6);
+  --rainbow: conic-gradient(in oklch from 200deg, oklch(.86 .22 150), oklch(.74 .2 255), oklch(.7 .28 305), oklch(.74 .27 350), oklch(.86 .18 75), oklch(.86 .22 150));
   --ease: cubic-bezier(.2, .85, .25, 1);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -51,6 +53,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Themes. Night: muted tints with glowing numerals. Bright: Spindown's saturated colors. */
 .night .mat { --tint: color-mix(in oklab, var(--bg) 34%, #121216); color: color-mix(in oklab, var(--bg) 14%, #e6e6ea); background: radial-gradient(130% 100% at 50% 35%, color-mix(in oklab, var(--bg) 42%, #141418), var(--tint)); }
+/* Wide-gamut path: relative OKLCH keeps each player's hue and most of its chroma, so P3 screens show the full color. */
+@supports (color: oklch(from red l c h)) {
+  .night .mat {
+    --tint: oklch(from var(--bg) calc(l * .46) calc(c * .74) h);
+    color: oklch(from var(--bg) .95 calc(c * .2) h);
+    background: radial-gradient(130% 100% at 50% 35%, oklch(from var(--bg) calc(l * .57) calc(c * .85) h), var(--tint));
+  }
+  .bright .mat { background: linear-gradient(180deg, oklch(from var(--bg) calc(l + .07) calc(c * .9) h), var(--bg) 70%); }
+  .menup { background: oklch(from var(--bg) .2 calc(c * .3) h); }
+  .flash { background: oklch(from var(--tint, black) calc(l * .75) c h); }
+  .night .sw { background: oklch(from var(--c) calc(l * .54) calc(c * .84) h); }
+  .nameform input:focus { outline-color: oklch(from var(--bg) .8 c h); }
+}
 .night .glow { text-shadow: 0 0 .09em color-mix(in srgb, currentColor 55%, transparent), 0 0 .25em color-mix(in srgb, currentColor 18%, transparent); }
 .bright .mat { --tint: var(--bg); color: var(--fg); background: linear-gradient(180deg, color-mix(in oklab, var(--bg), #fff 16%), var(--bg) 70%); }
 .mat.dead { filter: saturate(.2) brightness(.6); }
@@ -77,20 +92,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .badges { position: absolute; left: 0; right: 0; bottom: 4cqh; display: flex; justify-content: center; gap: 4px; padding: 0 12cqw; pointer-events: none; font: 600 clamp(11px, 6.5cqh, 18px)/1 var(--cond); }
 .chip { display: flex; align-items: center; gap: .25em; padding: .3em .5em; border-radius: 99px; background: color-mix(in srgb, currentColor 13%, transparent); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.chip.hot { background: #000; color: #ff5a4f; }
+.chip.hot { background: #000; color: oklch(.7 .25 27); }
 .dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px color-mix(in srgb, currentColor 50%, transparent); flex: none; }
 
 .dwraps { position: absolute; inset: 0; display: flex; flex-direction: column; pointer-events: none; }
 .dwrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1cqh; min-height: 0; }
 .dnum { font: 600 min(52cqh, 36cqw)/.9 var(--cond); font-variant-numeric: tabular-nums; }
 .dlbl { font: 600 min(8cqh, 5.5cqw)/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
-.dwrap.hot .dnum, .dwrap.hot .dlbl { color: #ff6a5f; }
+.dwrap.hot .dnum, .dwrap.hot .dlbl { color: oklch(.72 .25 27); }
 .two .dnum { font-size: min(30cqh, 22cqw); }
 .two .dwrap + .dwrap { border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
 
 /* Commander page: shown to the player whose damage everyone else is entering. */
-.cmdp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5cqh; background: color-mix(in oklab, #34243b 88%, var(--bg)); color: #ece6ee; text-align: center; }
-.bright .cmdp { background: #241a28; }
+.cmdp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5cqh; background: oklch(.27 .09 322); color: #ece6ee; text-align: center; }
+.bright .cmdp { background: oklch(.22 .07 322); }
 .cmdp b { font: 600 min(22cqh, 15cqw)/.85 var(--cond); letter-spacing: .02em; text-transform: uppercase; }
 .cmdp small { font: 600 min(7.5cqh, 5cqw)/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
 .ret { border: 0; border-radius: 99px; background: var(--accent); color: #fff; font: 600 min(7.5cqh, 5cqw)/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; padding: .75em 1.6em; margin-top: 2cqh; }
@@ -118,10 +133,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tb { flex: 1; border: 0; border-radius: min(3.5cqh, 12px); background: rgba(255,255,255,.1); font: 500 min(11cqh, 7cqw)/1 var(--cond); padding: 0; }
 .tb:active { background: rgba(255,255,255,.24); }
 .tv { flex: 1.1; display: grid; place-items: center; font: 600 min(15cqh, 9cqw)/1 var(--cond); font-variant-numeric: tabular-nums; }
-.tile.hot .tv { color: #ff6a5f; }
+.tile.hot .tv { color: oklch(.72 .25 27); }
 .swatches { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1fr 1fr; gap: 2.5cqh; }
-.sw { border: 0; border-radius: min(4cqh, 14px); background: color-mix(in oklab, var(--c) var(--mix, 100%), #141418); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
-.night .sw { --mix: 55%; }
+.sw { border: 0; border-radius: min(4cqh, 14px); background: var(--c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
 .sw[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #fff; }
 .nameform { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3cqh; }
 .nameform input { font: 600 min(12cqh, 22px) var(--cond); letter-spacing: .02em; color: #fff; background: rgba(255,255,255,.1); border: 0; border-radius: 12px; padding: .5em .7em; width: 100%; -webkit-user-select: text; user-select: text; }
@@ -170,11 +184,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .row input[type="number"] { width: 90px; font: 600 16px var(--sans); color: var(--ink); background: #000; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; text-align: right; -webkit-user-select: text; user-select: text; }
 .switch { appearance: none; -webkit-appearance: none; flex: none; width: 50px; height: 30px; border-radius: 99px; background: var(--raise); position: relative; cursor: pointer; transition: background .2s; margin: 0; }
 .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
-.switch:checked { background: #34c759; }
+.switch:checked { background: oklch(.74 .22 148); }
 .switch:checked::after { transform: translateX(20px); }
 .btn { display: block; width: 100%; border: 0; border-radius: 13px; padding: 13px; font-weight: 650; font-size: 16px; background: var(--raise); margin-top: 10px; }
 .btn.primary { background: var(--accent); color: #fff; }
-.btn.danger { background: #ff453a; color: #fff; }
+.btn.danger { background: oklch(.63 .26 27); color: #fff; }
 .btn:disabled { opacity: .4; cursor: default; }
 .btns { display: flex; gap: 10px; }
 .btns .btn { flex: 1; }
@@ -199,7 +213,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hist .what { flex: 1; min-width: 0; }
 .hist time { color: var(--fade); font-size: 12px; font-variant-numeric: tabular-nums; }
 .hist .d { font-weight: 700; font-variant-numeric: tabular-nums; }
-.hist .neg { color: #ff6b61; } .hist .pos { color: #4cd964; }
+.hist .neg { color: oklch(.72 .23 27); } .hist .pos { color: oklch(.8 .23 148); }
 .stat { display: flex; justify-content: space-between; color: var(--fade); font-size: 13.5px; }
 .empty { color: var(--fade); text-align: center; padding: 24px 0 10px; font-size: 14px; }
 
@@ -221,10 +235,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- Constants ---------- */
 const KEY = 'spindown:v1';
 const PALETTE = [
-  ['Yellow', '#e3c21b'], ['Magenta', '#d0479f'], ['Blue', '#3f7bff'], ['Green', '#2fbf7a'],
-  ['Red', '#ff4b3e'], ['Orange', '#ff9f0a'], ['Purple', '#9a5cf5'], ['Teal', '#2ec4c4'],
-  ['Pink', '#ff6fae'], ['Brown', '#a2845e'], ['White', '#ececf0'], ['Black', '#3a3a40'],
+  ['Yellow', 'oklch(0.88 0.21 97)'], ['Magenta', 'oklch(0.64 0.3 345)'], ['Blue', 'oklch(0.6 0.26 262)'], ['Green', 'oklch(0.8 0.27 148)'],
+  ['Red', 'oklch(0.64 0.28 27)'], ['Orange', 'oklch(0.76 0.21 55)'], ['Purple', 'oklch(0.6 0.29 302)'], ['Teal', 'oklch(0.8 0.17 192)'],
+  ['Pink', 'oklch(0.76 0.21 0)'], ['Brown', 'oklch(0.6 0.11 60)'], ['White', 'oklch(0.96 0.01 270)'], ['Black', 'oklch(0.32 0.02 270)'],
 ];
+// Saved games from earlier versions stored sRGB hex; move them to the matching OKLCH color.
+const LEGACY = {
+  '#2f7bff': 'Blue', '#3f7bff': 'Blue', '#30c85a': 'Green', '#2fbf7a': 'Green', '#ff453a': 'Red', '#ff4b3e': 'Red',
+  '#ececf0': 'White', '#9a5cf5': 'Purple', '#ff9f0a': 'Orange', '#ffd60a': 'Yellow', '#e3c21b': 'Yellow',
+  '#2ec4c4': 'Teal', '#ff5fa2': 'Pink', '#ff6fae': 'Pink', '#5e5ce6': 'Purple', '#a2845e': 'Brown',
+  '#2a2a2e': 'Black', '#3a3a40': 'Black', '#d0479f': 'Magenta',
+};
+const COLOR_RE = /^oklch\(\s*[\d.]+%?\s+[\d.]+\s+[\d.]+\s*\)$/i;
+function normColor(c, i) {
+  if (typeof c === 'string' && COLOR_RE.test(c)) return c;
+  const name = typeof c === 'string' && LEGACY[c.toLowerCase()];
+  return name ? PALETTE.find(([n]) => n === name)[1] : PALETTE[i % PALETTE.length][1];
+}
 const DEFAULTS = { startLife: 40, cmdLife: true, partners: false, hold: 10, haptics: true, wake: true, theme: 'night' };
 const COUNTERS = [
   { k: 'poison', label: 'Poison', icon: 'poison', step: 1, lethal: 10 },
@@ -270,14 +297,8 @@ const fmt = (n) => String(n).replace('-', '−');
 const signed = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 const rand = (n) => (crypto.getRandomValues(new Uint32Array(1))[0] % n);
 
-function luminance(hex) {
-  const v = hex.replace('#', '').match(/../g).map((h) => {
-    const c = parseInt(h, 16) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
-}
-const fg = (hex) => (luminance(hex) > 0.179 ? '#000' : '#fff');
+// Black or white text, whichever reads better: OKLCH lightness is perceptual, so a single cut-off works.
+const fg = (c) => { const m = /oklch\(\s*([\d.]+)/i.exec(c); return m && +m[1] > 0.62 ? '#000' : '#fff'; };
 
 function buzz(ms) {
   if (S.settings.haptics && navigator.vibrate) { try { navigator.vibrate(ms); } catch {} }
@@ -317,7 +338,7 @@ function load() {
     s.settings = { ...DEFAULTS, ...s.settings };
     s.history = Array.isArray(s.history) ? s.history : [];
     s.players.forEach((p, i) => {
-      p.id = p.id || uid(); p.name = String(p.name || `Player ${i + 1}`); p.color = /^#[0-9a-f]{6}$/i.test(p.color) ? p.color : PALETTE[i][1];
+      p.id = p.id || uid(); p.name = String(p.name || `Player ${i + 1}`); p.color = normColor(p.color, i);
       p.life = Number.isFinite(+p.life) ? +p.life : s.settings.startLife; p.cmd = p.cmd && typeof p.cmd === 'object' ? p.cmd : {};
       p.out = !!p.out;
       COUNTERS.forEach((c) => { p[c.k] = Math.max(0, +p[c.k] || 0); });
@@ -866,12 +887,12 @@ function hideFlash(pid) {
 
 /* ---------- Radial menu ---------- */
 const MENU = [
-  { id: 'dice', label: 'High roll', icon: 'die', tint: '#ece6da', run: openDice },
-  { id: 'players', label: 'Players', icon: 'players', tint: '#8fb4da', run: openPlayers },
-  { id: 'restart', label: 'Restart', icon: 'restart', tint: '#a993e6', run: openRestart },
-  { id: 'history', label: 'History', icon: 'history', tint: '#e6c98f', run: openHistory },
-  { id: 'options', label: 'Options', icon: 'options', tint: '#e69a8f', run: openOptions },
-  { id: 'theme', label: 'Theme', icon: 'theme', tint: '#a6d49a', run: openTheme },
+  { id: 'dice', label: 'High roll', icon: 'die', tint: 'oklch(.94 .04 90)', run: openDice },
+  { id: 'players', label: 'Players', icon: 'players', tint: 'oklch(.78 .15 250)', run: openPlayers },
+  { id: 'restart', label: 'Restart', icon: 'restart', tint: 'oklch(.74 .2 295)', run: openRestart },
+  { id: 'history', label: 'History', icon: 'history', tint: 'oklch(.87 .17 85)', run: openHistory },
+  { id: 'options', label: 'Options', icon: 'options', tint: 'oklch(.76 .19 30)', run: openOptions },
+  { id: 'theme', label: 'Theme', icon: 'theme', tint: 'oklch(.84 .22 145)', run: openTheme },
 ];
 const radial = $('#radial');
 const disc = $('.disc', radial);
@@ -1047,7 +1068,7 @@ function openTheme() {
   const preview = (theme) => S.players.slice(0, 4).concat(S.players.slice(0, 4)).slice(0, 4).map((p) => {
     const st = theme === 'bright'
       ? `background:${p.color};color:${fg(p.color)}`
-      : `background:color-mix(in oklab, ${p.color} 40%, #141418);color:color-mix(in oklab, ${p.color} 14%, #e6e6ea);text-shadow:0 0 6px rgba(255,255,255,.35)`;
+      : `background:color-mix(in oklab, ${p.color} 40%, #141418);background:oklch(from ${p.color} calc(l * .45) calc(c * .78) h);color:oklch(from ${p.color} .95 calc(c * .2) h);text-shadow:0 0 6px rgba(255,255,255,.35)`;
     return `<i style="${st}">40</i>`;
   }).join('');
   openSheet('Theme', `
