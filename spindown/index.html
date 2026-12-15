@@ -14,122 +14,168 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: block; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: block; src: url("fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: block; src: url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
 :root {
-  --gap: 4px;
-  --r: 22px;
-  --sheet: #1c1c1f;
+  --gap: 6px;
+  --r: 14px;
+  --sheet: #1a1a1d;
   --raise: #2a2a2f;
-  --line: #34343a;
+  --line: #333339;
   --ink: #f2f2f5;
   --fade: #9a9aa3;
-  --accent: #6b5cff;
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, Roboto, sans-serif;
+  --accent: #a24fa8;
+  --accent: oklch(.62 .26 328);
+  --cond: "Barlow Condensed", "DIN Condensed", "Arial Narrow", sans-serif-condensed, sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, Roboto, sans-serif;
+  --rainbow: conic-gradient(from 200deg, #9be3a6, #8db8ff, #c08cff, #ff93c9, #ffd08c, #9be3a6);
+  --rainbow: conic-gradient(in oklch from 200deg, oklch(.86 .22 150), oklch(.74 .2 255), oklch(.7 .28 305), oklch(.74 .27 350), oklch(.86 .18 75), oklch(.86 .22 150));
+  --ease: cubic-bezier(.2, .85, .25, 1);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font-family: var(--sans); overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; }
-body { position: fixed; inset: 0; touch-action: manipulation; }
+body { position: fixed; inset: 0; touch-action: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 .i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; }
 
-/* The table: a grid of seats; each seat holds a playmat turned to face its player. */
-#field {
-  position: absolute; inset: 0; display: grid; gap: var(--gap);
-  padding: max(var(--gap), env(safe-area-inset-top)) max(var(--gap), env(safe-area-inset-right)) max(var(--gap), env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left));
-}
+/* The table fills the whole screen: a grid of seats, each mat turned to face its player. */
+#field { position: absolute; inset: 0; display: grid; gap: var(--gap); }
 .cell { position: relative; container-type: size; border-radius: var(--r); overflow: hidden; min-width: 0; min-height: 0; }
-.mat {
-  position: absolute; inset: 0; container-type: size; overflow: hidden;
-  color: var(--fg); background: linear-gradient(180deg, color-mix(in oklab, var(--bg), #fff 16%), var(--bg) 70%);
-  transition: filter .35s;
-}
+.mat { position: absolute; inset: 0; container-type: size; overflow: hidden; touch-action: none; transition: filter .4s; }
 .cell.r180 .mat { transform: rotate(180deg); }
 .cell.r90 .mat, .cell.r270 .mat { inset: auto; left: 50%; top: 50%; width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(90deg); }
 .cell.r270 .mat { transform: translate(-50%, -50%) rotate(-90deg); }
-.cell.pick::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 5px #fff, inset 0 0 40px rgba(255,255,255,.5); pointer-events: none; z-index: 9; }
+.cell.pick::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 5px #fff, inset 0 0 50px rgba(255,255,255,.45); pointer-events: none; z-index: 9; }
 
-.life {
-  position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; pointer-events: none;
-  font-size: min(50cqh, calc(84cqw / (var(--chars, 2) * .62 + .9)));
-  font-weight: 600; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums;
-  padding-bottom: 4cqh;
+/* Themes. Night: muted tints with glowing numerals. Bright: Spindown's saturated colors. */
+.night .mat { --tint: color-mix(in oklab, var(--bg) 34%, #121216); color: color-mix(in oklab, var(--bg) 14%, #e6e6ea); background: radial-gradient(130% 100% at 50% 35%, color-mix(in oklab, var(--bg) 42%, #141418), var(--tint)); }
+/* Wide-gamut path: relative OKLCH keeps each player's hue and most of its chroma, so P3 screens show the full color. */
+@supports (color: oklch(from red l c h)) {
+  .night .mat {
+    --tint: oklch(from var(--bg) calc(l * .46) calc(c * .74) h);
+    color: oklch(from var(--bg) .95 calc(c * .2) h);
+    background: radial-gradient(130% 100% at 50% 35%, oklch(from var(--bg) calc(l * .57) calc(c * .85) h), var(--tint));
+  }
+  .bright .mat { background: linear-gradient(180deg, oklch(from var(--bg) calc(l + .07) calc(c * .9) h), var(--bg) 70%); }
+  .menup { background: oklch(from var(--bg) .2 calc(c * .3) h); }
+  .flash { background: oklch(from var(--tint, black) calc(l * .75) c h); }
+  .night .sw { background: oklch(from var(--c) calc(l * .54) calc(c * .84) h); }
+  .nameform input:focus { outline-color: oklch(from var(--bg) .8 c h); }
 }
-.mat.dead { filter: saturate(.3) brightness(.72); }
-.mat.dead .life { opacity: .5; }
+.night .glow { text-shadow: 0 0 .09em color-mix(in srgb, currentColor 55%, transparent), 0 0 .25em color-mix(in srgb, currentColor 18%, transparent); }
+.bright .mat { --tint: var(--bg); color: var(--fg); background: linear-gradient(180deg, color-mix(in oklab, var(--bg), #fff 16%), var(--bg) 70%); }
+.mat.dead { filter: saturate(.2) brightness(.6); }
 
-.half {
-  position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2; border: 0; background: none; padding: 0 max(12px, 5cqw);
-  display: flex; align-items: center; touch-action: none; outline: none;
-}
-.half.minus { left: 0; justify-content: flex-start; }
-.half.plus { right: 0; justify-content: flex-end; }
-.half::after { content: ""; position: absolute; inset: 6px; border-radius: calc(var(--r) - 6px); background: currentColor; opacity: 0; transition: opacity .3s; pointer-events: none; }
-.half.pressed::after { opacity: .13; transition: none; }
-.half:focus-visible::after { opacity: .1; }
-.sign { display: flex; align-items: center; gap: .12em; font-size: clamp(18px, min(14cqh, 8cqw), 48px); font-weight: 500; font-variant-numeric: tabular-nums; padding-bottom: 4cqh; }
-.sign > span:first-child { opacity: .75; }
-.pend { font-weight: 650; }
+/* Pages slide inside each mat: left or right for commander damage, up or down for the player menu. */
+.pages { position: absolute; inset: 0; }
+.page { position: absolute; inset: 0; overflow: hidden; container-type: size; transition: transform .4s var(--ease); will-change: transform; }
+.page.off { visibility: hidden; }
 
-.foot { position: absolute; left: 0; right: 0; bottom: max(6px, 3.5cqh); z-index: 3; display: flex; justify-content: center; align-items: center; gap: 6px; padding: 0 14px; pointer-events: none; font-size: clamp(11px, 6cqh, 17px); }
-.who { pointer-events: auto; border: 0; display: flex; align-items: center; gap: .4em; font-weight: 600; line-height: 1; padding: .5em .75em; border-radius: 99px; background: color-mix(in srgb, currentColor 14%, transparent); max-width: 55%; min-width: 0; }
-.who .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.who .i { opacity: .7; }
-.badges { display: flex; gap: 4px; min-width: 0; overflow: hidden; }
-.chip { display: flex; align-items: center; gap: .25em; font-weight: 650; font-size: .88em; line-height: 1; padding: .42em .5em; border-radius: 99px; background: color-mix(in srgb, currentColor 12%, transparent); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.chip.hot { background: #000; color: #ff5a4f; }
-.dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px color-mix(in srgb, currentColor 55%, transparent); flex: none; }
+.view { position: absolute; inset: 0; transition: opacity .35s, filter .35s; }
+.dmgview { opacity: 0; filter: blur(10px); pointer-events: none; }
+.mat.dmg .lifeview { opacity: 0; filter: blur(10px); }
+.mat.dmg .dmgview { opacity: 1; filter: none; }
 
-/* Per-player counters panel, inside the mat so it faces its player. */
-.panel { position: absolute; inset: 0; z-index: 5; display: none; flex-direction: column; color: #fff; background: color-mix(in oklab, var(--bg) 22%, #101012); font-size: 14px; -webkit-user-select: none; }
-.mat.open .panel { display: flex; }
-.ph { display: flex; gap: 8px; align-items: center; padding: 8px 8px 6px; }
-.ph input { flex: 1; min-width: 0; font: 600 16px var(--sans); color: #fff; background: rgba(255,255,255,.1); border: 0; border-radius: 10px; padding: 8px 10px; -webkit-user-select: text; user-select: text; }
-.ph input:focus { outline: 2px solid var(--bg); }
-.done { border: 0; background: var(--bg); color: var(--fg); font-weight: 700; padding: 8px 14px; border-radius: 10px; }
-.pb { flex: 1; overflow: auto; padding: 0 8px 10px; touch-action: pan-y; overscroll-behavior: contain; }
-.pb h4 { margin: 10px 2px 6px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.55); }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 6px; }
-.tile { background: rgba(255,255,255,.08); border-radius: 12px; padding: 7px 6px 6px; min-width: 0; }
-.tl { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.8); padding: 0 3px 5px; min-width: 0; }
-.tl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ts { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-.tb { width: 36px; height: 32px; border: 0; border-radius: 9px; background: rgba(255,255,255,.12); font-size: 20px; line-height: 1; touch-action: manipulation; }
-.tb:active { background: rgba(255,255,255,.25); }
-.tv { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; flex: 1; }
-.tile.hot .tv { color: #ff5a4f; }
-.toggles { display: flex; flex-wrap: wrap; gap: 6px; }
-.tog { display: flex; align-items: center; gap: 6px; border: 0; background: rgba(255,255,255,.1); padding: 8px 11px; border-radius: 10px; font-weight: 600; font-size: 13px; }
-.tog[aria-pressed="true"] { background: #fff; color: #000; }
-.swatches { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px; }
-.sw { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
-.sw[aria-pressed="true"] { box-shadow: 0 0 0 2px #101012, 0 0 0 4px #fff; }
+.num { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: 600 min(66cqh, calc(92cqw / (var(--chars, 2) * .5 + .9)))/1 var(--cond); font-variant-numeric: tabular-nums; padding-bottom: 2cqh; }
+.sg { position: absolute; top: 50%; transform: translateY(-50%); display: flex; align-items: flex-start; gap: .06em; pointer-events: none; font: 500 min(15cqh, 9cqw)/1 var(--cond); }
+.sg.l { left: 5cqw; }
+.sg.r { right: 5cqw; flex-direction: row-reverse; }
+.sg > span:first-child { opacity: .8; }
+.sg sup { font-size: .62em; font-weight: 600; margin-top: -.32em; font-variant-numeric: tabular-nums; }
+.hl { position: absolute; top: 0; bottom: 0; width: 50%; background: #fff; opacity: 0; transition: opacity .4s; pointer-events: none; }
+.hl.l { left: 0; } .hl.r { right: 0; }
+.hl.on { opacity: .07; transition: none; }
+.bright .hl.on { opacity: .14; }
 
-.flash { position: absolute; inset: 0; z-index: 4; display: none; place-items: center; align-content: center; gap: 2cqh; background: color-mix(in oklab, var(--bg), #000 30%); text-align: center; }
+.badges { position: absolute; left: 0; right: 0; bottom: 4cqh; display: flex; justify-content: center; gap: 4px; padding: 0 12cqw; pointer-events: none; font: 600 clamp(11px, 6.5cqh, 18px)/1 var(--cond); }
+.chip { display: flex; align-items: center; gap: .25em; padding: .3em .5em; border-radius: 99px; background: color-mix(in srgb, currentColor 13%, transparent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chip.hot { background: #000; color: oklch(.7 .25 27); }
+.dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px color-mix(in srgb, currentColor 50%, transparent); flex: none; }
+
+.dwraps { position: absolute; inset: 0; display: flex; flex-direction: column; pointer-events: none; }
+.dwrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1cqh; min-height: 0; }
+.dnum { font: 600 min(52cqh, 36cqw)/.9 var(--cond); font-variant-numeric: tabular-nums; }
+.dlbl { font: 600 min(8cqh, 5.5cqw)/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.dwrap.hot .dnum, .dwrap.hot .dlbl { color: oklch(.72 .25 27); }
+.two .dnum { font-size: min(30cqh, 22cqw); }
+.two .dwrap + .dwrap { border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+
+/* Commander page: shown to the player whose damage everyone else is entering. */
+.cmdp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5cqh; background: oklch(.27 .09 322); color: #ece6ee; text-align: center; }
+.bright .cmdp { background: oklch(.22 .07 322); }
+.cmdp b { font: 600 min(22cqh, 15cqw)/.85 var(--cond); letter-spacing: .02em; text-transform: uppercase; }
+.cmdp small { font: 600 min(7.5cqh, 5cqw)/1 var(--cond); letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+.ret { border: 0; border-radius: 99px; background: var(--accent); color: #fff; font: 600 min(7.5cqh, 5cqw)/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; padding: .75em 1.6em; margin-top: 2cqh; }
+.chev { position: absolute; top: 0; bottom: 0; width: 9cqw; display: grid; place-items: center; border: 0; background: none; padding: 0; color: inherit; opacity: .45; font-size: min(12cqh, 7cqw); }
+.chev.l { left: 0; } .chev.r { right: 0; }
+.chev.t, .chev.b { top: auto; bottom: auto; left: 0; right: 0; width: auto; height: 9cqh; }
+.chev.t { top: 0; } .chev.b { bottom: 0; }
+.chev.t span, .chev.b span { transform: rotate(90deg); }
+
+/* Player menu page. */
+.menup { background: color-mix(in oklab, var(--bg) 18%, #131316); color: #ececf0; }
+.mhome, .msub { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 9cqh 5cqw; }
+.msub { display: none; }
+.mat.sub .mhome { display: none; }
+.mat.sub .msub { display: flex; }
+.mtitle { display: flex; align-items: center; justify-content: center; gap: .4em; margin-bottom: 3cqh; font: 600 min(9cqh, 6cqw)/1.1 var(--cond); letter-spacing: .06em; text-transform: uppercase; opacity: .75; white-space: nowrap; overflow: hidden; }
+.mtitle span { overflow: hidden; text-overflow: ellipsis; }
+.mtitle .back { border: 0; background: rgba(255,255,255,.1); border-radius: 99px; padding: .25em .7em; font: inherit; letter-spacing: inherit; }
+.mgrid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 2.5cqh; }
+.mb { min-width: 0; min-height: 0; border: 0; border-radius: min(5cqh, 16px); background: rgba(255,255,255,.07); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45em; padding: 0; font: 600 min(6.8cqh, 4.2cqw)/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; }
+.mb .i { font-size: min(15cqh, 8cqw); stroke-width: 1.8; }
+.mb:active { background: rgba(255,255,255,.16); }
+.mb[aria-pressed="true"] { background: #ececf0; color: #111; }
+.ctiles { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2.5cqh; }
+.tile { min-width: 0; min-height: 0; border-radius: min(5cqh, 16px); background: rgba(255,255,255,.07); display: flex; flex-direction: column; justify-content: center; padding: 1.5cqh 1.5cqw; gap: 1cqh; }
+.tl { display: flex; align-items: center; justify-content: center; gap: .35em; font: 600 min(6.2cqh, 4cqw)/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; opacity: .75; white-space: nowrap; overflow: hidden; }
+.ts { flex: 1; max-height: 22cqh; display: flex; align-items: stretch; gap: 1.5cqw; }
+.tb { flex: 1; border: 0; border-radius: min(3.5cqh, 12px); background: rgba(255,255,255,.1); font: 500 min(11cqh, 7cqw)/1 var(--cond); padding: 0; }
+.tb:active { background: rgba(255,255,255,.24); }
+.tv { flex: 1.1; display: grid; place-items: center; font: 600 min(15cqh, 9cqw)/1 var(--cond); font-variant-numeric: tabular-nums; }
+.tile.hot .tv { color: oklch(.72 .25 27); }
+.swatches { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1fr 1fr; gap: 2.5cqh; }
+.sw { border: 0; border-radius: min(4cqh, 14px); background: var(--c); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+.sw[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #fff; }
+.nameform { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3cqh; }
+.nameform input { font: 600 min(12cqh, 22px) var(--cond); letter-spacing: .02em; color: #fff; background: rgba(255,255,255,.1); border: 0; border-radius: 12px; padding: .5em .7em; width: 100%; -webkit-user-select: text; user-select: text; }
+.nameform input:focus { outline: 2px solid color-mix(in oklab, var(--bg) 70%, #fff); }
+
+.flash { position: absolute; inset: 0; z-index: 4; display: none; place-items: center; align-content: center; gap: 2cqh; background: color-mix(in oklab, var(--tint, #000), #000 25%); text-align: center; }
 .mat.flashing .flash { display: grid; animation: pop .35s cubic-bezier(.2,1.4,.4,1); }
-.flash b { font-size: min(42cqh, 34cqw); line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: .1em; }
-.flash small { font-size: clamp(12px, 8cqh, 22px); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .8; }
-@keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+.flash b { font: 700 min(48cqh, 36cqw)/1 var(--cond); font-variant-numeric: tabular-nums; display: flex; align-items: center; }
+.flash small { font: 600 clamp(12px, 9cqh, 26px)/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+@keyframes pop { from { transform: scale(.88); opacity: 0; } to { transform: none; opacity: 1; } }
 
-/* The hub: Spindown's menu button where the seats meet. */
-#hub { position: fixed; z-index: 20; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; border: 4px solid #000; background: #111; color: #fff; display: grid; place-items: center; font-size: 26px; box-shadow: 0 2px 10px rgba(0,0,0,.5); touch-action: manipulation; }
-#hub:active { transform: scale(.92); }
-#hub[hidden] { display: none; }
+/* The hub sits where the seats meet. */
+#hub { position: fixed; z-index: 20; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; border: 3px solid transparent; background: linear-gradient(#000, #000) padding-box, var(--rainbow) border-box; color: #e8e8ec; display: grid; place-items: center; font-size: 27px; box-shadow: 0 0 0 4px #000; transition: transform .3s var(--ease), opacity .3s; touch-action: manipulation; }
+#hub:active { transform: scale(.9); }
+#hub.away, body.cmdmode #hub { transform: scale(.15); opacity: 0; pointer-events: none; }
 
-#radial { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); display: none; }
+#radial { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,0); display: none; transition: background .3s; }
 #radial.show { display: block; }
-.ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
-.ri { position: absolute; left: 0; top: 0; width: 84px; margin: -36px 0 0 -42px; display: grid; justify-items: center; gap: 6px; border: 0; background: none; padding: 0; font-size: 13px; font-weight: 600; color: #fff; transform: translate(0, 0) scale(.4); opacity: 0; transition: transform .32s cubic-bezier(.2,1.3,.4,1), opacity .2s; transition-delay: calc(var(--n) * 25ms); }
-#radial.on .ri { transform: translate(var(--x), var(--y)) scale(1); opacity: 1; }
-.ri span { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: var(--t); color: var(--tf); box-shadow: 0 4px 16px rgba(0,0,0,.4); }
-.ri:active span { transform: scale(.92); }
-.rx { position: absolute; left: 0; top: 0; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; border: 0; background: #fff; color: #000; font-size: 24px; display: grid; place-items: center; }
+#radial.on { background: rgba(0,0,0,.45); }
+.disc { position: absolute; border-radius: 50%; border: 4px solid transparent; background: linear-gradient(#050506, #050506) padding-box, var(--rainbow) border-box; box-shadow: 0 20px 70px rgba(0,0,0,.7); transform: scale(.14); opacity: 0; transition: transform .42s cubic-bezier(.2,1.15,.35,1), opacity .2s; }
+#radial.on .disc { transform: none; opacity: 1; }
+.ri { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--a)); display: flex; flex-direction: column; align-items: center; gap: 6px; border: 0; background: none; padding: 6px; color: var(--t); font: 600 min(15px, 3.6vmin)/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.ri .i { font-size: min(44px, 10vmin); stroke-width: 1.8; }
+.ri:active { opacity: .6; }
+.rx { position: absolute; left: 50%; top: 50%; width: 22%; height: 22%; transform: translate(-50%, -50%); border-radius: 50%; border: 0; background: #2c2c30; color: #aaa; font-size: min(30px, 7vmin); display: grid; place-items: center; }
+
+#toast { position: fixed; inset: 0; margin: auto; height: fit-content; z-index: 25; width: min(320px, 80vw); background: rgba(20,20,24,.92); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; font-size: 14.5px; line-height: 1.45; text-align: center; box-shadow: 0 16px 50px rgba(0,0,0,.6); display: none; }
+#toast.on { display: block; animation: pop .3s var(--ease); }
+#toast b { display: block; font: 600 20px/1.1 var(--cond); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
 
 /* Sheets: upright cards for whoever is holding the device. */
-#scrim { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)); }
+#scrim { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)); touch-action: pan-y; }
 #scrim.on { display: flex; }
 .sheet { width: min(440px, 100%); max-height: 100%; overflow: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 22px; padding: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.6); animation: pop .3s cubic-bezier(.2,1.2,.4,1); overscroll-behavior: contain; }
 .sh { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.sh h2 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+.sh h2 { margin: 0; font: 600 26px/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; }
 .x { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--raise); color: var(--fade); font-size: 18px; display: grid; place-items: center; }
 .lbl { display: block; font-size: 13px; font-weight: 600; color: var(--fade); margin: 16px 0 8px; }
 .lbl:first-child { margin-top: 0; }
@@ -142,23 +188,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .row input[type="number"] { width: 90px; font: 600 16px var(--sans); color: var(--ink); background: #000; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; text-align: right; -webkit-user-select: text; user-select: text; }
 .switch { appearance: none; -webkit-appearance: none; flex: none; width: 50px; height: 30px; border-radius: 99px; background: var(--raise); position: relative; cursor: pointer; transition: background .2s; margin: 0; }
 .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
-.switch:checked { background: #34c759; }
+.switch:checked { background: oklch(.74 .22 148); }
 .switch:checked::after { transform: translateX(20px); }
 .btn { display: block; width: 100%; border: 0; border-radius: 13px; padding: 13px; font-weight: 650; font-size: 16px; background: var(--raise); margin-top: 10px; }
 .btn.primary { background: var(--accent); color: #fff; }
-.btn.danger { background: #ff453a; color: #fff; }
+.btn.danger { background: oklch(.63 .26 27); color: #fff; }
 .btn:disabled { opacity: .4; cursor: default; }
 .btns { display: flex; gap: 10px; }
 .btns .btn { flex: 1; }
 .note { color: var(--fade); font-size: 13.5px; line-height: 1.45; margin: 12px 0 0; }
 .note a { color: var(--ink); }
 .dice { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.dice button { border: 0; background: var(--raise); border-radius: 12px; padding: 14px 0; font-weight: 700; font-size: 16px; }
+.dice button { border: 0; background: var(--raise); border-radius: 12px; padding: 14px 0; font: 600 19px var(--cond); letter-spacing: .04em; }
 .dice button:active { background: var(--line); }
-.result { text-align: center; padding: 18px 0 6px; min-height: 120px; display: grid; align-content: center; gap: 4px; }
-.result b { font-size: 64px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.result { text-align: center; padding: 14px 0 4px; min-height: 116px; display: grid; align-content: center; gap: 4px; }
+.result b { font: 600 72px/1 var(--cond); font-variant-numeric: tabular-nums; }
 .result small { color: var(--fade); font-size: 13px; }
 .result.rolling b { opacity: .45; }
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.themes button { border: 2px solid transparent; background: #000; border-radius: 16px; padding: 10px; display: grid; gap: 8px; font-weight: 650; }
+.themes button[aria-pressed="true"] { border-color: #fff; }
+.pv { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; aspect-ratio: 1.3; }
+.pv i { border-radius: 7px; display: grid; place-items: center; font: 600 22px var(--cond); font-style: normal; }
 .hist { list-style: none; margin: 8px 0 0; padding: 0; }
 .hist li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
 .hist li:last-child { border-bottom: 0; }
@@ -166,7 +217,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hist .what { flex: 1; min-width: 0; }
 .hist time { color: var(--fade); font-size: 12px; font-variant-numeric: tabular-nums; }
 .hist .d { font-weight: 700; font-variant-numeric: tabular-nums; }
-.hist .neg { color: #ff6b61; } .hist .pos { color: #4cd964; }
+.hist .neg { color: oklch(.72 .23 27); } .hist .pos { color: oklch(.8 .23 148); }
 .stat { display: flex; justify-content: space-between; color: var(--fade); font-size: 13.5px; }
 .empty { color: var(--fade); text-align: center; padding: 24px 0 10px; font-size: 14px; }
 
@@ -175,10 +226,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 </style>
 </head>
-<body>
+<body class="night">
 <main id="field" aria-label="Players"></main>
 <button id="hub" aria-label="Game menu"></button>
-<div id="radial" role="dialog" aria-label="Game menu"><div class="ring"></div></div>
+<div id="radial" role="dialog" aria-label="Game menu"><div class="disc"></div></div>
+<div id="toast" role="status"></div>
 <div id="scrim"><div class="sheet" role="dialog" aria-modal="true"><div class="sh"><h2></h2><button class="x" aria-label="Close">✕</button></div><div class="sb"></div></div></div>
 
 <script>
@@ -187,14 +239,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- Constants ---------- */
 const KEY = 'spindown:v1';
 const PALETTE = [
-  ['Blue', '#2f7bff'], ['Green', '#30c85a'], ['Red', '#ff453a'], ['White', '#ececf0'],
-  ['Purple', '#9a5cf5'], ['Orange', '#ff9f0a'], ['Yellow', '#ffd60a'], ['Teal', '#2ec4c4'],
-  ['Pink', '#ff5fa2'], ['Indigo', '#5e5ce6'], ['Brown', '#a2845e'], ['Black', '#2a2a2e'],
+  ['Yellow', 'oklch(0.88 0.21 97)'], ['Magenta', 'oklch(0.64 0.3 345)'], ['Blue', 'oklch(0.6 0.26 262)'], ['Green', 'oklch(0.8 0.27 148)'],
+  ['Red', 'oklch(0.64 0.28 27)'], ['Orange', 'oklch(0.76 0.21 55)'], ['Purple', 'oklch(0.6 0.29 302)'], ['Teal', 'oklch(0.8 0.17 192)'],
+  ['Pink', 'oklch(0.76 0.21 0)'], ['Brown', 'oklch(0.6 0.11 60)'], ['White', 'oklch(0.96 0.01 270)'], ['Black', 'oklch(0.32 0.02 270)'],
 ];
-const DEFAULTS = { startLife: 40, cmdLife: true, partners: false, hold: 10, haptics: true, wake: true };
+// Saved games from earlier versions stored sRGB hex; move them to the matching OKLCH color.
+const LEGACY = {
+  '#2f7bff': 'Blue', '#3f7bff': 'Blue', '#30c85a': 'Green', '#2fbf7a': 'Green', '#ff453a': 'Red', '#ff4b3e': 'Red',
+  '#ececf0': 'White', '#9a5cf5': 'Purple', '#ff9f0a': 'Orange', '#ffd60a': 'Yellow', '#e3c21b': 'Yellow',
+  '#2ec4c4': 'Teal', '#ff5fa2': 'Pink', '#ff6fae': 'Pink', '#5e5ce6': 'Purple', '#a2845e': 'Brown',
+  '#2a2a2e': 'Black', '#3a3a40': 'Black', '#d0479f': 'Magenta',
+};
+const COLOR_RE = /^oklch\(\s*[\d.]+%?\s+[\d.]+\s+[\d.]+\s*\)$/i;
+function normColor(c, i) {
+  if (typeof c === 'string' && COLOR_RE.test(c)) return c;
+  const name = typeof c === 'string' && LEGACY[c.toLowerCase()];
+  return name ? PALETTE.find(([n]) => n === name)[1] : PALETTE[i % PALETTE.length][1];
+}
+const DEFAULTS = { startLife: 40, cmdLife: true, partners: false, hold: 10, haptics: true, wake: true, theme: 'night' };
 const COUNTERS = [
   { k: 'poison', label: 'Poison', icon: 'poison', step: 1, lethal: 10 },
-  { k: 'tax', label: 'Commander tax', icon: 'tax', step: 2 },
+  { k: 'tax', label: 'Cmdr tax', icon: 'tax', step: 2 },
   { k: 'energy', label: 'Energy', icon: 'energy', step: 1 },
   { k: 'exp', label: 'Experience', icon: 'exp', step: 1 },
 ];
@@ -204,21 +269,25 @@ const COMMIT_DELAY = 1300;
 
 const ICONS = {
   d20: '<path d="M12 2 20.7 7v10L12 22l-8.7-5V7z"/><path d="M12 6.5 17.5 16h-11zM12 6.5V2M12 6.5 3.3 7M12 6.5 20.7 7M6.5 16 3.3 7M6.5 16l-3.2 1M6.5 16 12 22M17.5 16l3.2-9M17.5 16l3.2 1M17.5 16 12 22"/>',
-  more: '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
+  die: '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r=".9"/><circle cx="15.5" cy="8.5" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="8.5" cy="15.5" r=".9"/><circle cx="15.5" cy="15.5" r=".9"/>',
   crown: '<path d="M3 19h18M4 16 3 7l5 4 4-6 4 6 5-4-1 9z"/>',
   initiative: '<path d="M5 21V9l7-6 7 6v12zM10 21v-5a2 2 0 0 1 4 0v5"/>',
   poison: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
-  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
   energy: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
   exp: '<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',
   tax: '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.9 2.1L9.5 15h5"/>',
   skull: '<path d="M12 3a8 8 0 0 0-8 8c0 2.8 1.3 4.6 3 5.7V20h10v-3.3c1.7-1.1 3-2.9 3-5.7a8 8 0 0 0-8-8z"/><circle cx="9" cy="11.5" r="1.6"/><circle cx="15" cy="11.5" r="1.6"/>',
-  players: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
-  restart: '<path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 1 0 1.8-8.3L4 10"/>',
-  history: '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',
-  options: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+  players: '<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2"/>',
+  restart: '<path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 1 0 1.8-8.3L4 10"/><path d="M12 8v4l2.5 2"/>',
+  history: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/>',
+  options: '<rect x="3" y="4" width="18" height="7" rx="3.5"/><circle cx="16.5" cy="7.5" r="1.8"/><rect x="3" y="13" width="18" height="7" rx="3.5"/><circle cx="7.5" cy="16.5" r="1.8"/>',
+  theme: '<path d="M12 3a9 9 0 0 0 0 18c1.3 0 2-.8 2-1.8 0-1.4-1.3-1.7-1.3-3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/>',
+  brush: '<path d="M14.5 4.5 19.5 9.5 11 18l-5-5z"/><path d="M6 13c-2 0-3 1.5-3 3.5 0 1.5-.5 2.5-1 3 3.5.5 6.5-.5 7-3.5"/>',
+  counters: '<path d="M5 12h4M7 10v4M15 12h4"/><rect x="2.5" y="5" width="19" height="14" rx="4"/>',
+  tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>',
   flip: '<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
-  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
 };
 const icon = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
@@ -232,15 +301,8 @@ const fmt = (n) => String(n).replace('-', '−');
 const signed = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
 const rand = (n) => (crypto.getRandomValues(new Uint32Array(1))[0] % n);
 
-function luminance(hex) {
-  const v = hex.replace('#', '').match(/../g).map((h) => {
-    const c = parseInt(h, 16) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
-}
-// Pick whichever of black or white reads better on the player's colour, as Spindown's themes do.
-const fg = (hex) => (luminance(hex) > 0.179 ? '#000' : '#fff');
+// Black or white text, whichever reads better: OKLCH lightness is perceptual, so a single cut-off works.
+const fg = (c) => { const m = /oklch\(\s*([\d.]+)/i.exec(c); return m && +m[1] > 0.62 ? '#000' : '#fff'; };
 
 function buzz(ms) {
   if (S.settings.haptics && navigator.vibrate) { try { navigator.vibrate(ms); } catch {} }
@@ -248,7 +310,9 @@ function buzz(ms) {
 
 /* ---------- State ---------- */
 let S = load() || freshState(4);
-const pend = {}; // pid -> { d, t }: life changes still accumulating, as in Spindown's Accumulator.
+const pend = {};   // pid -> { d, t }: life changes still accumulating, like Spindown's Accumulator.
+const recent = {}; // pid -> { d, t }: commander damage just dealt, shown beside the sign for a moment.
+let cmdFocus = null; // the player whose commander damage is being entered
 
 function freshState(n) {
   const s = { v: 1, settings: { ...DEFAULTS }, players: [], monarch: null, initiative: null, history: [], started: Date.now() };
@@ -265,7 +329,7 @@ function makePlayers(n, life, prev) {
     const color = o ? o.color : (PALETTE.find(([, c]) => !taken.has(c)) || PALETTE[i % PALETTE.length])[1];
     out.push({
       id: o ? o.id : uid(), name: o ? o.name : `Player ${i + 1}`, color, flip: o ? !!o.flip : false,
-      life, poison: 0, tax: 0, energy: 0, exp: 0, cmd: {},
+      life, poison: 0, tax: 0, energy: 0, exp: 0, cmd: {}, out: false,
     });
   }
   return out;
@@ -278,8 +342,9 @@ function load() {
     s.settings = { ...DEFAULTS, ...s.settings };
     s.history = Array.isArray(s.history) ? s.history : [];
     s.players.forEach((p, i) => {
-      p.id = p.id || uid(); p.name = String(p.name || `Player ${i + 1}`); p.color = /^#[0-9a-f]{6}$/i.test(p.color) ? p.color : PALETTE[i][1];
+      p.id = p.id || uid(); p.name = String(p.name || `Player ${i + 1}`); p.color = normColor(p.color, i);
       p.life = Number.isFinite(+p.life) ? +p.life : s.settings.startLife; p.cmd = p.cmd && typeof p.cmd === 'object' ? p.cmd : {};
+      p.out = !!p.out;
       COUNTERS.forEach((c) => { p[c.k] = Math.max(0, +p[c.k] || 0); });
     });
     return s;
@@ -291,7 +356,7 @@ function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 250)
 
 const P = (pid) => S.players.find((p) => p.id === pid);
 const shownLife = (p) => p.life + (pend[p.id] ? pend[p.id].d : 0);
-const isOut = (p) => shownLife(p) <= 0 || p.poison >= 10 || Object.values(p.cmd).some((v) => v >= CMD_LETHAL);
+const isOut = (p) => p.out || shownLife(p) <= 0 || p.poison >= 10 || Object.values(p.cmd).some((v) => v >= CMD_LETHAL);
 function srcInfo(key) {
   const [id, partner] = key.split('#');
   const p = P(id);
@@ -303,8 +368,7 @@ function record(e) {
   e.t = Date.now();
   const h = S.history;
   const last = h[h.length - 1];
-  // Merge rapid taps on the same counter into one entry, so undo and the log stay readable.
-  if (last && e.k !== 'life' && !(e.k in TOKENS) && last.k === e.k && last.pid === e.pid && last.src === e.src && e.t - last.t < 4000) {
+  if (last && (e.k === 'cmd' || COUNTERS.some((c) => c.k === e.k)) && last.k === e.k && last.pid === e.pid && last.src === e.src && e.t - last.t < 4000) {
     last.d += e.d; last.ld = (last.ld || 0) + (e.ld || 0); last.t = e.t;
     if (!last.d) h.pop();
   } else {
@@ -335,25 +399,28 @@ function dropPending() { for (const k in pend) { clearTimeout(pend[k].t); delete
 
 function adjustCounter(pid, k, d, src) {
   const p = P(pid);
-  if (!p) return;
+  if (!p) return 0;
+  let a;
   if (k === 'cmd') {
     const cur = p.cmd[src] || 0;
-    const a = Math.max(0, cur + d) - cur;
-    if (!a) return;
+    a = Math.max(0, cur + d) - cur;
+    if (!a) return 0;
     if (cur + a) p.cmd[src] = cur + a; else delete p.cmd[src];
     let ld = 0;
     if (S.settings.cmdLife) { p.life -= a; ld = -a; }
     record({ k, pid, src, d: a, ld });
+    updateAll();
   } else {
     const cur = p[k] || 0;
-    const a = Math.max(0, cur + d) - cur;
-    if (!a) return;
+    a = Math.max(0, cur + d) - cur;
+    if (!a) return 0;
     p[k] = cur + a;
     record({ k, pid, d: a });
+    update(pid);
   }
   buzz(6);
-  update(pid);
   saveSoon();
+  return a;
 }
 
 function toggleToken(k, pid) {
@@ -362,6 +429,14 @@ function toggleToken(k, pid) {
   S[k] = to;
   record({ k, from, to });
   updateAll();
+  saveSoon();
+}
+
+function toggleOut(pid) {
+  const p = P(pid);
+  record({ k: 'out', pid, from: p.out, to: !p.out });
+  p.out = !p.out;
+  update(pid);
   saveSoon();
 }
 
@@ -378,6 +453,7 @@ function undo() {
       p.life -= e.ld || 0;
     }
   } else if (e.k in TOKENS) { S[e.k] = e.from; }
+  else if (e.k === 'out') { if (p) p.out = e.from; }
   else if (p) { p[e.k] = Math.max(0, (p[e.k] || 0) - e.d); }
   updateAll();
   save();
@@ -415,6 +491,16 @@ const LAYOUTS = {
 };
 const AREAS = 'abcdef';
 
+// Convert a screen-space movement into the mat's own (rotated) coordinates.
+function toLocal(rot, dx, dy) {
+  switch (rot) {
+    case 90: return [dy, -dx];
+    case 180: return [-dx, -dy];
+    case 270: return [-dy, dx];
+    default: return [dx, dy];
+  }
+}
+
 /* ---------- Rendering ---------- */
 const field = $('#field');
 const hub = $('#hub');
@@ -423,30 +509,69 @@ let els = {};
 let orientation = null;
 
 function build() {
+  cmdFocus = null;
+  document.body.classList.remove('cmdmode');
+  document.body.className = S.settings.theme === 'bright' ? 'bright' : 'night';
   field.innerHTML = '';
   els = {};
   S.players.forEach((p) => {
     const cell = document.createElement('section');
     cell.className = 'cell';
-    cell.innerHTML = `<div class="mat">
-      <div class="life"></div>
-      <button class="half minus"><span class="sign"><span>−</span><span class="pend"></span></span></button>
-      <button class="half plus"><span class="sign"><span>+</span><span class="pend"></span></span></button>
-      <div class="foot"><button class="who"><span class="nm"></span>${icon('more')}</button><div class="badges"></div></div>
-      <div class="panel"></div>
-      <div class="flash"></div>
-    </div>`;
+    cell.innerHTML = `<div class="mat"><div class="pages">
+      <div class="page cmdp off">
+        <b>Commander</b><small>Damage you’ve received</small>
+        <button class="ret">Return to game</button>
+        <button class="chev l" aria-label="Back to life total">‹</button><button class="chev r" aria-label="Back to life total">›</button>
+      </div>
+      <div class="page main">
+        <div class="view lifeview">
+          <div class="hl l"></div><div class="hl r"></div>
+          <span class="sg l glow"><span>−</span><sup class="pm"></sup></span>
+          <span class="sg r glow"><span>+</span><sup class="pp"></sup></span>
+          <b class="num glow"></b>
+          <div class="badges"></div>
+          <button class="sr" data-sr="-1"></button><button class="sr" data-sr="1"></button>
+        </div>
+        <div class="view dmgview">
+          <div class="hl l"></div><div class="hl r"></div>
+          <span class="sg l glow"><span>−</span><sup class="dm"></sup></span>
+          <span class="sg r glow"><span>+</span><sup class="dp"></sup></span>
+          <div class="dwraps"></div>
+        </div>
+      </div>
+      <div class="page menup off">
+        <div class="mhome">
+          <div class="mtitle"><span class="mname"></span></div>
+          <div class="mgrid">
+            <button class="mb" data-act="counters">${icon('counters')}Counters</button>
+            <button class="mb" data-act="colors">${icon('brush')}Background</button>
+            <button class="mb" data-act="name">${icon('tag')}Name</button>
+            <button class="mb" data-act="kill">${icon('skull')}<span>Kill</span></button>
+            <button class="mb" data-act="monarch">${icon('crown')}Monarch</button>
+            <button class="mb" data-act="initiative">${icon('initiative')}Initiative</button>
+            <button class="mb" data-act="flip">${icon('flip')}Turn 180°</button>
+            <button class="mb" data-act="done">${icon('back')}Game</button>
+          </div>
+        </div>
+        <div class="msub"></div>
+        <button class="chev t" aria-label="Back to life total"><span>‹</span></button><button class="chev b" aria-label="Back to life total"><span>›</span></button>
+      </div>
+    </div><div class="flash"></div></div>`;
     field.append(cell);
     const e = {
-      cell, mat: $('.mat', cell), life: $('.life', cell), minus: $('.minus', cell), plus: $('.plus', cell),
-      pm: $('.minus .pend', cell), pp: $('.plus .pend', cell), nm: $('.nm', cell), who: $('.who', cell),
-      badges: $('.badges', cell), panel: $('.panel', cell), flash: $('.flash', cell),
+      cell, mat: $('.mat', cell), pg: { cmd: $('.cmdp', cell), main: $('.main', cell), menu: $('.menup', cell) }, page: 'main', dragging: false, offT: 0, rot: 0, g: null, suppress: false,
+      num: $('.num', cell), pm: $('.pm', cell), pp: $('.pp', cell), badges: $('.badges', cell),
+      dm: $('.dm', cell), dp: $('.dp', cell), dwraps: $('.dwraps', cell), dmgview: $('.dmgview', cell),
+      hls: $$('.hl', cell), srs: $$('.sr', cell),
+      mname: $('.mname', cell), msub: $('.msub', cell), killLabel: $('[data-act="kill"] span', cell),
+      flash: $('.flash', cell),
     };
     els[p.id] = e;
-    bindLife(e.minus, p.id, -1);
-    bindLife(e.plus, p.id, 1);
-    e.who.addEventListener('click', () => openPanel(p.id));
-    e.flash.addEventListener('click', () => hideFlash(p.id));
+    bindMat(p.id);
+    $('.ret', cell).addEventListener('click', () => goPage(p.id, 'main'));
+    $$('.chev', cell).forEach((b) => b.addEventListener('click', () => goPage(p.id, 'main', b.matches('.l, .t') ? 1 : -1)));
+    e.srs.forEach((b) => b.addEventListener('click', () => act(p.id, +b.dataset.sr, 1, 0)));
+    $$('.mb', cell).forEach((b) => b.addEventListener('click', () => menuAction(p.id, b.dataset.act)));
   });
   orientation = null;
   layout();
@@ -463,20 +588,18 @@ function layout() {
   S.players.forEach((p, i) => {
     const e = els[p.id];
     if (!e) return;
-    const rot = (L.s[i] + (p.flip ? 180 : 0)) % 360;
+    e.rot = (L.s[i] + (p.flip ? 180 : 0)) % 360;
     e.cell.style.gridArea = AREAS[i];
-    e.cell.className = `cell r${rot}`;
+    e.cell.className = `cell r${e.rot}`;
   });
   placeHub();
 }
 
+let hubPos = { x: 0, y: 0 };
 function placeHub() {
-  const r = field.getBoundingClientRect();
-  const cs = getComputedStyle(field);
-  const left = r.left + parseFloat(cs.paddingLeft), right = r.right - parseFloat(cs.paddingRight);
-  const top = r.top + parseFloat(cs.paddingTop), bottom = r.bottom - parseFloat(cs.paddingBottom);
-  let x = (left + right) / 2, y = (top + bottom) / 2;
-  if (S.players.length === 1) { x = right - 38; y = top + 38; } // keep the life total clear
+  let x = innerWidth / 2, y = innerHeight / 2;
+  if (S.players.length === 1) { x = innerWidth - 44; y = 44; } // keep the life total clear
+  hubPos = { x, y };
   hub.style.left = `${x}px`;
   hub.style.top = `${y}px`;
 }
@@ -488,20 +611,39 @@ function update(pid) {
   if (!p || !e) return;
   const q = pend[pid] ? pend[pid].d : 0;
   const txt = fmt(p.life + q);
-  e.life.textContent = txt;
-  e.life.style.setProperty('--chars', txt.length);
+  e.num.textContent = txt;
+  e.num.style.setProperty('--chars', txt.length);
   e.pm.textContent = q < 0 ? -q : '';
   e.pp.textContent = q > 0 ? q : '';
   e.mat.style.setProperty('--bg', p.color);
   e.mat.style.setProperty('--fg', fg(p.color));
-  e.nm.textContent = p.name;
-  e.minus.setAttribute('aria-label', `${p.name}: lose life (life ${txt})`);
-  e.plus.setAttribute('aria-label', `${p.name}: gain life (life ${txt})`);
-  e.who.setAttribute('aria-label', `${p.name}: counters and settings`);
+  e.srs[0].textContent = `${p.name}: lose 1 life (life ${txt})`;
+  e.srs[1].textContent = `${p.name}: gain 1 life (life ${txt})`;
   const out = isOut(p);
   e.mat.classList.toggle('dead', out);
   e.badges.innerHTML = badges(p, out);
-  if (e.mat.classList.contains('open')) refreshPanel(pid);
+
+  // Commander damage mode: this mat shows the damage it has dealt to the focused player.
+  const dmg = !!cmdFocus && cmdFocus !== pid && !!P(cmdFocus);
+  e.mat.classList.toggle('dmg', dmg);
+  if (dmg) {
+    const v = P(cmdFocus).cmd;
+    const keys = S.settings.partners ? [[pid, 'Damage'], [`${pid}#2`, 'Partner']] : [[pid, 'Damage']];
+    e.dmgview.classList.toggle('two', keys.length > 1);
+    e.dwraps.innerHTML = keys.map(([k, label]) => `<div class="dwrap${(v[k] || 0) >= CMD_LETHAL ? ' hot' : ''}"><b class="dnum glow">${v[k] || 0}</b><span class="dlbl">${label}</span></div>`).join('');
+    const r = recent[pid] ? recent[pid].d : 0;
+    e.dm.textContent = r < 0 ? -r : '';
+    e.dp.textContent = r > 0 ? r : '';
+  }
+
+  // Menu page
+  e.mname.textContent = p.name;
+  e.killLabel.textContent = p.out ? 'Revive' : 'Kill';
+  $('[data-act="kill"]', e.mat).setAttribute('aria-pressed', p.out);
+  $('[data-act="monarch"]', e.mat).setAttribute('aria-pressed', S.monarch === pid);
+  $('[data-act="initiative"]', e.mat).setAttribute('aria-pressed', S.initiative === pid);
+  $('[data-act="flip"]', e.mat).setAttribute('aria-pressed', !!p.flip);
+  if (e.mat.classList.contains('sub')) refreshSub(pid);
 }
 
 function badges(p, out) {
@@ -520,132 +662,252 @@ function badges(p, out) {
   return h;
 }
 
-/* ---------- Input ---------- */
-// Tap for 1; hold to step by 10 (or 5) and keep going, like holding a button in Spindown.
-function bindLife(btn, pid, sign) {
-  let timer = null, held = false, id = null;
-  btn.addEventListener('pointerdown', (ev) => {
-    if (ev.button > 0 || id !== null) return;
+/* ---------- Gestures ---------- */
+// One handler per mat: tap a side for ±1, hold to keep going; slide left/right for commander damage, up/down for the menu.
+function act(pid, sign, n, row) {
+  if (cmdFocus && cmdFocus !== pid) {
+    const key = S.settings.partners && row === 1 ? `${pid}#2` : pid;
+    const a = adjustCounter(cmdFocus, 'cmd', sign * n, key);
+    if (a) {
+      const r = recent[pid] || (recent[pid] = { d: 0, t: 0 });
+      r.d += a;
+      clearTimeout(r.t);
+      r.t = setTimeout(() => { delete recent[pid]; update(pid); }, COMMIT_DELAY);
+      update(pid);
+    }
+  } else {
+    adjustLife(pid, sign * n);
+  }
+}
+
+let repeatStop = null;
+function cancelRepeat() { if (repeatStop) { repeatStop(); repeatStop = null; } }
+
+function bindMat(pid) {
+  const e = els[pid], m = e.mat;
+  const unlight = () => e.hls.forEach((h) => h.classList.remove('on'));
+
+  m.addEventListener('pointerdown', (ev) => {
+    if (ev.button > 0 || e.g) return;
+    if (m.classList.contains('flashing')) { ev.preventDefault(); hideFlash(pid); return; }
+    const r = m.getBoundingClientRect();
+    const [lx, ly] = toLocal(e.rot, ev.clientX - (r.left + r.width / 2), ev.clientY - (r.top + r.height / 2));
+    const tap = e.page === 'main';
+    const G = e.g = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, t: performance.now(), mode: 'pending', tap, sign: lx < 0 ? -1 : 1, row: ly < 0 ? 0 : 1, held: false, timer: 0, dx: 0 };
+    if (!tap) return; // buttons on the other pages handle their own taps
     ev.preventDefault();
-    id = ev.pointerId; held = false;
-    try { btn.setPointerCapture(id); } catch {}
-    btn.classList.add('pressed');
-    timer = setTimeout(function step() {
-      held = true;
-      adjustLife(pid, sign * S.settings.hold);
-      buzz(18);
-      timer = setTimeout(step, 600);
+    try { m.setPointerCapture(G.id); } catch {}
+    const view = m.classList.contains('dmg') ? 2 : 0;
+    e.hls[view + (G.sign < 0 ? 0 : 1)].classList.add('on');
+    G.timer = setTimeout(function step() {
+      G.held = true;
+      const dmg = m.classList.contains('dmg');
+      act(pid, G.sign, dmg ? 1 : S.settings.hold, G.row);
+      buzz(dmg ? 5 : 18);
+      G.timer = setTimeout(step, dmg ? 140 : 600);
     }, 450);
   });
-  const end = (apply) => (ev) => {
-    if (ev.pointerId !== id) return;
-    clearTimeout(timer); id = null;
-    btn.classList.remove('pressed');
-    if (apply && !held) { adjustLife(pid, sign); buzz(8); }
+
+  m.addEventListener('pointermove', (ev) => {
+    const G = e.g;
+    if (!G || ev.pointerId !== G.id) return;
+    const [dx, dy] = toLocal(e.rot, ev.clientX - G.x, ev.clientY - G.y);
+    if (G.mode === 'pending' && !G.held) {
+      const ax = Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx) * 1.2 ? 'y' : null;
+      if (ax) {
+        G.mode = 'drag';
+        G.axis = ax;
+        G.target = targetFor(e.page, ax);
+        clearTimeout(G.timer);
+        unlight();
+        cancelRepeat();
+        e.suppress = true;
+        e.dragging = true;
+        clearTimeout(e.offT);
+        try { m.setPointerCapture(G.id); } catch {}
+        if (G.target) e.pg[G.target].classList.remove('off');
+      }
+    }
+    if (G.mode === 'drag') {
+      const d = G.d = G.axis === 'x' ? dx : dy;
+      const L = G.axis === 'x' ? m.offsetWidth : m.offsetHeight;
+      if (G.target) {
+        place(e, e.page, G.axis, d, false);
+        place(e, G.target, G.axis, d - (d < 0 ? -1 : 1) * L, false);
+      } else {
+        place(e, e.page, G.axis, d * 0.2, false); // nothing that way: resist
+      }
+    }
+  });
+
+  const end = (cancel) => (ev) => {
+    const G = e.g;
+    if (!G || ev.pointerId !== G.id) return;
+    e.g = null;
+    clearTimeout(G.timer);
+    unlight();
+    if (G.mode === 'drag') {
+      const L = G.axis === 'x' ? m.offsetWidth : m.offsetHeight;
+      const d = G.d || 0, v = d / Math.max(1, performance.now() - G.t);
+      const sign = d < 0 ? -1 : 1;
+      if (G.target && !cancel && (Math.abs(d) > L * 0.2 || (Math.abs(v) > 0.35 && Math.abs(d) > 24))) {
+        goPage(pid, G.target, sign);
+      } else {
+        place(e, e.page, G.axis, 0, true);
+        if (G.target) place(e, G.target, G.axis, -sign * L, true);
+        hideOffPages(pid, 420);
+      }
+      e.dragging = false;
+      setTimeout(() => { e.suppress = false; }, 0);
+      return;
+    }
+    if (!cancel && G.mode === 'pending' && G.tap && !G.held) { act(pid, G.sign, 1, G.row); buzz(8); }
   };
-  btn.addEventListener('pointerup', end(true));
-  btn.addEventListener('pointercancel', end(false));
-  btn.addEventListener('lostpointercapture', end(false));
-  btn.addEventListener('click', (ev) => { if (ev.detail === 0) adjustLife(pid, sign); }); // keyboard
-  btn.addEventListener('contextmenu', (ev) => ev.preventDefault());
+  m.addEventListener('pointerup', end(false));
+  m.addEventListener('pointercancel', end(true));
+  m.addEventListener('pointerleave', (ev) => { if (e.g && e.g.mode !== 'drag' && !m.hasPointerCapture(ev.pointerId)) end(true)(ev); });
+  m.addEventListener('click', (ev) => { if (e.suppress) { ev.stopPropagation(); ev.preventDefault(); e.suppress = false; } }, true);
+  m.addEventListener('contextmenu', (ev) => ev.preventDefault());
 }
 
-// Counter buttons: act on release (so a scroll that starts on a button does nothing), repeat while held.
+// Which page a slide along an axis leads to from the current one.
+function targetFor(page, axis) {
+  if (page === 'main') return axis === 'x' ? (S.players.length > 1 ? 'cmd' : null) : 'menu';
+  if (page === 'cmd') return axis === 'x' ? 'main' : null;
+  return axis === 'y' ? 'main' : null;
+}
+
+function place(e, n, axis, off, animate) {
+  const el = e.pg[n];
+  el.style.transition = animate ? '' : 'none';
+  el.style.transform = off ? `translate${axis === 'x' ? 'X' : 'Y'}(${off}px)` : '';
+}
+
+function hideOffPages(pid, ms) {
+  const e = els[pid];
+  clearTimeout(e.offT);
+  e.offT = setTimeout(() => {
+    for (const k in e.pg) {
+      if (k === e.page) continue;
+      e.pg[k].classList.add('off');
+      e.pg[k].style.transition = 'none';
+      e.pg[k].style.transform = '';
+    }
+    if (e.page !== 'menu') closeSub(pid);
+  }, ms);
+}
+
+// Slide from the current page to page n. sign is the direction the content moves: -1 left/up, 1 right/down.
+function setPage(pid, n, sign = -1) {
+  const e = els[pid];
+  if (!e) return;
+  const from = e.page;
+  if (from === n) return;
+  const axis = n === 'cmd' || from === 'cmd' ? 'x' : 'y';
+  const L = axis === 'x' ? e.mat.offsetWidth : e.mat.offsetHeight;
+  e.pg[n].classList.remove('off');
+  if (!e.dragging) { place(e, n, axis, -sign * L, false); void e.pg[n].offsetWidth; }
+  place(e, from, axis, sign * L, true);
+  place(e, n, axis, 0, true);
+  e.page = n;
+  hideOffPages(pid, 420);
+}
+
+function goPage(pid, n, sign = -1) {
+  if (n === 'cmd' && S.players.length < 2) return;
+  setPage(pid, n, sign);
+  if (n === 'cmd') setCmdFocus(pid);
+  else if (cmdFocus === pid) setCmdFocus(null);
+  if (n !== 'main') closeRadial();
+}
+
+function setCmdFocus(pid) {
+  const prev = cmdFocus;
+  cmdFocus = pid;
+  if (prev && prev !== pid && els[prev] && els[prev].page === 'cmd') setPage(prev, 'main', 1);
+  if (pid) S.players.forEach((p) => { if (p.id !== pid && els[p.id].page !== 'main') setPage(p.id, 'main', 1); });
+  document.body.classList.toggle('cmdmode', !!pid);
+  updateAll();
+}
+
+/* ---------- Player menu ---------- */
+function menuAction(pid, a) {
+  const p = P(pid);
+  if (!p) return;
+  if (a === 'counters' || a === 'colors' || a === 'name') openSub(pid, a);
+  else if (a === 'kill') toggleOut(pid);
+  else if (a in TOKENS) toggleToken(a, pid);
+  else if (a === 'flip') { p.flip = !p.flip; layout(); update(pid); save(); }
+  else if (a === 'done') goPage(pid, 'main', 1);
+}
+
+function openSub(pid, kind) {
+  const p = P(pid), e = els[pid];
+  const head = (t) => `<div class="mtitle"><button class="back">‹ Back</button><span>${t}</span></div>`;
+  e.msub.dataset.kind = kind;
+  if (kind === 'counters') {
+    e.msub.innerHTML = head('Counters') + `<div class="ctiles">${COUNTERS.map((c) => `
+      <div class="tile" data-k="${c.k}"><div class="tl">${icon(c.icon)}${c.label}</div>
+      <div class="ts"><button class="tb" data-d="-1" aria-label="${c.label} down">−</button><b class="tv">0</b><button class="tb" data-d="1" aria-label="${c.label} up">+</button></div></div>`).join('')}</div>`;
+    $$('.tile', e.msub).forEach((t) => {
+      const c = COUNTERS.find((x) => x.k === t.dataset.k);
+      $$('.tb', t).forEach((b) => bindRepeat(b, () => adjustCounter(pid, c.k, +b.dataset.d * c.step)));
+    });
+  } else if (kind === 'colors') {
+    e.msub.innerHTML = head('Background') + `<div class="swatches">${PALETTE.map(([n, c]) => `<button class="sw" style="--c:${c}" data-c="${c}" aria-label="${n}"></button>`).join('')}</div>`;
+    $$('.sw', e.msub).forEach((b) => b.addEventListener('click', () => { p.color = b.dataset.c; updateAll(); save(); }));
+  } else if (kind === 'name') {
+    e.msub.innerHTML = head('Name') + `<div class="nameform"><input maxlength="20" aria-label="Player name" autocomplete="off" spellcheck="false" enterkeyhint="done"></div>`;
+    const input = $('input', e.msub);
+    input.value = p.name;
+    input.addEventListener('input', () => { p.name = input.value; e.mname.textContent = p.name; saveSoon(); });
+    input.addEventListener('change', () => { p.name = input.value.trim() || `Player ${S.players.indexOf(p) + 1}`; input.value = p.name; updateAll(); save(); });
+    input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') input.blur(); });
+    setTimeout(() => input.focus(), 50);
+  }
+  $('.back', e.msub).addEventListener('click', () => closeSub(pid));
+  e.mat.classList.add('sub');
+  refreshSub(pid);
+}
+
+function refreshSub(pid) {
+  const p = P(pid), e = els[pid];
+  const kind = e.msub.dataset.kind;
+  if (kind === 'counters') {
+    $$('.tile', e.msub).forEach((t) => {
+      const c = COUNTERS.find((x) => x.k === t.dataset.k);
+      $('.tv', t).textContent = p[c.k];
+      t.classList.toggle('hot', !!c.lethal && p[c.k] >= c.lethal);
+    });
+  } else if (kind === 'colors') {
+    $$('.sw', e.msub).forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === p.color));
+  }
+}
+
+function closeSub(pid) {
+  const e = els[pid];
+  if (!e || !e.mat.classList.contains('sub')) return;
+  const input = $('input', e.msub);
+  if (input && document.activeElement === input) input.blur();
+  e.mat.classList.remove('sub');
+  e.msub.innerHTML = '';
+  delete e.msub.dataset.kind;
+}
+
+// Counter buttons act on release and repeat while held.
 function bindRepeat(btn, fn) {
-  let timer = null, held = false, id = null;
+  let timer = 0, held = false, id = null;
+  const stop = () => { clearTimeout(timer); id = null; };
   btn.addEventListener('pointerdown', (ev) => {
     if (ev.button > 0 || id !== null) return;
     id = ev.pointerId; held = false;
+    repeatStop = stop;
     timer = setTimeout(function step() { held = true; fn(); timer = setTimeout(step, 110); }, 450);
   });
-  const end = (apply) => (ev) => {
-    if (ev.pointerId !== id) return;
-    clearTimeout(timer); id = null;
-    if (apply && !held) fn();
-  };
-  btn.addEventListener('pointerup', end(true));
-  btn.addEventListener('pointercancel', end(false));
-  btn.addEventListener('pointerleave', end(false));
+  btn.addEventListener('pointerup', (ev) => { if (ev.pointerId !== id) return; stop(); if (!held) fn(); });
+  btn.addEventListener('pointercancel', stop);
+  btn.addEventListener('pointerleave', stop);
   btn.addEventListener('click', (ev) => { if (ev.detail === 0) fn(); });
-  btn.addEventListener('contextmenu', (ev) => ev.preventDefault());
-}
-
-/* ---------- Player panel ---------- */
-function opponents(pid) {
-  const list = [];
-  for (const o of S.players) {
-    if (o.id === pid) continue;
-    list.push({ key: o.id, name: o.name, color: o.color });
-    if (S.settings.partners) list.push({ key: `${o.id}#2`, name: `${o.name} (partner)`, color: o.color });
-  }
-  return list;
-}
-
-function tile(k, src, label, lead) {
-  return `<div class="tile" data-k="${k}"${src ? ` data-src="${esc(src)}"` : ''}>
-    <div class="tl">${lead}<span>${esc(label)}</span></div>
-    <div class="ts"><button class="tb" data-d="-1" aria-label="${esc(label)} down">−</button><b class="tv">0</b><button class="tb" data-d="1" aria-label="${esc(label)} up">+</button></div>
-  </div>`;
-}
-
-function openPanel(pid) {
-  closePanels();
-  const p = P(pid), e = els[pid];
-  if (!p || !e) return;
-  const opps = opponents(pid);
-  e.panel.innerHTML = `
-    <div class="ph"><input class="nmi" maxlength="20" aria-label="Player name" autocomplete="off" spellcheck="false"><button class="done">Done</button></div>
-    <div class="pb">
-      ${opps.length ? `<h4>Commander damage taken</h4><div class="tiles">${opps.map((o) => tile('cmd', o.key, o.name, `<i class="dot" style="--c:${o.color}"></i>`)).join('')}</div>` : ''}
-      <h4>Counters</h4><div class="tiles">${COUNTERS.map((c) => tile(c.k, null, c.label, icon(c.icon))).join('')}</div>
-      <h4>Table</h4><div class="toggles">
-        <button class="tog" data-tok="monarch">${icon('crown')}Monarch</button>
-        <button class="tog" data-tok="initiative">${icon('initiative')}Initiative</button>
-        <button class="tog" data-flip>${icon('flip')}Turn 180°</button>
-      </div>
-      <h4>Color</h4><div class="swatches">${PALETTE.map(([n, c]) => `<button class="sw" style="--c:${c}" data-c="${c}" aria-label="${n}"></button>`).join('')}</div>
-    </div>`;
-  const input = $('.nmi', e.panel);
-  input.value = p.name;
-  input.addEventListener('input', () => { p.name = input.value; e.nm.textContent = p.name; saveSoon(); });
-  input.addEventListener('change', () => { p.name = input.value.trim() || `Player ${S.players.indexOf(p) + 1}`; input.value = p.name; updateAll(); save(); });
-  input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') input.blur(); });
-  $('.done', e.panel).addEventListener('click', closePanels);
-  $$('.tile', e.panel).forEach((t) => {
-    const k = t.dataset.k, src = t.dataset.src;
-    const step = k === 'cmd' ? 1 : COUNTERS.find((c) => c.k === k).step;
-    $$('.tb', t).forEach((b) => bindRepeat(b, () => adjustCounter(pid, k, +b.dataset.d * step, src)));
-  });
-  $$('[data-tok]', e.panel).forEach((b) => b.addEventListener('click', () => toggleToken(b.dataset.tok, pid)));
-  $('[data-flip]', e.panel).addEventListener('click', () => { p.flip = !p.flip; layout(); save(); });
-  $$('.sw', e.panel).forEach((b) => b.addEventListener('click', () => { p.color = b.dataset.c; updateAll(); save(); }));
-  e.mat.classList.add('open');
-  refreshPanel(pid);
-}
-
-function refreshPanel(pid) {
-  const p = P(pid), e = els[pid];
-  $$('.tile', e.panel).forEach((t) => {
-    const k = t.dataset.k;
-    const v = k === 'cmd' ? (p.cmd[t.dataset.src] || 0) : p[k];
-    const lethal = k === 'cmd' ? CMD_LETHAL : (COUNTERS.find((c) => c.k === k).lethal || Infinity);
-    $('.tv', t).textContent = v;
-    t.classList.toggle('hot', v >= lethal);
-  });
-  $$('[data-tok]', e.panel).forEach((b) => b.setAttribute('aria-pressed', S[b.dataset.tok] === pid));
-  $('[data-flip]', e.panel).setAttribute('aria-pressed', !!p.flip);
-  $$('.sw', e.panel).forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === p.color));
-}
-
-function closePanels() {
-  for (const pid in els) {
-    const e = els[pid];
-    if (!e.mat.classList.contains('open')) continue;
-    const input = $('.nmi', e.panel);
-    if (input && document.activeElement === input) input.blur();
-    e.mat.classList.remove('open');
-    e.panel.innerHTML = '';
-  }
 }
 
 /* ---------- Flashes (per-player results) ---------- */
@@ -653,7 +915,7 @@ const flashTimers = {};
 function showFlash(pid, big, small, ms) {
   const e = els[pid];
   if (!e) return;
-  e.flash.innerHTML = `<b>${big}</b><small>${small}</small>`;
+  e.flash.innerHTML = `<b class="glow">${big}</b><small>${small}</small>`;
   e.mat.classList.remove('flashing');
   void e.mat.offsetWidth;
   e.mat.classList.add('flashing');
@@ -667,31 +929,38 @@ function hideFlash(pid) {
 
 /* ---------- Radial menu ---------- */
 const MENU = [
-  { id: 'dice', label: 'Dice', icon: 'd20', tint: '#ffd60a', run: openDice },
-  { id: 'players', label: 'Players', icon: 'players', tint: '#2f7bff', run: openPlayers },
-  { id: 'restart', label: 'Restart', icon: 'restart', tint: '#ff453a', run: openRestart },
-  { id: 'first', label: 'Who’s first', icon: 'crown', tint: '#bf5af2', run: pickFirst },
-  { id: 'history', label: 'History', icon: 'history', tint: '#30c85a', run: openHistory },
-  { id: 'options', label: 'Options', icon: 'options', tint: '#8e8e93', run: openOptions },
+  { id: 'dice', label: 'High roll', icon: 'die', tint: 'oklch(.94 .04 90)', run: openDice },
+  { id: 'players', label: 'Players', icon: 'players', tint: 'oklch(.78 .15 250)', run: openPlayers },
+  { id: 'restart', label: 'Restart', icon: 'restart', tint: 'oklch(.74 .2 295)', run: openRestart },
+  { id: 'history', label: 'History', icon: 'history', tint: 'oklch(.87 .17 85)', run: openHistory },
+  { id: 'options', label: 'Options', icon: 'options', tint: 'oklch(.76 .19 30)', run: openOptions },
+  { id: 'theme', label: 'Theme', icon: 'theme', tint: 'oklch(.84 .22 145)', run: openTheme },
 ];
 const radial = $('#radial');
-const ring = $('.ring', radial);
+const disc = $('.disc', radial);
 
 function openRadial() {
-  closePanels();
+  S.players.forEach((p) => { if (els[p.id].page !== 'main') setPage(p.id, 'main', 1); });
+  if (cmdFocus) setCmdFocus(null);
   commitAll();
-  const R = Math.max(96, Math.min(130, Math.min(innerWidth, innerHeight) * 0.3));
-  ring.innerHTML = `<button class="rx" aria-label="Close menu">${icon('close')}</button>` + MENU.map((m, i) => {
-    const a = (-90 + i * (360 / MENU.length)) * Math.PI / 180;
-    return `<button class="ri" data-id="${m.id}" style="--n:${i};--x:${(Math.cos(a) * R).toFixed(1)}px;--y:${(Math.sin(a) * R).toFixed(1)}px;--t:${m.tint};--tf:${fg(m.tint)}"><span>${icon(m.icon)}</span>${m.label}</button>`;
+  const D = Math.min(400, Math.min(innerWidth, innerHeight) * 0.9);
+  const R = D * 0.33;
+  const x = Math.min(Math.max(hubPos.x, D / 2 + 6), innerWidth - D / 2 - 6);
+  const y = Math.min(Math.max(hubPos.y, D / 2 + 6), innerHeight - D / 2 - 6);
+  Object.assign(disc.style, { width: `${D}px`, height: `${D}px`, left: `${x - D / 2}px`, top: `${y - D / 2}px`, transformOrigin: `${hubPos.x - x + D / 2}px ${hubPos.y - y + D / 2}px` });
+  disc.innerHTML = `<button class="rx" aria-label="Close menu">${icon('close')}</button>` + MENU.map((m, i) => {
+    const deg = -90 + i * (360 / MENU.length);
+    const a = deg * Math.PI / 180;
+    return `<button class="ri" data-id="${m.id}" style="--x:${(Math.cos(a) * R).toFixed(1)}px;--y:${(Math.sin(a) * R).toFixed(1)}px;--a:${deg - 90}deg;--t:${m.tint}">${icon(m.icon)}${m.label}</button>`;
   }).join('');
   radial.classList.add('show');
-  hub.hidden = true;
+  hub.classList.add('away');
   requestAnimationFrame(() => requestAnimationFrame(() => radial.classList.add('on')));
 }
 function closeRadial() {
+  if (!radial.classList.contains('show')) return;
   radial.classList.remove('on', 'show');
-  hub.hidden = $('#scrim').classList.contains('on');
+  if (!scrim.classList.contains('on')) hub.classList.remove('away');
 }
 radial.addEventListener('click', (ev) => {
   const b = ev.target.closest('.ri');
@@ -704,19 +973,18 @@ hub.addEventListener('click', openRadial);
 const scrim = $('#scrim');
 function openSheet(title, html, bind) {
   closeRadial();
-  closePanels();
   $('.sh h2', scrim).textContent = title;
   const body = $('.sb', scrim);
   body.innerHTML = html;
   scrim.classList.add('on');
-  hub.hidden = true;
+  hub.classList.add('away');
   $('.sheet', scrim).scrollTop = 0;
   if (bind) bind(body);
 }
 function closeSheet() {
   scrim.classList.remove('on');
   $('.sb', scrim).innerHTML = '';
-  hub.hidden = false;
+  hub.classList.remove('away');
 }
 scrim.addEventListener('click', (ev) => { if (ev.target === scrim) closeSheet(); });
 $('.x', scrim).addEventListener('click', closeSheet);
@@ -735,10 +1003,11 @@ function bindSeg(root, name, onPick) {
 }
 
 function openDice() {
-  openSheet('Dice', `
-    <div class="dice">${[4, 6, 8, 10, 12, 20, 100].map((n) => `<button data-n="${n}">d${n}</button>`).join('')}<button data-n="coin">Coin</button></div>
+  openSheet('High roll', `
+    <div class="dice">${[4, 6, 8, 10, 12, 20, 100].map((n) => `<button data-n="${n}">D${n}</button>`).join('')}<button data-n="coin">Coin</button></div>
     <div class="result" aria-live="polite"><b>–</b><small>Tap a die to roll</small></div>
-    <button class="btn primary" data-all>Roll a d20 for each player</button>`, (b) => {
+    <button class="btn primary" data-all>Roll a d20 for each player</button>
+    <button class="btn" data-first>Pick who goes first</button>`, (b) => {
     const res = $('.result', b);
     let anim = null;
     $('.dice', b).addEventListener('click', (ev) => {
@@ -763,6 +1032,7 @@ function openDice() {
       }, 45);
     });
     $('[data-all]', b).addEventListener('click', () => { closeSheet(); rollForAll(); });
+    $('[data-first]', b).addEventListener('click', () => { closeSheet(); pickFirst(); });
   });
 }
 
@@ -810,7 +1080,7 @@ function pickFirst() {
 function openPlayers() {
   let n = S.players.length, life = S.settings.startLife;
   const presets = [20, 25, 30, 40];
-  openSheet('New game', `
+  openSheet('Players', `
     <span class="lbl">Players</span>${seg('n', [1, 2, 3, 4, 5, 6], n)}
     <span class="lbl">Starting life</span>${seg('life', presets, life)}
     <div class="row"><span>Custom starting life</span><input type="number" inputmode="numeric" min="1" max="999" value="${presets.includes(life) ? '' : life}" placeholder="—"></div>
@@ -828,11 +1098,42 @@ function openPlayers() {
 }
 
 function openRestart() {
-  openSheet('Restart game?', `
+  openSheet('Restart?', `
     <p class="note" style="margin-top:0">Everyone goes back to ${S.settings.startLife} life with ${S.players.length} player${S.players.length > 1 ? 's' : ''}. Counters, commander damage and history are cleared.</p>
     <div class="btns"><button class="btn" data-no>Cancel</button><button class="btn danger" data-yes>Restart</button></div>`, (b) => {
     $('[data-no]', b).addEventListener('click', closeSheet);
     $('[data-yes]', b).addEventListener('click', () => { closeSheet(); newGame(S.players.length, S.settings.startLife); });
+  });
+}
+
+function openTheme() {
+  const preview = (theme) => S.players.slice(0, 4).concat(S.players.slice(0, 4)).slice(0, 4).map((p) => {
+    const st = theme === 'bright'
+      ? `background:${p.color};color:${fg(p.color)}`
+      : `background:color-mix(in oklab, ${p.color} 40%, #141418);background:oklch(from ${p.color} calc(l * .45) calc(c * .78) h);color:oklch(from ${p.color} .95 calc(c * .2) h);text-shadow:0 0 6px rgba(255,255,255,.35)`;
+    return `<i style="${st}">40</i>`;
+  }).join('');
+  openSheet('Theme', `
+    <div class="themes">
+      <button data-t="night" aria-pressed="${S.settings.theme !== 'bright'}"><div class="pv">${preview('night')}</div>Night</button>
+      <button data-t="bright" aria-pressed="${S.settings.theme === 'bright'}"><div class="pv">${preview('bright')}</div>Bright</button>
+    </div>
+    <button class="btn" data-shuffle>Shuffle player colors</button>
+    <p class="note">Each player can pick their own color: slide their side up or down and choose Background.</p>`, (b) => {
+    $$('.themes button', b).forEach((x) => x.addEventListener('click', () => {
+      S.settings.theme = x.dataset.t;
+      document.body.className = x.dataset.t === 'bright' ? 'bright' : 'night';
+      $$('.themes button', b).forEach((y) => y.setAttribute('aria-pressed', y === x));
+      save();
+    }));
+    $('[data-shuffle]', b).addEventListener('click', () => {
+      const pool = PALETTE.map(([, c]) => c);
+      for (let i = pool.length - 1; i > 0; i--) { const j = rand(i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+      S.players.forEach((p, i) => { p.color = pool[i]; });
+      updateAll();
+      save();
+      openTheme();
+    });
   });
 }
 
@@ -843,6 +1144,7 @@ function describe(e) {
   switch (e.k) {
     case 'life': return `${dot(e.pid)}<span class="what">${who(e.pid)} <span class="d ${cls(e.d)}">${signed(e.d)}</span> life</span>`;
     case 'cmd': return `${dot(e.pid)}<span class="what">${who(e.pid)} <span class="d ${cls(-e.d)}">${signed(e.d)}</span> commander damage from ${esc(srcInfo(e.src).name)}</span>`;
+    case 'out': return `${dot(e.pid)}<span class="what">${who(e.pid)} ${e.to ? 'was knocked out' : 'is back in the game'}</span>`;
     case 'monarch': case 'initiative':
       return e.to ? `${dot(e.to)}<span class="what">${who(e.to)} took ${TOKENS[e.k]}</span>` : `<i class="dot" style="--c:#666666"></i><span class="what">No one has ${TOKENS[e.k]}</span>`;
     default: {
@@ -878,12 +1180,13 @@ function openOptions() {
     ${'wakeLock' in navigator ? sw('wake', 'Keep screen awake', 'While Spindown is open.') : ''}
     ${document.fullscreenEnabled ? '<button class="btn" data-fs>Full screen</button>' : ''}
     <button class="btn" data-reset>Reset everything</button>
-    <p class="note">Tap the left or right side of a player to lose or gain 1 life; hold to change it faster. Tap a name for commander damage, poison, the monarch and colors. Add Spindown to your home screen to play full screen, even offline.</p>
+    <p class="note">Tap either side of a player to lose or gain life; hold to change it faster. Slide a player left or right to enter the commander damage they’ve received, or up or down for their counters, color and more. Add Spindown to your home screen to play full screen, even offline.</p>
     <p class="note">Spindown by <a href="/">Matt Bonney</a>.</p>`, (b) => {
     $$('.switch', b).forEach((x) => x.addEventListener('change', () => {
       s[x.dataset.k] = x.checked;
       save();
-      if (x.dataset.k === 'wake') { x.checked ? wake() : releaseWake(); }
+      if (x.dataset.k === 'wake') { if (x.checked) wake(); else releaseWake(); }
+      if (x.dataset.k === 'partners') updateAll();
     }));
     bindSeg(b, 'hold', (v) => { s.hold = +v; save(); });
     const fs = $('[data-fs]', b);
@@ -898,6 +1201,20 @@ function openOptions() {
       build();
     });
   });
+}
+
+/* ---------- First-run hint ---------- */
+const toast = $('#toast');
+function hint() {
+  if (localStorage.getItem('spindown:hinted')) return;
+  toast.innerHTML = '<b>Slide for more</b>Tap a side to change life. Slide a player left or right for commander damage, or up or down for counters and colors.';
+  toast.classList.add('on');
+  const off = (ev) => {
+    if (ev && ev.type === 'pointerdown') { ev.stopPropagation(); ev.preventDefault(); } // the dismissing tap shouldn't change a life total
+    toast.classList.remove('on'); localStorage.setItem('spindown:hinted', '1'); document.removeEventListener('pointerdown', off, true);
+  };
+  document.addEventListener('pointerdown', off, true);
+  setTimeout(() => { if (toast.classList.contains('on')) off(); }, 8000);
 }
 
 /* ---------- Screen wake lock ---------- */
@@ -920,11 +1237,12 @@ addEventListener('keydown', (ev) => {
   if (ev.key !== 'Escape') return;
   if (scrim.classList.contains('on')) closeSheet();
   else if (radial.classList.contains('show')) closeRadial();
-  else closePanels();
+  else S.players.forEach((p) => { if (els[p.id].page !== 'main') goPage(p.id, 'main', 1); });
 });
 addEventListener('storage', (ev) => { if (ev.key === KEY) { const s = load(); if (s) { dropPending(); S = s; build(); } } });
 
 build();
+hint();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
