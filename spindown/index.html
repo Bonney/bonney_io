@@ -70,9 +70,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bright .mat { --tint: var(--bg); color: var(--fg); background: linear-gradient(180deg, color-mix(in oklab, var(--bg), #fff 16%), var(--bg) 70%); }
 .mat.dead { filter: saturate(.2) brightness(.6); }
 
-/* Pages slide sideways inside each mat: commander damage | life | player menu. */
-.track { position: absolute; top: 0; left: 0; height: 100%; width: 300%; display: flex; transform: translateX(-33.3333%); transition: transform .4s var(--ease); will-change: transform; }
-.page { position: relative; width: 33.3333%; height: 100%; flex: none; overflow: hidden; container-type: size; }
+/* Pages slide inside each mat: left or right for commander damage, up or down for the player menu. */
+.pages { position: absolute; inset: 0; }
+.page { position: absolute; inset: 0; overflow: hidden; container-type: size; transition: transform .4s var(--ease); will-change: transform; }
+.page.off { visibility: hidden; }
 
 .view { position: absolute; inset: 0; transition: opacity .35s, filter .35s; }
 .dmgview { opacity: 0; filter: blur(10px); pointer-events: none; }
@@ -111,10 +112,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ret { border: 0; border-radius: 99px; background: var(--accent); color: #fff; font: 600 min(7.5cqh, 5cqw)/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; padding: .75em 1.6em; margin-top: 2cqh; }
 .chev { position: absolute; top: 0; bottom: 0; width: 9cqw; display: grid; place-items: center; border: 0; background: none; padding: 0; color: inherit; opacity: .45; font-size: min(12cqh, 7cqw); }
 .chev.l { left: 0; } .chev.r { right: 0; }
+.chev.t, .chev.b { top: auto; bottom: auto; left: 0; right: 0; width: auto; height: 9cqh; }
+.chev.t { top: 0; } .chev.b { bottom: 0; }
+.chev.t span, .chev.b span { transform: rotate(90deg); }
 
 /* Player menu page. */
 .menup { background: color-mix(in oklab, var(--bg) 18%, #131316); color: #ececf0; }
-.mhome, .msub { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 4cqh 10cqw; }
+.mhome, .msub { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 9cqh 5cqw; }
 .msub { display: none; }
 .mat.sub .mhome { display: none; }
 .mat.sub .msub { display: flex; }
@@ -486,7 +490,6 @@ const LAYOUTS = {
   },
 };
 const AREAS = 'abcdef';
-const minPage = () => (S.players.length > 1 ? 0 : 1);
 
 // Convert a screen-space movement into the mat's own (rotated) coordinates.
 function toLocal(rot, dx, dy) {
@@ -514,11 +517,11 @@ function build() {
   S.players.forEach((p) => {
     const cell = document.createElement('section');
     cell.className = 'cell';
-    cell.innerHTML = `<div class="mat"><div class="track">
-      <div class="page cmdp">
+    cell.innerHTML = `<div class="mat"><div class="pages">
+      <div class="page cmdp off">
         <b>Commander</b><small>Damage you’ve received</small>
         <button class="ret">Return to game</button>
-        <button class="chev r" aria-label="Back to life total">›</button>
+        <button class="chev l" aria-label="Back to life total">‹</button><button class="chev r" aria-label="Back to life total">›</button>
       </div>
       <div class="page main">
         <div class="view lifeview">
@@ -536,7 +539,7 @@ function build() {
           <div class="dwraps"></div>
         </div>
       </div>
-      <div class="page menup">
+      <div class="page menup off">
         <div class="mhome">
           <div class="mtitle"><span class="mname"></span></div>
           <div class="mgrid">
@@ -551,12 +554,12 @@ function build() {
           </div>
         </div>
         <div class="msub"></div>
-        <button class="chev l" aria-label="Back to life total">‹</button>
+        <button class="chev t" aria-label="Back to life total"><span>‹</span></button><button class="chev b" aria-label="Back to life total"><span>›</span></button>
       </div>
     </div><div class="flash"></div></div>`;
     field.append(cell);
     const e = {
-      cell, mat: $('.mat', cell), track: $('.track', cell), page: 1, rot: 0, g: null, suppress: false,
+      cell, mat: $('.mat', cell), pg: { cmd: $('.cmdp', cell), main: $('.main', cell), menu: $('.menup', cell) }, page: 'main', dragging: false, offT: 0, rot: 0, g: null, suppress: false,
       num: $('.num', cell), pm: $('.pm', cell), pp: $('.pp', cell), badges: $('.badges', cell),
       dm: $('.dm', cell), dp: $('.dp', cell), dwraps: $('.dwraps', cell), dmgview: $('.dmgview', cell),
       hls: $$('.hl', cell), srs: $$('.sr', cell),
@@ -565,8 +568,8 @@ function build() {
     };
     els[p.id] = e;
     bindMat(p.id);
-    $('.ret', cell).addEventListener('click', () => goPage(p.id, 1));
-    $$('.chev', cell).forEach((b) => b.addEventListener('click', () => goPage(p.id, 1)));
+    $('.ret', cell).addEventListener('click', () => goPage(p.id, 'main'));
+    $$('.chev', cell).forEach((b) => b.addEventListener('click', () => goPage(p.id, 'main', b.matches('.l, .t') ? 1 : -1)));
     e.srs.forEach((b) => b.addEventListener('click', () => act(p.id, +b.dataset.sr, 1, 0)));
     $$('.mb', cell).forEach((b) => b.addEventListener('click', () => menuAction(p.id, b.dataset.act)));
   });
@@ -660,7 +663,7 @@ function badges(p, out) {
 }
 
 /* ---------- Gestures ---------- */
-// One handler per mat: tap a side for ±1, hold to keep going, slide sideways to change page.
+// One handler per mat: tap a side for ±1, hold to keep going; slide left/right for commander damage, up/down for the menu.
 function act(pid, sign, n, row) {
   if (cmdFocus && cmdFocus !== pid) {
     const key = S.settings.partners && row === 1 ? `${pid}#2` : pid;
@@ -689,7 +692,7 @@ function bindMat(pid) {
     if (m.classList.contains('flashing')) { ev.preventDefault(); hideFlash(pid); return; }
     const r = m.getBoundingClientRect();
     const [lx, ly] = toLocal(e.rot, ev.clientX - (r.left + r.width / 2), ev.clientY - (r.top + r.height / 2));
-    const tap = e.page === 1;
+    const tap = e.page === 'main';
     const G = e.g = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, t: performance.now(), mode: 'pending', tap, sign: lx < 0 ? -1 : 1, row: ly < 0 ? 0 : 1, held: false, timer: 0, dx: 0 };
     if (!tap) return; // buttons on the other pages handle their own taps
     ev.preventDefault();
@@ -710,28 +713,30 @@ function bindMat(pid) {
     if (!G || ev.pointerId !== G.id) return;
     const [dx, dy] = toLocal(e.rot, ev.clientX - G.x, ev.clientY - G.y);
     if (G.mode === 'pending' && !G.held) {
-      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      const ax = Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx) * 1.2 ? 'y' : null;
+      if (ax) {
         G.mode = 'drag';
+        G.axis = ax;
+        G.target = targetFor(e.page, ax);
         clearTimeout(G.timer);
         unlight();
         cancelRepeat();
         e.suppress = true;
+        e.dragging = true;
+        clearTimeout(e.offT);
         try { m.setPointerCapture(G.id); } catch {}
-        e.track.style.transition = 'none';
-      } else if (G.tap && Math.abs(dy) > 28) {
-        G.mode = 'none';
-        clearTimeout(G.timer);
-        unlight();
+        if (G.target) e.pg[G.target].classList.remove('off');
       }
     }
     if (G.mode === 'drag') {
-      G.dx = dx;
-      const W = m.offsetWidth;
-      let off = -e.page * W + dx;
-      const hi = -minPage() * W, lo = -2 * W;
-      if (off > hi) off = hi + (off - hi) * 0.3;
-      if (off < lo) off = lo + (off - lo) * 0.3;
-      e.track.style.transform = `translateX(${off}px)`;
+      const d = G.d = G.axis === 'x' ? dx : dy;
+      const L = G.axis === 'x' ? m.offsetWidth : m.offsetHeight;
+      if (G.target) {
+        place(e, e.page, G.axis, d, false);
+        place(e, G.target, G.axis, d - (d < 0 ? -1 : 1) * L, false);
+      } else {
+        place(e, e.page, G.axis, d * 0.2, false); // nothing that way: resist
+      }
     }
   });
 
@@ -742,13 +747,17 @@ function bindMat(pid) {
     clearTimeout(G.timer);
     unlight();
     if (G.mode === 'drag') {
-      const W = m.offsetWidth, v = G.dx / Math.max(1, performance.now() - G.t);
-      let n = e.page;
-      if (!cancel) {
-        if (G.dx < -W * 0.2 || (v < -0.35 && G.dx < -24)) n++;
-        else if (G.dx > W * 0.2 || (v > 0.35 && G.dx > 24)) n--;
+      const L = G.axis === 'x' ? m.offsetWidth : m.offsetHeight;
+      const d = G.d || 0, v = d / Math.max(1, performance.now() - G.t);
+      const sign = d < 0 ? -1 : 1;
+      if (G.target && !cancel && (Math.abs(d) > L * 0.2 || (Math.abs(v) > 0.35 && Math.abs(d) > 24))) {
+        goPage(pid, G.target, sign);
+      } else {
+        place(e, e.page, G.axis, 0, true);
+        if (G.target) place(e, G.target, G.axis, -sign * L, true);
+        hideOffPages(pid, 420);
       }
-      goPage(pid, n);
+      e.dragging = false;
       setTimeout(() => { e.suppress = false; }, 0);
       return;
     }
@@ -761,29 +770,62 @@ function bindMat(pid) {
   m.addEventListener('contextmenu', (ev) => ev.preventDefault());
 }
 
-function slide(pid, n) {
-  const e = els[pid];
-  if (!e) return;
-  e.page = n;
-  e.track.style.transition = '';
-  e.track.style.transform = `translateX(${-n * 100 / 3}%)`;
-  if (n !== 2) setTimeout(() => { if (e.page !== 2) closeSub(pid); }, 400);
+// Which page a slide along an axis leads to from the current one.
+function targetFor(page, axis) {
+  if (page === 'main') return axis === 'x' ? (S.players.length > 1 ? 'cmd' : null) : 'menu';
+  if (page === 'cmd') return axis === 'x' ? 'main' : null;
+  return axis === 'y' ? 'main' : null;
 }
 
-function goPage(pid, n) {
+function place(e, n, axis, off, animate) {
+  const el = e.pg[n];
+  el.style.transition = animate ? '' : 'none';
+  el.style.transform = off ? `translate${axis === 'x' ? 'X' : 'Y'}(${off}px)` : '';
+}
+
+function hideOffPages(pid, ms) {
   const e = els[pid];
-  n = Math.max(minPage(), Math.min(2, n));
-  slide(pid, n);
-  if (n === 0) setCmdFocus(pid);
+  clearTimeout(e.offT);
+  e.offT = setTimeout(() => {
+    for (const k in e.pg) {
+      if (k === e.page) continue;
+      e.pg[k].classList.add('off');
+      e.pg[k].style.transition = 'none';
+      e.pg[k].style.transform = '';
+    }
+    if (e.page !== 'menu') closeSub(pid);
+  }, ms);
+}
+
+// Slide from the current page to page n. sign is the direction the content moves: -1 left/up, 1 right/down.
+function setPage(pid, n, sign = -1) {
+  const e = els[pid];
+  if (!e) return;
+  const from = e.page;
+  if (from === n) return;
+  const axis = n === 'cmd' || from === 'cmd' ? 'x' : 'y';
+  const L = axis === 'x' ? e.mat.offsetWidth : e.mat.offsetHeight;
+  e.pg[n].classList.remove('off');
+  if (!e.dragging) { place(e, n, axis, -sign * L, false); void e.pg[n].offsetWidth; }
+  place(e, from, axis, sign * L, true);
+  place(e, n, axis, 0, true);
+  e.page = n;
+  hideOffPages(pid, 420);
+}
+
+function goPage(pid, n, sign = -1) {
+  if (n === 'cmd' && S.players.length < 2) return;
+  setPage(pid, n, sign);
+  if (n === 'cmd') setCmdFocus(pid);
   else if (cmdFocus === pid) setCmdFocus(null);
-  if (n !== 1) { closeRadial(); }
+  if (n !== 'main') closeRadial();
 }
 
 function setCmdFocus(pid) {
   const prev = cmdFocus;
   cmdFocus = pid;
-  if (prev && prev !== pid && els[prev] && els[prev].page === 0) slide(prev, 1);
-  if (pid) S.players.forEach((p) => { if (p.id !== pid && els[p.id].page !== 1) slide(p.id, 1); });
+  if (prev && prev !== pid && els[prev] && els[prev].page === 'cmd') setPage(prev, 'main', 1);
+  if (pid) S.players.forEach((p) => { if (p.id !== pid && els[p.id].page !== 'main') setPage(p.id, 'main', 1); });
   document.body.classList.toggle('cmdmode', !!pid);
   updateAll();
 }
@@ -796,7 +838,7 @@ function menuAction(pid, a) {
   else if (a === 'kill') toggleOut(pid);
   else if (a in TOKENS) toggleToken(a, pid);
   else if (a === 'flip') { p.flip = !p.flip; layout(); update(pid); save(); }
-  else if (a === 'done') goPage(pid, 1);
+  else if (a === 'done') goPage(pid, 'main', 1);
 }
 
 function openSub(pid, kind) {
@@ -898,7 +940,7 @@ const radial = $('#radial');
 const disc = $('.disc', radial);
 
 function openRadial() {
-  S.players.forEach((p) => { if (els[p.id].page !== 1) slide(p.id, 1); });
+  S.players.forEach((p) => { if (els[p.id].page !== 'main') setPage(p.id, 'main', 1); });
   if (cmdFocus) setCmdFocus(null);
   commitAll();
   const D = Math.min(400, Math.min(innerWidth, innerHeight) * 0.9);
@@ -1077,7 +1119,7 @@ function openTheme() {
       <button data-t="bright" aria-pressed="${S.settings.theme === 'bright'}"><div class="pv">${preview('bright')}</div>Bright</button>
     </div>
     <button class="btn" data-shuffle>Shuffle player colors</button>
-    <p class="note">Each player can pick their own color: swipe their side toward its menu and choose Background.</p>`, (b) => {
+    <p class="note">Each player can pick their own color: slide their side up or down and choose Background.</p>`, (b) => {
     $$('.themes button', b).forEach((x) => x.addEventListener('click', () => {
       S.settings.theme = x.dataset.t;
       document.body.className = x.dataset.t === 'bright' ? 'bright' : 'night';
@@ -1138,7 +1180,7 @@ function openOptions() {
     ${'wakeLock' in navigator ? sw('wake', 'Keep screen awake', 'While Spindown is open.') : ''}
     ${document.fullscreenEnabled ? '<button class="btn" data-fs>Full screen</button>' : ''}
     <button class="btn" data-reset>Reset everything</button>
-    <p class="note">Tap either side of a player to lose or gain life; hold to change it faster. Slide a player one way to enter the commander damage they’ve received, and the other way for their counters, color and more. Add Spindown to your home screen to play full screen, even offline.</p>
+    <p class="note">Tap either side of a player to lose or gain life; hold to change it faster. Slide a player left or right to enter the commander damage they’ve received, or up or down for their counters, color and more. Add Spindown to your home screen to play full screen, even offline.</p>
     <p class="note">Spindown by <a href="/">Matt Bonney</a>.</p>`, (b) => {
     $$('.switch', b).forEach((x) => x.addEventListener('change', () => {
       s[x.dataset.k] = x.checked;
@@ -1165,7 +1207,7 @@ function openOptions() {
 const toast = $('#toast');
 function hint() {
   if (localStorage.getItem('spindown:hinted')) return;
-  toast.innerHTML = '<b>Slide for more</b>Tap a side to change life. Slide a player sideways for commander damage, or the other way for counters and colors.';
+  toast.innerHTML = '<b>Slide for more</b>Tap a side to change life. Slide a player left or right for commander damage, or up or down for counters and colors.';
   toast.classList.add('on');
   const off = (ev) => {
     if (ev && ev.type === 'pointerdown') { ev.stopPropagation(); ev.preventDefault(); } // the dismissing tap shouldn't change a life total
@@ -1195,7 +1237,7 @@ addEventListener('keydown', (ev) => {
   if (ev.key !== 'Escape') return;
   if (scrim.classList.contains('on')) closeSheet();
   else if (radial.classList.contains('show')) closeRadial();
-  else S.players.forEach((p) => { if (els[p.id].page !== 1) goPage(p.id, 1); });
+  else S.players.forEach((p) => { if (els[p.id].page !== 'main') goPage(p.id, 'main', 1); });
 });
 addEventListener('storage', (ev) => { if (ev.key === KEY) { const s = load(); if (s) { dropPending(); S = s; build(); } } });
 
