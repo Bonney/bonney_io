@@ -55,20 +55,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cell.pick::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 5px #fff, inset 0 0 50px rgba(255,255,255,.45); pointer-events: none; z-index: 9; }
 
 /* Themes. Night: muted tints with glowing numerals. Bright: Spindown's saturated colors. */
-.night .mat { --tint: color-mix(in oklab, var(--bg) 34%, #121216); color: color-mix(in oklab, var(--bg) 14%, #e6e6ea); background: radial-gradient(130% 100% at 50% 35%, color-mix(in oklab, var(--bg) 42%, #141418), var(--tint)); }
+.night .mat { --tint: color-mix(in oklab, var(--bg) 55%, #101014); color: color-mix(in oklab, var(--bg) 6%, #fff); background: radial-gradient(130% 100% at 50% 35%, color-mix(in oklab, var(--bg) 70%, #141418), var(--tint)); }
 /* Wide-gamut path: relative OKLCH keeps each player's hue and most of its chroma, so P3 screens show the full color. */
 @supports (color: oklch(from red l c h)) {
   .night .mat {
-    --tint: oklch(from var(--bg) calc(l * .46) calc(c * .74) h);
-    color: oklch(from var(--bg) .95 calc(c * .2) h);
-    background: radial-gradient(130% 100% at 50% 35%, oklch(from var(--bg) calc(l * .57) calc(c * .85) h), var(--tint));
+    --tint: oklch(from var(--bg) calc(l * .6) calc(c * .95) h);
+    color: oklch(from var(--bg) .99 calc(c * .1) h);
+    background: radial-gradient(130% 100% at 50% 35%, oklch(from var(--bg) calc(l * .76) c h), var(--tint));
   }
   .bright .mat { background: linear-gradient(180deg, oklch(from var(--bg) calc(l + .07) calc(c * .9) h), var(--bg) 70%); }
   .menup { background: oklch(from var(--bg) .2 calc(c * .3) h); }
   .flash { background: oklch(from var(--tint, black) calc(l * .75) c h); }
   .nameform input:focus { outline-color: oklch(from var(--bg) .8 c h); }
 }
-.night .glow { text-shadow: 0 0 .09em color-mix(in srgb, currentColor 55%, transparent), 0 0 .25em color-mix(in srgb, currentColor 18%, transparent); }
+.night .glow { text-shadow: 0 0 .08em color-mix(in srgb, currentColor 70%, transparent), 0 0 .28em color-mix(in srgb, currentColor 30%, transparent); }
 .bright .mat { --tint: var(--bg); color: var(--fg); background: linear-gradient(180deg, color-mix(in oklab, var(--bg), #fff 16%), var(--bg) 70%); }
 .mat.dead { filter: saturate(.2) brightness(.6); }
 
@@ -1149,7 +1149,7 @@ function openTheme() {
   const preview = (theme) => S.players.slice(0, 4).concat(S.players.slice(0, 4)).slice(0, 4).map((p) => {
     const st = theme === 'bright'
       ? `background:${p.color};color:${fg(p.color)}`
-      : `background:color-mix(in oklab, ${p.color} 40%, #141418);background:oklch(from ${p.color} calc(l * .45) calc(c * .78) h);color:oklch(from ${p.color} .95 calc(c * .2) h);text-shadow:0 0 6px rgba(255,255,255,.35)`;
+      : `background:color-mix(in oklab, ${p.color} 62%, #141418);background:oklch(from ${p.color} calc(l * .66) calc(c * .97) h);color:oklch(from ${p.color} .99 calc(c * .1) h);text-shadow:0 0 6px rgba(255,255,255,.5)`;
     return `<i style="${st}">40</i>`;
   }).join('');
   openSheet('Theme', `
