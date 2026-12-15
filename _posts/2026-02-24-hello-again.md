@@ -8,7 +8,7 @@ I suppose it's time for another website.
 This time, I'm doing some neat stuff, like embedding Mastodon posts, like this: 
 
 <mastodon-post>
-  <a href="https://mastodon.social/@bonney/116043261057938372">Me announcing the new site on Mastodon.
+  <a href="https://mastodon.social/@bonney/116043261057938372">Me announcing the new site on Mastodon.</a>
 </mastodon-post>
 
 ## Will I keep up with this?

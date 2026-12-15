@@ -2,15 +2,23 @@
 layout: base
 title: Writing — Matt Bonney
 ---
-<div class="prose">
-    <p class="eyebrow">Writing</p>
-    <div class="post-list">
-        {% for post in site.posts %}
-        <article>
-            <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
-            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-            {{ post.content | mtg_mana | mtg_card }}
-        </article>
+<div class="archive">
+    <header>
+        <p class="eyebrow">Writing</p>
+        <h1>Notes and posts</h1>
+        <p class="muted">About apps, Apple, and Magic: The Gathering. Subscribe with <a href="/feed.xml">RSS</a>.</p>
+    </header>
+    {% assign by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+    {% for year in by_year %}
+    <h2 class="year">{{ year.name }}</h2>
+    <ol class="post-items">
+        {% for post in year.items %}
+        <li>
+            <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
+            <p class="meta"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
+            <p class="excerpt">{{ post.description | default: post.excerpt | strip_html | truncatewords: 40 }}</p>
+        </li>
         {% endfor %}
-    </div>
+    </ol>
+    {% endfor %}
 </div>

@@ -1,11 +1,13 @@
+<div class="site-header-bar">
 <header class="site-header wrap">
-    <a class="name" href="/">Matt Bonney</a>
+    <a class="brand" href="/"><img src="/src/images/avatar-200x200.png" width="28" height="28" alt="">Matt Bonney</a>
     <nav aria-label="Main">
         <ol>
+            <li><a href="/posts"{% if page.url == '/posts.html' or page.layout == 'post' %} aria-current="page"{% endif %}>Writing</a></li>
             <li><a href="/#apps">Apps</a></li>
-            <li><a href="/posts">Writing</a></li>
             <li class="hide-sm"><a href="/#about">About</a></li>
-            <li><a href="https://github.com/bonney">GitHub</a></li>
+            <li class="hide-sm"><a href="https://github.com/bonney">GitHub</a></li>
         </ol>
     </nav>
 </header>
+</div>

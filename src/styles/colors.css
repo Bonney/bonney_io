@@ -1,29 +1,62 @@
-/* Color Variables: a bold blue ground with white type. */
+/*
+  Color tokens: a quiet paper ground with near-black type, and the
+  bonney blue kept as the one accent. Follows the system light/dark setting.
+*/
 
 :root {
-    color-scheme: dark;
+    color-scheme: light dark;
 
     --blue: #2550a4;
     --blue-deep: #1c4190;
     --blue-ink: #13306f;
     --sky: #9fc2ff;
 
-    --primary-text: #ffffff;
-    --secondary-text: #c5d4f2;
-    --tertiary-text: #8fa8dc;
-    --line: rgb(255 255 255 / 0.18);
-    --panel: rgb(10 30 90 / 0.28);
-    --panel-hover: rgb(10 30 90 / 0.4);
+    --background: #ffffff;
+    --surface: #f6f7f9;
+    --surface-hover: #eef0f4;
+    --primary-text: #1d1d1f;
+    --secondary-text: #5f6368;
+    --tertiary-text: #8a8f98;
+    --line: rgb(0 0 0 / 0.09);
+    --line-strong: rgb(0 0 0 / 0.16);
+    --accent: var(--blue);
+    --accent-soft: rgb(37 80 164 / 0.08);
+    --code-bg: #f6f7f9;
+    --header-bg: rgb(255 255 255 / 0.8);
 
-    --background: var(--blue);
-
-    --ruby: #ff8a8a;
-    --sapphire: #ffffff;
-    --emerald: #7ee2a8;
-    --amethyst: #c3a8ff;
-    --topaz: #ffc27a;
+    /* Kept for components (social posts, pylon, MTG cards). */
+    --panel: var(--surface);
+    --panel-hover: var(--surface-hover);
+    --ruby: #c62f2f;
+    --sapphire: var(--blue);
+    --emerald: #16804a;
+    --amethyst: #6b45c8;
+    --topaz: #b2620c;
     --black: #06142f;
     --white: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #16171a;
+        --surface: #1f2024;
+        --surface-hover: #26282d;
+        --primary-text: #ececef;
+        --secondary-text: #a1a4ab;
+        --tertiary-text: #73777f;
+        --line: rgb(255 255 255 / 0.09);
+        --line-strong: rgb(255 255 255 / 0.18);
+        --accent: #8fb3ff;
+        --accent-soft: rgb(143 179 255 / 0.1);
+        --code-bg: #1f2024;
+        --header-bg: rgb(22 23 26 / 0.8);
+
+        --ruby: #ff8a8a;
+        --sapphire: var(--sky);
+        --emerald: #7ee2a8;
+        --amethyst: #c3a8ff;
+        --topaz: #ffc27a;
+    }
 }
 
 /* Colors */
