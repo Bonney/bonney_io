@@ -3,15 +3,16 @@
 :root {
     color-scheme: dark;
 
-    --blue: #2550a4;
-    --blue-deep: #1c4190;
-    --blue-ink: #13306f;
-    --sky: #9fc2ff;
+    --blue: #1f4ba6;
+    --blue-deep: #173b8a;
+    --blue-ink: #0d2763;
+    --sky: #a8c8ff;
+    --gold: #f3d9a4;
 
     --primary-text: #ffffff;
-    --secondary-text: #c5d4f2;
+    --secondary-text: #bccbee;
     --tertiary-text: #8fa8dc;
-    --line: rgb(255 255 255 / 0.18);
+    --line: rgb(255 255 255 / 0.16);
     --panel: rgb(10 30 90 / 0.28);
     --panel-hover: rgb(10 30 90 / 0.4);
 
