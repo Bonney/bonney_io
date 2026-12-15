@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#2550a4">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#16171a" media="(prefers-color-scheme: dark)">
 
     <title>{{ page.title | default: "bonney.cc" }}</title>
     <meta name="description" content="{{ page.description | default: site.description }}">
@@ -20,6 +21,7 @@
     <meta property="twitter:description" content="{{ page.description | default: site.description }}">
     <meta property="twitter:image" content="{{ site.url }}/src/images/avatar-200x200.png">
 
+    {% feed_meta %}
     <link rel="canonical" href="{{ page.url | prepend: site.url }}">
     <link rel="icon" href="/src/images/favicon.png" type="image/png">
     <link rel="stylesheet" href="/src/styles/base.css?v={{ site.time | date: '%s' }}">

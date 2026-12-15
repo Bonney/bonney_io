@@ -1,9 +1,35 @@
 ---
 layout: base
 ---
-<article class="prose">
-    <p class="eyebrow"><a href="/posts" style="text-decoration: none">Writing</a></p>
-    <h1>{{ page.title }}</h1>
-    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-    {{ content | pylon_wrap | mtg_mana | mtg_card }}
-</article>
+{% assign words = content | strip_html | number_of_words %}
+{% assign minutes = words | divided_by: 220 | at_least: 1 %}
+{% assign has_toc = false %}{% if content contains '<h2' %}{% assign has_toc = true %}{% endif %}
+<div class="post-layout{% if has_toc %} has-toc{% endif %}">
+    <article>
+        <header class="post-header">
+            <p class="eyebrow"><a href="/posts">Writing</a></p>
+            <h1>{{ page.title }}</h1>
+            <p class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time><span class="dot">&middot;</span>{{ minutes }} min read</p>
+        </header>
+        <div class="prose" id="post-body">
+            {{ content | pylon_wrap | mtg_mana | mtg_card }}
+        </div>
+
+        <nav class="post-nav" aria-label="More posts">
+            {% if page.previous %}<a class="prev" href="{{ page.previous.url }}"><span>&larr; Previous</span>{{ page.previous.title }}</a>{% endif %}
+            {% if page.next %}<a class="next" href="{{ page.next.url }}"><span>Next &rarr;</span>{{ page.next.title }}</a>{% endif %}
+        </nav>
+
+        <aside class="author-card">
+            <img src="/src/images/avatar-200x200.png" width="48" height="48" alt="">
+            <p><strong>Matt Bonney</strong> makes simple, private apps for iPhone, iPad and Mac in Maine. Find him on <a rel="me" href="https://mastodon.social/@bonney">Mastodon</a> or <a href="https://bsky.app/profile/bonney.io">Bluesky</a>.</p>
+        </aside>
+    </article>
+    {% if has_toc %}
+    <nav class="toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol id="toc-list"></ol>
+    </nav>
+    <script src="/src/web-components/toc.js" defer></script>
+    {% endif %}
+</div>

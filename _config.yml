@@ -3,6 +3,9 @@ description: "The personal website of Matt Bonney, a software engineer and techn
 url: https://bonney.cc
 destination: docs
 
+plugins:
+  - jekyll-feed
+
 markdown: kramdown
 kramdown:
   input: GFM

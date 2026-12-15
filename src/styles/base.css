@@ -8,6 +8,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px;
     -webkit-text-size-adjust: 100%;
     background-color: var(--background);
 }
@@ -17,38 +18,40 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    /* Flat, so the page meets the browser's safe areas and toolbars without a seam. */
     background-color: var(--background);
     color: var(--primary-text);
-    font-family: "Charter", Georgia, Palatino, "Palatino Linotype", Times, "Times New Roman", serif;
-    font-size: 18px;
+    font-family: var(--sans);
+    font-size: 17px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     overflow-x: clip;
 }
 
+:root {
+    --sans: system-ui, -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+}
+
 a {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.18em;
-    text-decoration-color: color-mix(in oklab, currentColor 55%, transparent);
-    transition: text-decoration-color 0.15s ease;
+    color: var(--accent);
+    text-decoration: none;
 }
 
 a:hover {
-    text-decoration-color: currentColor;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
 }
 
 :focus-visible {
-    outline: 3px solid var(--sky);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 4px;
 }
 
 ::selection {
-    background: var(--white);
-    color: var(--blue);
+    background: var(--accent-soft);
 }
 
 img {
@@ -56,16 +59,16 @@ img {
     height: auto;
 }
 
-/* One centered column; long-form pages narrow it further. */
+/* Page container. Long-form content narrows itself inside it. */
 .wrap {
     width: 100%;
-    max-width: 1160px;
+    max-width: 1080px;
     margin-inline: auto;
-    padding-inline: max(40px, env(safe-area-inset-left, 0px));
+    padding-inline: max(32px, env(safe-area-inset-left, 0px));
 }
 
 @media (max-width: 600px) {
-    .wrap { padding-inline: 22px; }
+    .wrap { padding-inline: 20px; }
 }
 
 main {
