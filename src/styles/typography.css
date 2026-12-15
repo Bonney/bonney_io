@@ -16,14 +16,14 @@ table, caption {
 
 /* Headings */
 h1, h2, h3, h4, h5, h6 {
-    font-weight: 500;
-    line-height: 1.25;
+    font-weight: bold;
+    line-height: 1.2;
     text-wrap: balance;
-    letter-spacing: -0.01em;
-    font-family: "IBM Plex Sans", sans-serif;
+    letter-spacing: -0.015em;
+    font-family: "Charter", Georgia, serif;
 }
 h1 { font-size: 2em; }
-h2 { font-size: 1.5em; line-height: 1.5em; }
+h2 { font-size: 1.5em; }
 h3 { font-size: 1.25em; }
 h4 { font-size: 1em; }
 h5 { font-size: 0.875em; }
@@ -70,7 +70,7 @@ sub, sup {
 sub { vertical-align: sub; }
 sup { vertical-align: super; }
 mark {
-    background-color: color-mix(in oklab, var(--sapphire) 15%, transparent);
+    background-color: color-mix(in oklab, var(--sky) 35%, transparent);
     color: inherit;
 }
 

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Wotter Support</title>
+<meta name="description" content="Get help with Wotter, the water tracker that keeps your drinks in Apple Health.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconfill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3aa6ff"/>
+      <stop offset="1" stop-color="#0064e0"/>
+    </linearGradient>
+    <linearGradient id="dropfill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cef9ff"/>
+    </linearGradient>
+    <clipPath id="iconclip"><rect width="1024" height="1024" rx="230"/></clipPath>
+    <symbol id="logo" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" rx="230" fill="url(#iconfill)"/>
+      <path clip-path="url(#iconclip)" fill="#ffffff" fill-opacity=".2" d="M0 700 C170 640 340 760 512 700 S854 640 1024 700 V1024 H0 Z"/>
+      <path fill="url(#dropfill)" transform="translate(270 182) scale(22) translate(-5 0)" d="M16.78,0.374 C16.59,0.138 16.303,0 16,0 C15.697,0 15.41,0.138 15.22,0.374 C14.8,0.894 5,13.194 5,19.014 C5,25.089 9.925,30.014 16,30.014 C22.075,30.014 27,25.089 27,19.014 C27,13.194 17.2,0.894 16.78,0.374 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap nav-shell"><nav class="nav" aria-label="Main">
+  <a class="brand" href="index.html" aria-label="Wotter home"><svg aria-hidden="true"><use href="#logo"/></svg><span>Wotter</span></a>
+  <ul>
+    <li class="hide-sm"><a href="index.html#logging">Features</a></li>
+    <li><a href="support.html" aria-current="page">Support</a></li>
+    <li><a href="index.html#privacy-policy">Privacy</a></li>
+  </ul>
+</nav></div>
+
+<main class="wrap">
+<article class="doc">
+<p class="eyebrow">Support</p>
+<h1>Need a hand?</h1>
+<p class="meta">Wotter is made by one person. Email is the best way to reach me, and I read everything.</p>
+<p><a class="contact" href="mailto:CONTACT_EMAIL?subject=Wotter%20support">Email support</a></p>
+<p>When something goes wrong, it helps to include your device, its iOS version, and the Wotter version (Settings in Wotter, at the bottom).</p>
+
+<h2>Common questions</h2>
+<div class="qa"><h3>My total says zero, or drinks don&rsquo;t show up.</h3><p>Wotter needs permission to read and write water in Apple Health. Open Settings &rarr; Privacy &amp; Security &rarr; Health &rarr; Wotter and turn on Water under both Read and Write. Wotter shows a message on Today when it can&rsquo;t reach Health.</p></div>
+<div class="qa"><h3>I can&rsquo;t edit or delete a drink.</h3><p>Apple Health only lets the app that saved a drink change it. Drinks that other apps saved show in Wotter and count toward your total, but only the app that saved them can change them. You can delete them in the Health app.</p></div>
+<div class="qa"><h3>The widget doesn&rsquo;t match the app.</h3><p>Widgets show a summary Wotter saves each time you log a drink. iOS decides how often widgets refresh, so a drink another app saved may take a little while to appear. Opening Wotter updates the widget right away.</p></div>
+<div class="qa"><h3>Reminders aren&rsquo;t arriving.</h3><p>Check that notifications are on for Wotter in Settings, and that Drink Reminders is on in Wotter&rsquo;s Reminders settings. Reminders only come between your wake-up time and bedtime, wait after you&rsquo;ve had a drink, and stop for the day once you reach your goal.</p></div>
+<div class="qa"><h3>Logging from the Control Center or the Lock Screen fails.</h3><p>Apple Health is locked while your iPhone is. Unlock it and try again.</p></div>
+<div class="qa"><h3>How do I change units or my goal?</h3><p>Both are in Settings in Wotter. Changing your goal starts it from today; past days keep the goal they had. You can also ask Siri to set your water goal in Wotter.</p></div>
+<div class="qa"><h3>Does coffee count toward my goal?</h3><p>Yes. Every drink counts at its full amount, whatever its label.</p></div>
+<div class="qa"><h3>I got a new iPhone. Where are my drinks?</h3><p>Your drinks are in Apple Health, which moves to a new iPhone through iCloud (with Health turned on in iCloud) or an encrypted backup. Goals, labels and settings come across with your iPhone backup.</p></div>
+<div class="qa"><h3>What data does Wotter collect?</h3><p>None. See the <a href="index.html#privacy-policy">privacy policy</a>.</p></div>
+</article>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg><span>Wotter</span></a>
+    <ul><li><a href="index.html">Home</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="support.html">Support</a></li><li><a href="index.html#privacy-policy">Privacy Policy</a></li></ul>
+  </div>
+  <p class="legal">&copy; 2026 Matt Bonney. Apple, iPhone, iPad, Siri, Apple Health and App Store are trademarks of Apple Inc.</p>
+</div></footer>
+</body>
+</html>

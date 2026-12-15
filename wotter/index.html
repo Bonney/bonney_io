@@ -1,118 +1,508 @@
-<!DOCTYPE html>
-<html lang="en-us">
+<!doctype html>
+<html lang="en">
 <head>
-    <!-- Global Metadata -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <meta name="generator" content="Astro v1.9.1">
-    <!-- Primary Meta Tags -->
-    <title>Wotter -– Your Water-Tracking Buddy</title>
-    <meta name="title" content="Wotter">
-    <meta name="description" content="Wotter is an easy to use water tracking app for iPhone and Apple Watch.">
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://bonney.github.io/wotter/">
-    <meta property="og:title" content="Wotter">
-    <meta property="og:description" content="Wotter is an easy to use water tracking app for iPhone and Apple Watch.">
-    <meta property="og:image" content="https://bonney.github.io/social.jpg">
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://bonney.github.io/wotter/">
-    <meta property="twitter:title" content="Wotter">
-    <meta property="twitter:description" content="Wotter is an easy to use water tracking app for iPhone and Apple Watch.">
-    <meta property="twitter:image" content="https://bonney.github.io/social.jpg">
-    <meta name="theme-color" content="#ef4444">
-    
-    <link rel="stylesheet" href="tailwind.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Wotter</title>
+<meta name="description" content="Wotter is a water tracker for iPhone. Log a drink in one tap, see whether you're on pace for your daily goal, and keep every drink in Apple Health. No account, no ads, no data collected.">
+<style>
+/* Layout: one centered 1080px column; sections open with a mono eyebrow and a headline (some add a muted second sentence); hero ends in a row of framed iPhone screenshots. Structure follows the Queue site. */
+:root {
+  /* Palette from the app icon: a bright system blue with a pale aqua drop. Light ground is a cool blue grey. */
+  --bg: #edf3f9;
+  --ink: #0f1d2e;
+  --fade: #5d6c7f;
+  --line: #d2deea;
+  --soft: #e0eaf4;
+  --panel: #e5eef7;
+  --btn: #0062d6;
+  --btn-ink: #ffffff;
+  --accent: #0062d6;
+  --deep: #0047b3;
+  --blue: #007aff;
+  --sky: #5ac8fa;
+  --aqua: #a9e9ff;
+  --radius: 22px;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #07111d;
+    --ink: #e8f1fa;
+    --fade: #93a4b8;
+    --line: #1d2b3c;
+    --soft: #132131;
+    --panel: #0d1a2a90;
+    --btn: #4fc3ff;
+    --btn-ink: #04101c;
+    --accent: #4fc3ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #07111d;
+  --ink: #e8f1fa;
+  --fade: #93a4b8;
+  --line: #1d2b3c;
+  --soft: #132131;
+  --panel: #0d1a2a90;
+  --btn: #4fc3ff;
+  --btn-ink: #04101c;
+  --accent: #4fc3ff;
+  color-scheme: dark;
+}
 
-    <!-- <style>
-        .background-illustration {
-            background-image: url(img/IllustratedHeader.jpg);
-            background-repeat: no-repeat;
-            background-size: cover;
-            height: 800px;
-            background-position: center;
-        }
-    </style> -->
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: 17px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+a { color: inherit; }
+img, svg { display: block; max-width: 100%; }
+.wrap {
+  max-width: 1128px; margin-inline: auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+@media (max-width: 480px) { .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); } }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Nav */
+/* Half the page gutter, so the bar overhangs the content column a little on each side */
+.nav-shell {
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 14px); z-index: 20; padding-block: 14px 0;
+  padding-left: max(8px, env(safe-area-inset-left, 0px));
+  padding-right: max(8px, env(safe-area-inset-right, 0px));
+}
+.nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 8px 8px 8px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -0.02em; font-size: 19px; }
+.brand svg { width: 28px; height: 28px; }
+.nav ul { display: flex; align-items: center; gap: 26px; list-style: none; margin: 0; padding: 0; font-size: 15px; font-weight: 500; }
+.nav ul a { text-decoration: none; }
+.nav ul a:hover { color: var(--fade); }
+@media (max-width: 760px) { .nav ul .hide-sm { display: none; } }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 22px;
+  border-radius: 999px; font: 600 15px var(--sans); text-decoration: none; border: 0; cursor: pointer;
+  transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn svg { width: 18px; height: 18px; fill: currentColor; }
+.btn-primary { background: var(--btn); color: var(--btn-ink); }
+.btn-primary:hover { box-shadow: 0 8px 28px -8px var(--accent); transform: translateY(-1px); }
+.btn-ghost { background: var(--soft); color: var(--ink); }
+.btn-ghost:hover { background: var(--line); }
+.btn-sm { height: 38px; padding: 0 18px; font-size: 14px; }
+
+/* Type */
+.eyebrow { font: 600 12px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--fade); margin: 0 0 18px; }
+h1, h2 { margin: 0; font-weight: 650; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); max-width: 17em; }
+h2 { font-size: clamp(1.8rem, 3.8vw, 2.9rem); max-width: 19em; line-height: 1.1; }
+h3 { margin: 0; font-size: 1rem; }
+.fade { color: var(--fade); }
+
+/* Hero */
+.hero { padding-block: 88px 0; }
+.hero h1 .fade { display: block; margin-top: .6em; max-width: 26em; font-size: .45em; font-weight: 550; letter-spacing: -0.015em; line-height: 1.3; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 34px; }
+.fine { font-size: 13.5px; color: var(--fade); margin: 16px 0 0; }
+.fine a { text-decoration-color: color-mix(in srgb, var(--fade) 50%, transparent); }
+
+/* Stage of iPhone screenshots */
+.stage {
+  margin-top: 56px; border-radius: 28px; padding: clamp(28px, 5vw, 64px) clamp(12px, 4vw, 48px) 0;
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--sky) 30%, transparent), transparent 60%),
+    var(--panel);
+  border: 1px solid var(--line); overflow: hidden;
+  display: flex; justify-content: center; align-items: flex-end; gap: clamp(14px, 3vw, 36px);
+}
+/* The images carry their own bezel (frames). In the stage the bottom is clipped so the phones rise out of its edge. */
+.phone {
+  flex: 0 1 300px; min-width: 0; max-width: 100%;
+  aspect-ratio: 750 / 900; overflow: hidden;
+  filter: drop-shadow(0 30px 40px rgba(0, 40, 100, .3));
+}
+.phone.side { flex-basis: 270px; }
+.phone img { display: block; width: 100%; height: auto; }
+.phone.whole { width: 100%; max-width: 320px; aspect-ratio: auto; overflow: visible; }
+
+@media (max-width: 760px) {
+  .phone.side { display: none; }
+  .phone { flex-basis: 320px; }
+}
+.caption { text-align: center; font-size: 13px; color: var(--fade); margin: 18px 0 0; }
+
+/* Sections */
+section { padding-block: 96px 0; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 36px; margin-top: 52px; }
+@media (max-width: 860px) { .grid3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .grid3 { grid-template-columns: 1fr; gap: 32px; } }
+.item { min-width: 0; }
+.item .ico { width: 28px; height: 28px; margin-bottom: 14px; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.item p { margin: 0; font-size: 16px; color: var(--fade); max-width: 24em; }
+.item p b { color: var(--ink); font-weight: 600; }
+
+/* Labels under the logging points */
+.rules { display: grid; gap: 14px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 30em; }
+.rules p { margin: 0; color: var(--fade); font-size: 16px; }
+.rules p b { color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font: 600 11px var(--mono); letter-spacing: .06em; padding: 4px 9px; border-radius: 999px; background: var(--soft); color: var(--fade); }
+
+/* Split: text beside a phone */
+.split { display: grid; grid-template-columns: 1fr 320px; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.split > div:first-child { min-width: 0; }
+@media (max-width: 760px) { .split { grid-template-columns: 1fr; } .split .phone { margin-inline: auto; } }
+.points { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 14px; font-size: 16.5px; color: var(--fade); max-width: 30em; }
+.points li { display: flex; gap: 12px; }
+.points b { color: var(--ink); font-weight: 600; }
+.points li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 9px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); }
+.split.flip { grid-template-columns: 320px 1fr; }
+.split .grid3 { grid-template-columns: repeat(2, 1fr); margin-top: 0; }
+@media (max-width: 760px) { .split.flip { grid-template-columns: 1fr; } .split.flip > .phone { order: 2; } }
+@media (max-width: 560px) { .split .grid3 { grid-template-columns: 1fr; } }
+
+/* Privacy: Wotter and Health on the same iPhone */
+.direct { display: grid; grid-template-columns: minmax(0, 220px) 1fr minmax(0, 220px); align-items: center; gap: 20px; margin-top: 52px; padding: clamp(24px, 4vw, 40px); border-radius: 28px; background: var(--panel); border: 1px solid var(--line); }
+.node { display: grid; justify-items: center; text-align: center; gap: 4px; min-width: 0; }
+.node svg { width: 44px; height: 44px; padding: 10px; box-sizing: content-box; border-radius: 18px; background: var(--btn); fill: none; stroke: var(--btn-ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 8px; }
+.node.health svg { background: var(--soft); stroke: var(--accent); }
+.node b { font-size: 16px; }
+.node span { font-size: 13.5px; color: var(--fade); }
+.wire { display: grid; justify-items: center; gap: 10px; min-width: 0; }
+.wire-label { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); text-align: center; }
+.wire-line { width: 100%; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--sky)); position: relative; }
+.wire-line::before, .wire-line::after { content: ""; position: absolute; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--accent); }
+.wire-line::before { left: -4px; } .wire-line::after { right: -4px; background: var(--sky); }
+.wire-none { font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fade); text-decoration: line-through; text-decoration-color: var(--accent); }
+@media (max-width: 640px) {
+  .direct { grid-template-columns: 1fr; }
+  .wire-line { width: 2px; height: 48px; background: linear-gradient(var(--accent), var(--sky)); }
+  .wire-line::before { left: 50%; top: -4px; margin: 0 0 0 -4px; } .wire-line::after { left: 50%; right: auto; top: auto; bottom: -4px; margin: 0 0 0 -4px; }
+}
+#private .limits { margin-top: 28px; }
+
+/* Limits + FAQ */
+.limits { display: grid; margin-top: 44px; border-top: 1px solid var(--line); }
+.limits div { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) { .limits div { grid-template-columns: 1fr; gap: 4px; } }
+.limits b { font-weight: 600; }
+.limits span { color: var(--fade); }
+.faq { margin-top: 44px; border-top: 1px solid var(--line); }
+.qa { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 8px 36px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 760px) { .qa { grid-template-columns: 1fr; } }
+.qa h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; text-wrap: balance; }
+.qa .a { color: var(--fade); max-width: 46em; }
+.qa .a p { margin: 0 0 10px; }
+.qa .a p:last-child { margin-bottom: 0; }
+
+/* Privacy policy: a single reading column of numbered sections */
+.policy { margin-top: 44px; padding-top: 8px; border-top: 1px solid var(--line); max-width: 46em; color: var(--fade); }
+.policy .summary { margin: 28px 0 0; padding: clamp(20px, 3vw, 28px); border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); color: var(--ink); }
+.policy h3 { margin: 40px 0 12px; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+.policy p { margin: 0 0 14px; }
+.policy b, .policy strong { color: var(--ink); font-weight: 600; }
+.policy ul { margin: 0 0 14px; padding-left: 1.2em; display: grid; gap: 8px; }
+.policy code { font-family: var(--mono); font-size: .88em; color: var(--ink); overflow-wrap: anywhere; }
+.policy a { color: var(--accent); }
+.policy-table { width: 100%; border-collapse: collapse; margin: 6px 0 18px; font-size: 15.5px; }
+.policy-table th, .policy-table td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); }
+.policy-table th { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fade); }
+.policy-table td:first-child { color: var(--ink); width: 55%; }
+@media (max-width: 560px) {
+  .policy-table thead { display: none; }
+  .policy-table tr { display: grid; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .policy-table td { padding: 2px 0; border: 0; width: auto !important; }
+}
+
+/* Footer */
+footer { margin-top: 110px; padding-block: 44px 56px; font-size: 14.5px; position: relative; }
+footer::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 8px; background: linear-gradient(to right, var(--deep) 0 25%, var(--blue) 25% 50%, var(--sky) 50% 75%, var(--aqua) 75%); }
+.foot { display: grid; grid-template-columns: 1.4fr repeat(2, 1fr); gap: 32px; }
+@media (max-width: 760px) { .foot { grid-template-columns: repeat(2, 1fr); } .foot .about { grid-column: 1 / -1; } }
+.foot h4 { margin: 0 0 12px; font: 600 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--fade); }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.foot a { text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+.foot .about p { margin: 14px 0 0; }
+.legal { margin-top: 36px; color: var(--fade); font-size: 13px; max-width: 70em; }
+.legal p { margin: 0 0 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+</style>
 </head>
-<body class="flex flex-col min-w-full min-h-screen bg-gray-50 dark:bg-gray-900 background-illustration">
-    <div class="container max-w-2xl mx-auto">
-        <div class="mt-4">
-            <main class="px-4 py-4">
-                <article class="prose dark:prose-invert prose-headings:tracking-tight">
-                    <div class="flex flex-col items-center gap-4 mb-20 text-center not-prose">
-                        <div class="flex flex-col items-center">
-                            <div class="flex flex-col items-center gap-4 text-center">
-                                <div class="flex flex-col gap-4 items center">
-                                    <h2 class="font-bold tracking-tight text-7xl gradient-text">Wotter</h2>
-                                    
-                                    <h1 class="text-5xl font-bold tracking-tight text-gray-800 dark:text-gray-200">
-                                        A simple and friendly <br><span class="gradient-text">water-tracking</span> app.
-                                    </h1>
-                                    
-                                    <h2 class="text-2xl font-light text-gray-700 dark:text-gray-300">
-                                        Track your daily water intake with <span class="font-semibold gradient-text">Wotter</span>, a private and easy-to-use app with just the features you need, that feels right at home on your <span class="font-semibold">iPhone</span> or <span class="font-semibold">Apple Watch</span>.
-                                    </h2>
-                                </div>
+<body>
 
-                                <img src="img/deviceframes.png" alt="Two screenshots of the app displayed on iPhone 14 Pro devices." class="max-w-lg mx-auto">
-                                
-                            </div>
-                          
-                            
-                            <div class="flex flex-col items-center gap-4 mt-2">
-                                <h2 class="text-lg font-light leading-tight text-gray-700 dark:text-gray-300">Wotter is available as a one-time purchase, <br>with <span class="font-medium">no recurring subscription</span>.</h2>
-                            </div>
-                        </div>
-                        
-                        <!-- Features Column -->
-                        <div class="flex flex-col gap-4 mt-8 items center">
-                            <!-- Feature -->
-                            <div class="flex flex-col items-center gap-4 pt-12 border-b-2 border-gray-500/20">
-                                <h1 class="text-5xl font-bold tracking-tight text-gray-800 dark:text-gray-200">
-                                    Record what you <span class="gradient-text">drink</span>.
-                                </h1>
-                                
-                                <h2 class="text-2xl font-light text-gray-700 dark:text-gray-300">
-                                    Quickly enter and save drinks from iPhone or Apple Watch. Save custom <span class="font-medium">Drink Shortcuts</span> for even faster access to your most common beverages.
-                                </h2>
-                                
-                                <img src="img/deviceframes-entry.png" alt="Two screenshots of the app displayed on iPhone 14 Pro devices." class="max-w-lg mt-8">
-                                
-                            </div>
-                            
-                            <!-- Feature -->
-                            <div class="flex flex-col items-center gap-4 pt-12 border-b-2 border-gray-500/20">
-                                
-                                <h1 class="text-5xl font-bold tracking-tight text-gray-800 dark:text-gray-200">
-                                    Reach your <span class="gradient-text">daily goal</span>.
-                                </h1>
-                                
-                                <h2 class="text-2xl font-light text-gray-700 dark:text-gray-300">
-                                    Let Wotter suggest a goal, or set your own. Your <span class="font-medium">Progress Widget</span> is available in the app, as well as in Home Screen widgets, Lock Screen widgets, and Apple Watch complications.
-                                </h2>
-                                
-                                <img src="img/deviceframes-widgets.png" alt="Two screenshots of the app displayed on iPhone 14 Pro devices." class="max-w-lg mt-8">
-                            </div>
-                            
-                            <!-- Feature -->
-                            <div class="flex flex-col items-center gap-4 py-12 border-b-2 border-gray-500/20">
-                                <h1 class="text-5xl font-bold tracking-tight text-gray-800 dark:text-gray-200">
-                                    Works with <span class="gradient-text-health">Apple Health</span>.
-                                </h1>
-                                
-                                <h2 class="text-2xl font-light text-gray-700 dark:text-gray-300">
-                                    Wotter reads from, and saves data directly to Apple Health, meaning it is <span class="font-medium">private</span> by default, and <span class="font-medium">no data is collected or ever leaves your device</span>.
-                                </h2>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            </main>
-        </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="iconfill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3aa6ff"/>
+      <stop offset="1" stop-color="#0064e0"/>
+    </linearGradient>
+    <linearGradient id="dropfill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cef9ff"/>
+    </linearGradient>
+    <clipPath id="iconclip"><rect width="1024" height="1024" rx="230"/></clipPath>
+    <symbol id="logo" viewBox="0 0 1024 1024">
+      <rect width="1024" height="1024" rx="230" fill="url(#iconfill)"/>
+      <path clip-path="url(#iconclip)" fill="#ffffff" fill-opacity=".2" d="M0 700 C170 640 340 760 512 700 S854 640 1024 700 V1024 H0 Z"/>
+      <path fill="url(#dropfill)" transform="translate(270 182) scale(22) translate(-5 0)" d="M16.78,0.374 C16.59,0.138 16.303,0 16,0 C15.697,0 15.41,0.138 15.22,0.374 C14.8,0.894 5,13.194 5,19.014 C5,25.089 9.925,30.014 16,30.014 C22.075,30.014 27,25.089 27,19.014 C27,13.194 17.2,0.894 16.78,0.374 Z"/>
+    </symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap nav-shell"><nav class="nav" aria-label="Main">
+  <a class="brand" href="#top" aria-label="Wotter home"><svg aria-hidden="true"><use href="#logo"/></svg><span>Wotter</span></a>
+  <ul>
+    <li class="hide-sm"><a href="#logging">Logging</a></li>
+    <li class="hide-sm"><a href="#today">Today</a></li>
+    <li class="hide-sm"><a href="#history">History</a></li>
+    <li class="hide-sm"><a href="#everywhere">Widgets &amp; Siri</a></li>
+    <li class="hide-sm"><a href="#private">Privacy</a></li>
+    <li class="hide-sm"><a href="#faq">FAQ</a></li>
+    <li><a class="btn btn-primary btn-sm" href="#get">Get Wotter</a></li>
+  </ul>
+</nav></div>
+
+<main id="top">
+<div class="wrap">
+
+<section class="hero">
+  <h1>Drink enough water, one tap at a time.<span class="fade">Wotter logs a drink in a single tap, shows whether you&rsquo;re on pace for your daily goal, and keeps every drink in Apple Health.</span></h1>
+  <div class="cta" id="get">
+    <span class="btn btn-primary" role="note"><svg aria-hidden="true"><use href="#i-apple"/></svg> Coming soon to the App Store</span>
+    <a class="btn btn-ghost" href="#logging">See how it works</a>
+  </div>
+  <p class="fine">Requires iOS 26.6 or later. Now in beta on TestFlight.</p>
+
+  <div class="stage">
+    <div class="phone side"><img src="images/labels.webp" width="750" height="1048" alt="Logging a drink, with the label menu open: Water, Coffee, Tea and Sparkling Water"></div>
+    <div class="phone"><img src="images/today.webp" width="750" height="1048" alt="Today: a progress ring beside the words You've drunk 2,489 mL of water today, 131% of your 1,893 mL goal, above quick-add buttons and a list of drinks labeled Tea, Coffee and Water"></div>
+    <div class="phone side"><img src="images/history.webp" width="750" height="1048" alt="History for the last 7 days: a bar for each day against the goal line, with insights for daily average, goal hit rate and best day"></div>
+  </div>
+  <p class="caption">Logging a drink, Today, and History.</p>
+</section>
+
+<section id="logging">
+  <div class="split">
+    <div>
+      <p class="eyebrow">Logging</p>
+      <h2>One tap to log a drink. <span class="fade">Quick-add buttons for the glasses and bottles you actually use, and a number pad for everything else.</span></h2>
+      <ul class="points">
+        <li><span><b>Quick add.</b> Three buttons on Today, each set to an amount you choose, like a glass or your favorite bottle. Tap one and the drink is saved.</span></li>
+        <li><span><b>Any amount.</b> Type it on the number pad in fluid ounces, milliliters or liters.</span></li>
+        <li><span><b>Undo and edit.</b> Every drink can be undone right after you log it. Tap one later to change its amount, label or time, or touch and hold to delete it.</span></li>
+        <li><span><b>Forgot one?</b> Set the date and time on the drink, or add it from that day&rsquo;s page.</span></li>
+      </ul>
+      <div class="rules">
+        <p><b>Label every drink.</b> Wotter starts with four labels, and you can add your own with a symbol and a color. Charts color each drink by its label.</p>
+        <div class="chips"><span>WATER</span><span>COFFEE</span><span>TEA</span><span>SPARKLING WATER</span><span>+ YOUR OWN</span></div>
+      </div>
     </div>
+    <div class="phone whole"><img src="images/log.webp" width="750" height="1048" loading="lazy" alt="The Log a Drink sheet: quick-add buttons at the top, 237 mL entered, the Coffee label and today's date, a number pad, and a Log Coffee button"></div>
+  </div>
+</section>
+
+<section id="today">
+  <div class="split flip">
+    <div class="phone whole"><img src="images/today.webp" width="750" height="1048" loading="lazy" alt="Today: a progress ring beside the words You've drunk 2,489 mL of water today, 131% of your 1,893 mL goal, above quick-add buttons and a list of drinks"></div>
+    <div>
+      <p class="eyebrow">Today</p>
+      <h2>Know where you stand. <span class="fade">Today reads like a sentence: how much you&rsquo;ve had, how far along your goal you are, and whether you&rsquo;re keeping pace.</span></h2>
+      <ul class="points">
+        <li><span><b>Pace, not just a total.</b> Wotter spreads your goal across your waking hours and tells you if you&rsquo;re ahead, on track or behind for the time of day.</span></li>
+        <li><span><b>A ring that fills.</b> The ring around the drop fills as you drink, and the background fills with water behind it.</span></li>
+        <li><span><b>Every drink, in order.</b> With its label, amount and time. Busy days group into morning, afternoon and evening.</span></li>
+        <li><span><b>Two charts.</b> See drinks by hour, stacked by label, or your running total against an even pace and your goal.</span></li>
+        <li><span><b>Any day.</b> Step back through past days, or jump to a date. Each past day keeps the goal you had then.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="history">
+  <div class="split">
+    <div>
+      <p class="eyebrow">History and awards</p>
+      <h2>See the habit form. <span class="fade">Charts, streaks and awards for every day you log, going back as far as your Apple Health data does.</span></h2>
+      <ul class="points">
+        <li><span><b>Any range.</b> The last 7 or 30 days, a month, a year, or dates you pick, with your goal and your average drawn across the chart.</span></li>
+        <li><span><b>Insights.</b> Your daily average, best day, how often you hit your goal, and your current and longest streaks.</span></li>
+        <li><span><b>A calendar of good days.</b> A heat map shows at a glance which days you met your goal.</span></li>
+        <li><span><b>Awards.</b> Twelve to earn, for your first drink, streaks of 3 to 100 days, goal days, and the total you&rsquo;ve had over time.</span></li>
+      </ul>
+    </div>
+    <div class="phone whole"><img src="images/awards.webp" width="750" height="1048" loading="lazy" alt="Awards: a current streak of 3 days, 4 of 12 awards earned, and award cards for First Sip, Goal Getter, 3-Day Streak and a 7-Day Streak that's 43% of the way there"></div>
+  </div>
+</section>
+
+<section id="everywhere">
+  <p class="eyebrow">Made for iPhone</p>
+  <h2>Log a drink without opening the app. <span class="fade">Wotter works from your Home Screen, Lock Screen, Control Center and Siri.</span></h2>
+  <div class="grid3">
+    <div class="item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg><p><b>Widgets.</b> Home Screen and Lock Screen widgets show your progress, and the bigger ones have buttons that log a drink right there.</p></div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><circle cx="12" cy="12" r="3.5"/></svg><p><b>Control Center and the Action button.</b> Add the Log a Drink control and log your first quick-add amount from anywhere.</p></div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 12h-2"/></svg><p><b>Siri and Shortcuts.</b> &ldquo;Log a drink in Wotter.&rdquo; Ask how much water you&rsquo;ve had, or change your goal, and build your own shortcuts.</p></div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><p><b>Smart reminders.</b> Only during your waking hours, at the interval you pick. They skip a turn when you&rsquo;ve just had a drink, stop once you reach your goal, and let you log from the notification.</p></div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><p><b>A goal that fits.</b> Set it in fluid ounces, milliliters or liters, or let Wotter suggest one from your weight. Change it any time; past days keep the goal they had.</p></div>
+    <div class="item"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M12 10v10M8 20h8"/></svg><p><b>VoiceOver and Dynamic Type.</b> Every ring, row and chart reads aloud, text scales to your size, and the water stops moving for Reduce Motion.</p></div>
+  </div>
+</section>
+
+<section id="private">
+  <p class="eyebrow">Private by design</p>
+  <h2>Your drinks live in Apple Health. <span class="fade">Wotter saves each drink to Health on your iPhone and reads it back from there. There&rsquo;s no Wotter server, and the app never connects to the internet.</span></h2>
+  <div class="direct" role="img" aria-label="Wotter saves and reads water in Apple Health on your iPhone, with no Wotter server involved">
+    <div class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s-6 7.2-6 11a6 6 0 0 0 12 0c0-3.8-6-11-6-11z"/></svg><b>Wotter</b><span>Goals, labels and settings</span></div>
+    <div class="wire">
+      <span class="wire-label">Saves and reads water</span>
+      <span class="wire-line"></span>
+      <span class="wire-none">No Wotter server</span>
+    </div>
+    <div class="node health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><b>Apple Health</b><span>Every drink, on your iPhone</span></div>
+  </div>
+  <div class="limits">
+    <div><b>Drinks</b><span>Saved to Apple Health as water, with the drink&rsquo;s label attached. Other apps you allow can read them, and Wotter counts water other apps save too.</span></div>
+    <div><b>Goals, labels and settings</b><span>Stored on your iPhone, shared only with Wotter&rsquo;s own widget.</span></div>
+    <div><b>Widgets</b><span>Show a small summary Wotter keeps on your iPhone. They never read Health directly.</span></div>
+    <div><b>Reminders</b><span>Scheduled on your iPhone. No push server is involved.</span></div>
+    <div><b>Network</b><span>None. Wotter doesn&rsquo;t connect to the internet.</span></div>
+    <div><b>Account</b><span>There isn&rsquo;t one. Nothing to sign up for, nothing to log in to.</span></div>
+  </div>
+  <p class="fine">The details are in the <a href="#privacy-policy">Privacy Policy</a>.</p>
+</section>
+
+<section id="limits">
+  <p class="eyebrow">Not yet</p>
+  <h2>What Wotter doesn&rsquo;t do yet.</h2>
+  <div class="limits">
+    <div><b>Apple Watch</b><span>Not yet. A watch app and complications are on the roadmap.</span></div>
+    <div><b>Syncing goals and labels</b><span>Your drinks sync through Apple Health, but goals, labels and settings stay on the iPhone where you set them.</span></div>
+    <div><b>Caffeine and hydration</b><span>Every drink counts toward your total at its full amount. Weighting drinks by how much they hydrate, and tracking caffeine, are on the roadmap.</span></div>
+    <div><b>Mac</b><span>Not yet. iPhone comes first.</span></div>
+    <div><b>Other languages</b><span>English only for now.</span></div>
+  </div>
+</section>
+
+<section id="faq">
+  <p class="eyebrow">FAQ</p>
+  <h2>Questions? <span class="fade">Answers.</span></h2>
+  <div class="faq">
+    <div class="qa"><h3>What is Wotter?</h3><div class="a"><p>A water tracker for iPhone. You log drinks with a tap, see your total and your pace against a daily goal, and look back over days, weeks and months. Every drink is saved to Apple Health.</p></div></div>
+    <div class="qa"><h3>Does it work with Apple Health and my other apps?</h3><div class="a"><p>Yes. Wotter saves drinks to Health as water, so they show up in the Health app and in any app you let read water. Wotter also counts water that other apps save, so your total is the same everywhere.</p></div></div>
+    <div class="qa"><h3>Does coffee count?</h3><div class="a"><p>Every drink counts toward your total at its full amount, whatever its label. The label is there so you can see what you drank. Weighting drinks by how much they hydrate is on the roadmap.</p></div></div>
+    <div class="qa"><h3>How do reminders work?</h3><div class="a"><p>Tell Wotter when you wake up and go to bed, and how often to remind you, from every 30 minutes to every 3 hours. Reminders only come between those times, wait when you&rsquo;ve just had a drink, and stop for the day once you reach your goal. You can log your first quick-add amount straight from a notification.</p></div></div>
+    <div class="qa"><h3>What happens if I delete Wotter?</h3><div class="a"><p>Your drinks stay in Apple Health. Your goals, labels and settings are removed with the app.</p></div></div>
+    <div class="qa"><h3>Do I need an account?</h3><div class="a"><p>No. There&rsquo;s nothing to sign up for, and Wotter doesn&rsquo;t send anything anywhere.</p></div></div>
+    <div class="qa"><h3>Which devices does it run on?</h3><div class="a"><p>Any iPhone or iPad with iOS 26.6 or later. Widgets and the Control Center control are for iPhone.</p></div></div>
+    <div class="qa"><h3>How do I join the beta?</h3><div class="a"><p>Wotter is in testing on TestFlight. <a href="support.html">Get in touch</a> if you&rsquo;d like to try it.</p></div></div>
+  </div>
+</section>
+
+<section id="privacy-policy">
+  <p class="eyebrow">Privacy Policy</p>
+  <h2>Wotter Privacy Policy. <span class="fade">Effective December 13, 2026.</span></h2>
+  <div class="policy">
+    <p class="summary"><b>The short version:</b> Wotter does not collect your personal data. There are no accounts, analytics, advertising, or tracking, and the app never connects to the internet. The drinks you log are saved in Apple Health on your device. Your goals, labels, and settings stay on your device. The developer never receives any of it.</p>
+    <p style="margin-top: 20px">Wotter is a water tracker for iPhone and iPad. This policy explains what information Wotter handles, where it goes, and the choices you have.</p>
+
+    <h3>1. Information we collect</h3>
+    <p><b>None.</b> The developer of Wotter does not operate any servers for the app and does not collect, store, sell, or share any personal information about you. The app contains no third-party analytics, advertising, crash-reporting, or tracking software, and it makes no network connections.</p>
+
+    <h3>2. Health data</h3>
+    <p>Wotter uses Apple Health, with your permission, to store and show your water intake:</p>
+    <ul>
+      <li><b>Water you log:</b> each drink is saved to Apple Health as a water sample with its amount and time. Wotter adds the drink&rsquo;s label (for example &ldquo;Coffee&rdquo;) to the sample so it can show it later.</li>
+      <li><b>Water Wotter reads:</b> Wotter reads water samples from Apple Health, including those other apps save, to show your totals, history, and awards.</li>
+      <li><b>Body weight:</b> only if you ask Wotter to suggest a goal, it reads your most recent weight from Apple Health once to calculate the suggestion. It doesn&rsquo;t store your weight.</li>
+    </ul>
+    <p>Health data is never used for advertising or marketing, never sold, and never shared with anyone. Wotter doesn&rsquo;t copy it to iCloud or any other service. Apple Health stores it on your device and, if you&rsquo;ve turned on Health in iCloud, syncs it through your own iCloud account under <a href="https://www.apple.com/legal/privacy/">Apple&rsquo;s Privacy Policy</a>.</p>
+    <p>You can change or remove Wotter&rsquo;s access at any time in the Health app or in Settings &rarr; Privacy &amp; Security &rarr; Health &rarr; Wotter.</p>
+
+    <h3>3. Information stored on your device</h3>
+    <p>To work, Wotter keeps the following on your device:</p>
+    <table class="policy-table">
+      <thead><tr><th scope="col">Data</th><th scope="col">Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Daily goals and the dates each one applied</td><td>Showing progress against the goal in effect each day</td></tr>
+        <tr><td>Drink labels (names, symbols, colors) and quick-add amounts</td><td>Labeling drinks and one-tap logging</td></tr>
+        <tr><td>Settings (unit, waking hours, reminder interval, notification preferences)</td><td>Applying your preferences</td></tr>
+        <tr><td>A summary of today (total, goal, and recent drinks)</td><td>Letting widgets and the Control Center control show your progress without reading Health</td></tr>
+        <tr><td>Which tips you&rsquo;ve seen</td><td>Not showing the same tip twice</td></tr>
+      </tbody>
+    </table>
+    <p>This data is stored in a container shared only by Wotter and its own widget. It may be included in the standard device backups you make with iCloud Backup or your computer. Those backups are controlled by you and by Apple, not by the developer. Deleting Wotter removes this data from your device; it doesn&rsquo;t remove your drinks from Apple Health.</p>
+
+    <h3>4. Network connections</h3>
+    <p>Wotter doesn&rsquo;t connect to the internet. It sends nothing to the developer or to anyone else.</p>
+
+    <h3>5. Device features and permissions</h3>
+    <ul>
+      <li><b>Notifications:</b> If you turn on reminders or the goal-reached notification, Wotter schedules local notifications on your device. No push notification service or device token is used.</li>
+      <li><b>Siri, Shortcuts, widgets, and controls:</b> Wotter offers App Shortcuts, widgets, and a Control Center control, and tells the system about drinks you log so Siri can make suggestions. Apple processes this on your device under its own privacy terms. You can manage it in Settings &rarr; Siri.</li>
+      <li><b>Diagnostics:</b> If you&rsquo;ve chosen to share analytics with app developers in Settings, Apple may give the developer crash reports and performance statistics that don&rsquo;t identify you. Apple handles this under its own privacy terms, and you can turn it off in Settings &rarr; Privacy &amp; Security &rarr; Analytics &amp; Improvements.</li>
+    </ul>
+    <p>Wotter does not access your location, contacts, photos, camera, microphone, or advertising identifier, or any health data other than water and, if you ask for a goal suggestion, body weight.</p>
+
+    <h3>6. Tracking</h3>
+    <p>Wotter does not track you across apps or websites owned by other companies, and it does not use the advertising identifier (IDFA). It never shows App Tracking Transparency prompts because it does no tracking.</p>
+
+    <h3>7. Children&rsquo;s privacy</h3>
+    <p>Wotter does not knowingly collect personal information from anyone, including children under 13 (or the equivalent minimum age in your country).</p>
+
+    <h3>8. Your rights and choices</h3>
+    <p>The developer holds no personal data about you, so there is nothing to access, correct, export, or delete on our side. You control all of Wotter&rsquo;s data, and you can:</p>
+    <ul>
+      <li>Edit or delete any drink you logged with Wotter, in Wotter or in the Health app</li>
+      <li>Change or remove Wotter&rsquo;s access to Apple Health at any time</li>
+      <li>Turn off reminders and notifications in Wotter or in Settings</li>
+      <li>Delete the app to remove its goals, labels, and settings from your device</li>
+    </ul>
+    <p>These choices apply wherever you live, including under the GDPR, UK GDPR, and CCPA/CPRA.</p>
+
+    <h3>9. Security</h3>
+    <p>Wotter&rsquo;s data and your Apple Health data are stored on your device and protected by its built-in security, including passcode-based data protection and encryption.</p>
+
+    <h3>10. Changes to this policy</h3>
+    <p>If this policy changes, the updated version will be posted at this page with a new effective date. If the app ever starts collecting personal data, this policy will be updated, and you will be told within the app before that happens.</p>
+
+    <h3>11. Contact</h3>
+    <p>If you have questions about this policy, contact <b>Matt Bonney</b> at [CONTACT EMAIL].</p>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div class="about"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg><span>Wotter</span></a>
+      <p class="fade">A water tracker that keeps your drinks in Apple Health.<br>Made by Matt Bonney.</p></div>
+    <div><h4>Product</h4><ul><li><a href="#logging">Logging</a></li><li><a href="#today">Today</a></li><li><a href="#history">History and awards</a></li><li><a href="#everywhere">Widgets and Siri</a></li><li><a href="#private">Privacy</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#limits">What&rsquo;s not there yet</a></li><li><a href="support.html">Support</a></li><li><a href="#privacy-policy">Privacy Policy</a></li></ul></div>
+  </div>
+  <div class="legal">
+    <p>&copy; 2026 Matt Bonney.</p>
+    <p>Apple, iPhone, iPad, Apple Watch, Siri, Apple Health and App Store are trademarks of Apple Inc.</p>
+  </div>
+</div></footer>
 </body>
 </html>

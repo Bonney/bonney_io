@@ -8,32 +8,69 @@
 
 html {
     scroll-behavior: smooth;
-    height: 100%;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--background);
 }
 
 body {
-    max-width: 751px;
-    background-color: var(--background);
-    color: var(--primary-text);
-    min-height: 100%;
-    margin: 0 auto;
-    padding: 20px;
+    margin: 0;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
+    background:
+        radial-gradient(90% 60% at 85% -10%, rgb(120 170 255 / 0.28), transparent 60%),
+        var(--background);
+    color: var(--primary-text);
     font-family: "Charter", Georgia, Palatino, "Palatino Linotype", Times, "Times New Roman", serif;
-    font-size: 13pt;
-    line-height: 1.5;
+    font-size: 18px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
 }
 
 a {
-    color: var(--sapphire);
+    color: inherit;
     text-decoration: underline;
-    text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: color-mix(in oklab, currentColor 55%, transparent);
+    transition: text-decoration-color 0.15s ease;
 }
 
 a:hover {
-    text-decoration-color: color-mix(in oklab, currentColor 75%, transparent);
+    text-decoration-color: currentColor;
+}
+
+:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+::selection {
+    background: var(--white);
+    color: var(--blue);
+}
+
+img {
+    display: block;
+    height: auto;
+}
+
+/* One centered column; long-form pages narrow it further. */
+.wrap {
+    width: 100%;
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-inline: max(40px, env(safe-area-inset-left, 0px));
+}
+
+@media (max-width: 600px) {
+    .wrap { padding-inline: 22px; }
+}
+
+main {
+    flex: 1;
 }
 
 article {
