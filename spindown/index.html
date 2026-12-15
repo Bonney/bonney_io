@@ -37,6 +37,8 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 :root { color-scheme: dark; background-color: #000; }
+* { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+input { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font-family: var(--sans); overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; }
 body { position: fixed; inset: 0; touch-action: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -310,6 +312,8 @@ const fg = (c) => { const m = /oklch\(\s*([\d.]+)/i.exec(c); return m && +m[1] >
 function buzz(ms) {
   if (S.settings.haptics && navigator.vibrate) { try { navigator.vibrate(ms); } catch {} }
 }
+
+document.addEventListener('selectstart', (ev) => { if (!ev.target.closest?.('input')) ev.preventDefault(); });
 
 /* ---------- State ---------- */
 let S = load() || freshState(4);
@@ -771,6 +775,9 @@ function bindMat(pid) {
   m.addEventListener('pointerleave', (ev) => { if (e.g && e.g.mode !== 'drag' && !m.hasPointerCapture(ev.pointerId)) end(true)(ev); });
   m.addEventListener('click', (ev) => { if (e.suppress) { ev.stopPropagation(); ev.preventDefault(); e.suppress = false; } }, true);
   m.addEventListener('contextmenu', (ev) => ev.preventDefault());
+  // iOS starts a text selection or the loupe on a long press even with user-select off; cancelling the
+  // touch on the life page stops that. Taps there run on pointer events, so nothing needs the click.
+  m.addEventListener('touchstart', (ev) => { if (e.page === 'main' && !ev.target.closest('button, input')) ev.preventDefault(); }, { passive: false });
 }
 
 // Which page a slide along an axis leads to from the current one.
