@@ -1,9 +1,13 @@
 ---
-title: Spindown, Now on the Web
+title: "Spindown: A Magic: The Gathering Life Counter for the Web"
 date: 2026-12-15
 ---
 
-Spindown, my *Magic* life counter, now runs in your browser. Head to [bonney.cc/spindown](https://bonney.cc/spindown/) on whatever's sitting in the middle of the table, and you've got a Commander game ready to go. No App Store, no account, nothing to install. *(Although you can add it to your Home Screen, and it'll work offline after that.)*
+Spindown started life as an iOS app. I'm an iOS developer; that's what I make. So I started building a *Magic* life counter in SwiftUI, and it was coming along nicely.
+
+But a life counter is a funny kind of app. It doesn't live on *your* phone, it lives on whichever device ends up in the middle of the table. And not everyone at a Commander table has an iPhone. Some have Android phones, some have an iPad, some have a laptop, and some would just rather not install an app to keep score for one game.
+
+The thing that runs on all of those is a web browser. So Spindown is a website now: [bonney.cc/spindown](https://bonney.cc/spindown/). No App Store, no account, nothing to install. Open it on whatever's handy, and you've got a game ready to go. *(If you do want it to feel like an app, you can add it to your Home Screen, and it'll work offline after that.)*
 
 ![A four-player game of Spindown in the browser]({{ "/src/images/assets/spindown-web-table.png" | relative_url }})
 
