@@ -40,24 +40,25 @@
 }
 
 @media (prefers-color-scheme: dark) {
+    /* The deep bonney blue as the ground, with white type. */
     :root {
-        --background: #2c2a28;
-        --surface: rgb(255 255 255 / 0.03);
-        --surface-hover: rgb(255 255 255 / 0.08);
-        --surface-solid: #211f1e;
-        --primary-text: #dfdfdf;
-        --secondary-text: #9a9a9a;
-        --subtitle-text: #bdbdbd;
-        --tertiary-text: #7d7a77;
-        --line: #3c3a38;
-        --line-strong: #4a4846;
-        --accent: #8fb3ff;
-        --accent-soft: rgb(143 179 255 / 0.14);
-        --code-bg: #211f1e;
-        --pill-bg: rgb(255 255 255 / 0.08);
+        --background: var(--blue);
+        --surface: rgb(10 30 90 / 0.22);
+        --surface-hover: rgb(10 30 90 / 0.38);
+        --surface-solid: var(--blue-deep);
+        --primary-text: #ffffff;
+        --secondary-text: #c5d4f2;
+        --subtitle-text: #dfe8fa;
+        --tertiary-text: #8fa8dc;
+        --line: rgb(255 255 255 / 0.18);
+        --line-strong: rgb(255 255 255 / 0.28);
+        --accent: var(--sky);
+        --accent-soft: rgb(159 194 255 / 0.16);
+        --code-bg: var(--blue-deep);
+        --pill-bg: rgb(255 255 255 / 0.12);
 
         --ruby: #ff8a8a;
-        --sapphire: var(--sky);
+        --sapphire: #ffffff;
         --emerald: #7ee2a8;
         --amethyst: #c3a8ff;
         --topaz: #ffc27a;
