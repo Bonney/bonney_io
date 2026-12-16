@@ -48,3 +48,47 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Cross-posts new posts to Mastodon and Bluesky once they're live, then
+  # commits _data/syndication.yml so nothing is posted twice.
+  # Setup and rules: .github/scripts/syndicate.rb.
+  syndicate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    needs: deploy
+    permissions:
+      contents: write
+    steps:
+      # Latest main, not the pushed commit, so the record of what's
+      # already posted includes commits from earlier runs.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Cross-post new posts
+        env:
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: bundle exec ruby .github/scripts/syndicate.rb
+
+      # Runs even if one service failed, to keep what the other posted.
+      - name: Commit the record of cross-posts
+        if: always()
+        run: |
+          git add _data/syndication.yml 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record cross-posts to Mastodon and Bluesky"
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git pull --rebase
+          done
+          exit 1
