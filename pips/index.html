@@ -1,0 +1,170 @@
+---
+layout: base
+title: Pips — Mana base calculator for Magic
+description: "Work out how many of each basic land your Magic: The Gathering deck needs, from the mana costs and curve of your spells."
+---
+<link rel="stylesheet" href="/pips/pips.css?v={{ site.time | date: '%s' }}">
+
+<div class="pips">
+    <header class="pips-head">
+        <img src="/src/images/Pips-iOS.png" width="56" height="56" alt="">
+        <div>
+            <p class="eyebrow">For Magic: The Gathering</p>
+            <h1>Pips</h1>
+            <p class="lead">Work out how many of each basic land to play, from the mana costs and curve of your spells.</p>
+        </div>
+    </header>
+
+    <div class="pips-grid">
+        <div class="pips-inputs">
+            <section class="card panel" aria-labelledby="deck-title">
+                <div class="panel-head">
+                    <h2 id="deck-title">Deck</h2>
+                    <p class="muted" id="deck-summary"></p>
+                </div>
+
+                <div class="fields">
+                    <fieldset class="field">
+                        <legend>Format</legend>
+                        <div class="seg" id="format">
+                            <label><input type="radio" name="format" value="limited"><span>Limited</span></label>
+                            <label><input type="radio" name="format" value="constructed"><span>Constructed</span></label>
+                            <label><input type="radio" name="format" value="commander"><span>Commander</span></label>
+                        </div>
+                    </fieldset>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="cards">Cards</label>
+                            <div class="stepper">
+                                <button type="button" data-step="-1" aria-label="One fewer card">&minus;</button>
+                                <input id="cards" type="number" inputmode="numeric" min="20" max="250" aria-describedby="cards-hint">
+                                <button type="button" data-step="1" aria-label="One more card">+</button>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="lands">Lands</label>
+                            <div class="stepper">
+                                <button type="button" data-step="-1" aria-label="One fewer land">&minus;</button>
+                                <input id="lands" type="number" inputmode="numeric" min="0" max="99" aria-describedby="lands-hint">
+                                <button type="button" data-step="1" aria-label="One more land">+</button>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="ramp">Cheap draw &amp; ramp</label>
+                            <div class="stepper">
+                                <button type="button" data-step="-1" aria-label="One fewer">&minus;</button>
+                                <input id="ramp" type="number" inputmode="numeric" min="0" max="99" aria-describedby="ramp-hint">
+                                <button type="button" data-step="1" aria-label="One more">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="hint" id="cards-hint">Picking a format sets the usual size; change it for a 41-card draft deck or anything else. In Commander, this counts your commander.</p>
+                    <p class="hint" id="lands-hint"></p>
+                    <p class="hint" id="ramp-hint">Cantrips, mana dorks and other one- and two-mana spells that find lands. Each lowers the suggestion by about a quarter of a land.</p>
+
+                    <fieldset class="field">
+                        <legend>Assume you&rsquo;re</legend>
+                        <div class="seg" id="turn-order">
+                            <label><input type="radio" name="draw" value="play"><span>On the play</span></label>
+                            <label><input type="radio" name="draw" value="draw"><span>On the draw</span></label>
+                        </div>
+                    </fieldset>
+                </div>
+            </section>
+
+            <section class="card panel" aria-labelledby="spells-title">
+                <div class="panel-head">
+                    <h2 id="spells-title">Spells</h2>
+                    <p class="muted" id="spells-summary"></p>
+                </div>
+
+                <details class="import" id="import">
+                    <summary>Import a decklist</summary>
+                    <div class="import-body">
+                        <label for="import-text" class="hint">Paste a list from Arena, Moxfield or Archidekt. Card names are looked up on <a href="https://scryfall.com">Scryfall</a>; lines like <code>4 1WW</code> work too. This replaces your spells and lands.</label>
+                        <textarea id="import-text" rows="8" spellcheck="false" placeholder="4 Lightning Bolt&#10;4 Counterspell&#10;10 Island&#10;8 Mountain"></textarea>
+                        <div class="import-actions">
+                            <button type="button" class="pill strong" id="import-go">Import</button>
+                            <p class="hint" id="import-status" role="status"></p>
+                        </div>
+                    </div>
+                </details>
+
+                <div class="rows spells" role="table" aria-label="Spells">
+                    <div class="row head" role="row">
+                        <span role="columnheader">Qty</span>
+                        <span role="columnheader">Cost</span>
+                        <span role="columnheader">Name</span>
+                        <span role="columnheader" class="r" title="Chance to have the colors on the turn matching its mana value, if you hit your land drops">On curve</span>
+                        <span role="columnheader"><span class="visually-hidden">Remove</span></span>
+                    </div>
+                    <div id="spell-rows" role="rowgroup"></div>
+                </div>
+                <div class="panel-foot">
+                    <button type="button" class="pill" id="add-spell">+ Add spell</button>
+                    <span class="spacer"></span>
+                    <button type="button" class="pill quiet" id="load-example">Example</button>
+                    <button type="button" class="pill quiet" id="clear">Clear</button>
+                </div>
+            </section>
+
+            <section class="card panel" aria-labelledby="nonbasic-title">
+                <div class="panel-head">
+                    <h2 id="nonbasic-title">Nonbasic lands</h2>
+                    <p class="muted">Optional</p>
+                </div>
+                <p class="hint">Dual lands and other nonbasics count toward your lands, and as a source of each color they make. Pips fills the rest with basics.</p>
+                <div class="rows nonbasics" role="table" aria-label="Nonbasic lands">
+                    <div id="nonbasic-rows" role="rowgroup"></div>
+                </div>
+                <div class="panel-foot">
+                    <button type="button" class="pill" id="add-nonbasic">+ Add nonbasic land</button>
+                </div>
+            </section>
+        </div>
+
+        <aside class="pips-results" aria-label="Results">
+            <section class="card panel results" id="results" aria-labelledby="results-title">
+                <div class="panel-head">
+                    <h2 id="results-title">Basic lands</h2>
+                    <div class="seg small" id="method" role="radiogroup" aria-label="Split basics by">
+                        <label><input type="radio" name="method" value="curve"><span>By curve</span></label>
+                        <label><input type="radio" name="method" value="pips"><span>By pips</span></label>
+                    </div>
+                </div>
+                <ol class="basics" id="basics" aria-live="polite"></ol>
+                <p class="empty muted" id="basics-empty" hidden>Add spells with colored mana costs to see your basics.</p>
+                <dl class="stats" id="stats"></dl>
+                <ul class="warnings" id="warnings"></ul>
+                <div class="panel-foot">
+                    <button type="button" class="pill" id="copy-list">Copy basics</button>
+                    <button type="button" class="pill" id="copy-link">Copy link</button>
+                    <span class="hint" id="copy-status" role="status"></span>
+                </div>
+            </section>
+
+            <section class="card panel" aria-labelledby="curve-title">
+                <div class="panel-head">
+                    <h2 id="curve-title">Mana curve</h2>
+                    <p class="muted" id="curve-summary"></p>
+                </div>
+                <div class="curve" id="curve" role="list" aria-label="Spells by mana value"></div>
+                <div class="curve-tip" id="curve-tip" role="tooltip" hidden></div>
+            </section>
+        </aside>
+    </div>
+
+    <section class="pips-about prose" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <p>For every spell, Pips asks one question: if you hit your land drops, what are the chances the lands in your hand make the colors to cast it on the turn that matches its mana value? A <span class="ms ms-cost ms-1"></span><span class="ms ms-cost ms-w"></span><span class="ms ms-cost ms-w"></span> spell needs two white sources among the cards you&rsquo;ve seen by turn three. That&rsquo;s the same question behind Frank Karsten&rsquo;s tables of colored sources, worked out exactly for your deck size, land count, and whether you&rsquo;re on the play or the draw.</p>
+        <p><strong>By curve</strong> hands out your basics one at a time, each to the color that most raises the number of spells you can cast on curve. Every color you play gets at least three sources (five in Commander), so a splash is never left with nothing. <strong>By pips</strong> splits the basics in proportion to how many of each colored pip your spells have, the way most land calculators do.</p>
+        <p>The suggested land count comes from Karsten&rsquo;s 2022 analysis: about 19.6 lands plus 1.9 for each point of average mana value in 60 cards, 31.4 plus 3.1 for a 99-card Commander library, scaled to your deck size. That gives the usual 17 lands in a 40-card Limited deck, and a touch more at 41 or 42. Cheap card draw and ramp each take off a little over a quarter of a land.</p>
+        <p>Some details. <span class="ms ms-cost ms-x"></span> counts as zero on the curve, but Pips expects an X spell a turn later for each X. Hybrid pips like <span class="ms ms-cost ms-wu"></span> can be paid by either color. Phyrexian <span class="ms ms-cost ms-wp"></span> and <span class="ms ms-cost ms-2w"></span> pips can be paid without the color, so they only nudge the split by pips. <span class="ms ms-cost ms-c"></span> needs colorless mana, which Pips fills with Wastes. Mulligans, mana rocks and dorks aren&rsquo;t modeled. For a fetch land, mark the colors it can find.</p>
+        <p>Pips is also an app for iPhone. <a href="https://apps.apple.com/us/app/mtg-land-calculator/id6738631853">Get it on the App Store</a>.</p>
+    </section>
+</div>
+
+<a class="pips-bar" id="pips-bar" href="#results" hidden></a>
+
+<script type="module" src="/pips/pips.js?v={{ site.time | date: '%s' }}"></script>
