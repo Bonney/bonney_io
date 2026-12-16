@@ -45,10 +45,29 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; }
 
-/* The table fills the whole screen: a grid of seats, each mat turned to face its player. */
-#field { position: absolute; inset: 0; display: grid; gap: var(--gap); }
-.cell { position: relative; container-type: size; border-radius: var(--r); overflow: hidden; min-width: 0; min-height: 0; }
-.mat { position: absolute; inset: 0; container-type: size; overflow: hidden; touch-action: none; transition: filter .4s; }
+/* The table fills the safe area: a grid of seats, each mat turned to face its player. */
+:root { --sa-t: env(safe-area-inset-top, 0px); --sa-r: env(safe-area-inset-right, 0px); --sa-b: env(safe-area-inset-bottom, 0px); --sa-l: env(safe-area-inset-left, 0px); }
+#field { position: absolute; inset: 0; display: grid; gap: var(--gap); padding: var(--sa-t) var(--sa-r) var(--sa-b) var(--sa-l); }
+.cell { position: relative; container-type: size; border-radius: var(--r); min-width: 0; min-height: 0; --et: 0px; --er: 0px; --eb: 0px; --el: 0px; }
+.mat { position: absolute; inset: 0; container-type: size; overflow: hidden; border-radius: var(--r); touch-action: none; transition: filter .4s; }
+/* Each seat glows out into the safe-area margins beside it (notch, home bar, rounded corners), fading
+   to black at the screen edge. Layout tags the screen edges a seat touches with et/er/eb/el. */
+.cell.et { --et: var(--sa-t); } .cell.er { --er: var(--sa-r); } .cell.eb { --eb: var(--sa-b); } .cell.el { --el: var(--sa-l); }
+.cell::before {
+  content: ""; position: absolute; pointer-events: none; border-radius: var(--r); transition: filter .4s;
+  inset: calc(-1 * var(--et)) calc(-1 * var(--er)) calc(-1 * var(--eb)) calc(-1 * var(--el));
+  background: var(--glow);
+  --m: rgb(0 0 0 / .35);
+  --mask: linear-gradient(to bottom, transparent, var(--m) calc(var(--et) * .45), #000 var(--et)),
+    linear-gradient(to top, transparent, var(--m) calc(var(--eb) * .45), #000 var(--eb)),
+    linear-gradient(to right, transparent, var(--m) calc(var(--el) * .45), #000 var(--el)),
+    linear-gradient(to left, transparent, var(--m) calc(var(--er) * .45), #000 var(--er));
+  -webkit-mask: var(--mask); -webkit-mask-composite: source-in;
+  mask: var(--mask); mask-composite: intersect;
+}
+.night .cell { --glow: color-mix(in oklab, var(--bg) 45%, #000); }
+.bright .cell { --glow: color-mix(in oklab, var(--bg) 70%, #000); }
+.cell:has(.mat.dead)::before { filter: saturate(.2) brightness(.6); }
 .cell.r180 .mat { transform: rotate(180deg); }
 .cell.r90 .mat, .cell.r270 .mat { inset: auto; left: 50%; top: 50%; width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(90deg); }
 .cell.r270 .mat { transform: translate(-50%, -50%) rotate(-90deg); }
@@ -66,6 +85,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .bright .mat { background: linear-gradient(180deg, oklch(from var(--bg) calc(l + .07) calc(c * .9) h), var(--bg) 70%); }
   .menup { background: oklch(from var(--bg) .2 calc(c * .3) h); }
   .flash { background: oklch(from var(--tint, black) calc(l * .75) c h); }
+  .night .cell { --glow: oklch(from var(--bg) calc(l * .5) calc(c * .9) h); }
+  .bright .cell { --glow: oklch(from var(--bg) calc(l * .75) c h); }
   .nameform input:focus { outline-color: oklch(from var(--bg) .8 c h); }
 }
 .night .mat { background: var(--mesh, var(--tint)); }
@@ -623,20 +644,32 @@ function layout() {
   field.style.gridTemplateColumns = L.c;
   field.style.gridTemplateRows = L.r;
   field.style.gridTemplateAreas = L.a.map((r) => `"${r}"`).join(' ');
+  const rows = L.a.map((r) => r.split(' '));
   S.players.forEach((p, i) => {
     const e = els[p.id];
     if (!e) return;
     e.rot = (L.s[i] + (p.flip ? 180 : 0)) % 360;
     e.cell.style.gridArea = AREAS[i];
-    e.cell.className = `cell r${e.rot}`;
+    // Which screen edges this seat touches, so it can glow into the safe area beyond them.
+    const at = (r, c) => rows[r][c] === AREAS[i];
+    const last = rows.length - 1, lastC = rows[0].length - 1;
+    const edges = [
+      rows[0].some((_, c) => at(0, c)) && 'et', rows.some((_, r) => at(r, lastC)) && 'er',
+      rows[last].some((_, c) => at(last, c)) && 'eb', rows.some((_, r) => at(r, 0)) && 'el',
+    ].filter(Boolean);
+    e.cell.className = `cell r${e.rot} ${edges.join(' ')}`;
   });
   placeHub();
 }
 
 let hubPos = { x: 0, y: 0 };
 function placeHub() {
-  let x = innerWidth / 2, y = innerHeight / 2;
-  if (S.players.length === 1) { x = innerWidth - 44; y = 44; } // keep the life total clear
+  // Centre on the table, which sits inside the safe area.
+  const b = field.getBoundingClientRect(), cs = getComputedStyle(field);
+  const t = b.top + parseFloat(cs.paddingTop), r = b.right - parseFloat(cs.paddingRight);
+  const bt = b.bottom - parseFloat(cs.paddingBottom), l = b.left + parseFloat(cs.paddingLeft);
+  let x = (l + r) / 2, y = (t + bt) / 2;
+  if (S.players.length === 1) { x = r - 44; y = t + 44; } // keep the life total clear
   hubPos = { x, y };
   hub.style.left = `${x}px`;
   hub.style.top = `${y}px`;
@@ -653,7 +686,7 @@ function update(pid) {
   e.num.style.setProperty('--chars', txt.length);
   e.pm.textContent = q < 0 ? -q : '';
   e.pp.textContent = q > 0 ? q : '';
-  e.mat.style.setProperty('--bg', p.color);
+  e.cell.style.setProperty('--bg', p.color);
   e.mat.style.setProperty('--mesh', mesh(p.id, p.color));
   e.mat.style.setProperty('--fg', fg(p.color));
   e.srs[0].textContent = `${p.name}: lose 1 life (life ${txt})`;
