@@ -47,20 +47,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* The table fills the safe area: a grid of seats, each mat turned to face its player. */
 :root { --sa-t: env(safe-area-inset-top, 0px); --sa-r: env(safe-area-inset-right, 0px); --sa-b: env(safe-area-inset-bottom, 0px); --sa-l: env(safe-area-inset-left, 0px); }
-#field { position: absolute; inset: 0; display: grid; gap: var(--gap); padding: var(--sa-t) var(--sa-r) var(--sa-b) var(--sa-l); }
-.cell { position: relative; container-type: size; border-radius: var(--r); min-width: 0; min-height: 0; --et: 0px; --er: 0px; --eb: 0px; --el: 0px; }
+/* A little extra room on every side keeps the seats clear of the notch, home bar and browser toolbars. */
+#field { --edge: 10px; position: absolute; inset: 0; display: grid; gap: var(--gap);
+  padding: calc(var(--sa-t) + var(--edge)) calc(var(--sa-r) + var(--edge)) calc(var(--sa-b) + var(--edge)) calc(var(--sa-l) + var(--edge)); }
+.cell { position: relative; container-type: size; border-radius: var(--r); min-width: 0; min-height: 0; }
 .mat { position: absolute; inset: 0; container-type: size; overflow: hidden; border-radius: var(--r); touch-action: none; transition: filter .4s; }
-/* Each seat fills the safe-area margins beside it (notch, home bar, browser toolbars) with a deeper
-   shade of its player's color. Layout tags the screen edges a seat touches with et/er/eb/el. */
-.cell.et { --et: var(--sa-t); } .cell.er { --er: var(--sa-r); } .cell.eb { --eb: var(--sa-b); } .cell.el { --el: var(--sa-l); }
-.cell::before {
-  content: ""; position: absolute; pointer-events: none; border-radius: var(--r); transition: filter .4s;
-  inset: calc(-1 * var(--et)) calc(-1 * var(--er)) calc(-1 * var(--eb)) calc(-1 * var(--el));
-  background: var(--glow);
-}
-.night .cell { --glow: color-mix(in oklab, var(--bg) 45%, #000); }
-.bright .cell { --glow: color-mix(in oklab, var(--bg) 70%, #000); }
-.cell:has(.mat.dead)::before { filter: saturate(.2) brightness(.6); }
 .cell.r180 .mat { transform: rotate(180deg); }
 .cell.r90 .mat, .cell.r270 .mat { inset: auto; left: 50%; top: 50%; width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(90deg); }
 .cell.r270 .mat { transform: translate(-50%, -50%) rotate(-90deg); }
@@ -78,8 +69,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .bright .mat { background: linear-gradient(180deg, oklch(from var(--bg) calc(l + .07) calc(c * .9) h), var(--bg) 70%); }
   .menup { background: oklch(from var(--bg) .2 calc(c * .3) h); }
   .flash { background: oklch(from var(--tint, black) calc(l * .75) c h); }
-  .night .cell { --glow: oklch(from var(--bg) calc(l * .5) calc(c * .9) h); }
-  .bright .cell { --glow: oklch(from var(--bg) calc(l * .75) c h); }
   .nameform input:focus { outline-color: oklch(from var(--bg) .8 c h); }
 }
 .night .mat { background: var(--mesh, var(--tint)); }
@@ -637,20 +626,12 @@ function layout() {
   field.style.gridTemplateColumns = L.c;
   field.style.gridTemplateRows = L.r;
   field.style.gridTemplateAreas = L.a.map((r) => `"${r}"`).join(' ');
-  const rows = L.a.map((r) => r.split(' '));
   S.players.forEach((p, i) => {
     const e = els[p.id];
     if (!e) return;
     e.rot = (L.s[i] + (p.flip ? 180 : 0)) % 360;
     e.cell.style.gridArea = AREAS[i];
-    // Which screen edges this seat touches, so it can glow into the safe area beyond them.
-    const at = (r, c) => rows[r][c] === AREAS[i];
-    const last = rows.length - 1, lastC = rows[0].length - 1;
-    const edges = [
-      rows[0].some((_, c) => at(0, c)) && 'et', rows.some((_, r) => at(r, lastC)) && 'er',
-      rows[last].some((_, c) => at(last, c)) && 'eb', rows.some((_, r) => at(r, 0)) && 'el',
-    ].filter(Boolean);
-    e.cell.className = `cell r${e.rot} ${edges.join(' ')}`;
+    e.cell.className = `cell r${e.rot}`;
   });
   placeHub();
 }
