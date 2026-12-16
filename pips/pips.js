@@ -1,4 +1,4 @@
-import { analyze, parseCost, formatCost, suggestLands, turnFor, deckSize, librarySize, FORMATS, MIN_CARDS, MAX_CARDS, BASICS, COLOR_NAMES, COLORS } from './mana.js';
+import { analyze, analyzePips, parseCost, formatCost, suggestLands, turnFor, deckSize, librarySize, FORMATS, MIN_CARDS, MAX_CARDS, BASICS, COLOR_NAMES, COLORS } from './mana.js';
 
 const STORE = 'pips:v1';
 const $ = id => document.getElementById(id);
@@ -13,6 +13,7 @@ const EXAMPLE = {
 };
 
 const blank = () => ({
+    mode: state?.mode, pips: {},
     format: state?.format ?? 'limited', cards: state?.cards, lands: 0, landsAuto: true, ramp: 0,
     onDraw: state?.onDraw ?? false, method: state?.method ?? 'curve',
     spells: [{ qty: 1, cost: '', name: '' }], nonbasics: [],
@@ -38,6 +39,8 @@ function clean(s) {
         ramp: int(s?.ramp),
         onDraw: !!s?.onDraw,
         method: s?.method === 'pips' ? 'pips' : 'curve',
+        mode: s?.mode === 'pips' ? 'pips' : 'spells',
+        pips: Object.fromEntries(COLORS.map(c => [c, int(s?.pips?.[c], 0, 999)])),
         spells: (Array.isArray(s?.spells) ? s.spells : []).slice(0, 250).map(r => ({
             qty: int(r?.qty, 1), cost: str(r?.cost, 40), name: str(r?.name, 80),
         })),
@@ -53,6 +56,7 @@ function clean(s) {
 // Share links: the deck as base64url JSON in the hash.
 function encode(s) {
     const compact = {
+        q: s.mode === 'pips' ? 1 : 0, p: COLORS.map(c => s.pips[c]),
         f: s.format, c: s.cards, l: s.lands, a: s.landsAuto ? 1 : 0, r: s.ramp, d: s.onDraw ? 1 : 0, m: s.method,
         s: s.spells.filter(r => r.cost || r.name).map(r => [r.qty, r.cost, r.name]),
         n: s.nonbasics.map(r => [r.qty, r.name, r.colors.join('')]),
@@ -67,6 +71,8 @@ function decode(text) {
     const bin = atob(text.replace(/-/g, '+').replace(/_/g, '/'));
     const json = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
     return clean({
+        mode: json.q === 1 ? 'pips' : 'spells',
+        pips: Object.fromEntries(COLORS.map((c, i) => [c, Array.isArray(json.p) ? json.p[i] : 0])),
         format: json.f, cards: json.c, lands: json.l, landsAuto: json.a !== 0, ramp: json.r, onDraw: json.d === 1, method: json.m,
         spells: (json.s || []).map(r => ({ qty: r?.[0], cost: r?.[1], name: r?.[2] })),
         nonbasics: (json.n || []).map(r => ({ qty: r?.[0], name: r?.[1], colors: String(r?.[2] ?? '').split('') })),
@@ -133,6 +139,12 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 // ---------------------------------------------------------------- Deck panel
 
 function renderDeck() {
+    document.querySelector(`input[name="mode"][value="${state.mode}"]`).checked = true;
+    $('pips').dataset.mode = state.mode;
+    $('mode-hint').textContent = state.mode === 'pips'
+        ? 'Quick: type the total pips for each color.'
+        : 'Most accurate: enter each spell’s mana cost.';
+    for (const c of COLORS) { const i = $(`pip-${c}`); if (i) i.value = state.pips[c] || ''; }
     document.querySelector(`input[name="format"][value="${state.format}"]`).checked = true;
     document.querySelector(`input[name="draw"][value="${state.onDraw ? 'draw' : 'play'}"]`).checked = true;
     document.querySelector(`input[name="method"][value="${state.method}"]`).checked = true;
@@ -150,6 +162,11 @@ function renderDeckHints() {
     const sug = suggestion();
     const hint = $('lands-hint');
     hint.replaceChildren();
+    if (state.mode === 'pips') {
+        hint.textContent = 'Enter your land count. Pip totals don’t include a curve, so Pips can’t suggest one.';
+        $('deck-summary').textContent = `${state.lands} lands in ${state.cards} cards`;
+        return;
+    }
     if (!result.spellCount) {
         hint.textContent = 'Add spells and Pips suggests a land count from your curve.';
     } else if (state.landsAuto) {
@@ -295,16 +312,58 @@ function renderNonbasics() {
     $('nonbasic-rows').replaceChildren(...state.nonbasics.map(nonbasicRow));
 }
 
+// ---------------------------------------------------------------- Pip totals
+
+function renderPipRows() {
+    const inputs = [];
+    $('pip-rows').replaceChildren(...COLORS.map((c, i) => {
+        const input = el('input', {
+            type: 'text', id: `pip-${c}`, inputmode: 'numeric', pattern: '[0-9]*', autocomplete: 'off',
+            value: state.pips[c] || '', placeholder: '0', 'aria-label': `${COLOR_NAMES[c]} pips`,
+        });
+        inputs.push(input);
+        input.addEventListener('focus', () => input.select());
+        input.addEventListener('input', () => {
+            const digits = input.value.replace(/\D/g, '').slice(0, 3);
+            if (digits !== input.value) input.value = digits;
+            state.pips[c] = digits ? Number(digits) : 0;
+            changed();
+        });
+        // Return and the arrow keys move between colors, like Tab.
+        input.addEventListener('keydown', e => {
+            const go = d => { e.preventDefault(); inputs[(i + d + inputs.length) % inputs.length].focus(); };
+            if (e.key === 'Enter' || e.key === 'ArrowDown') go(e.shiftKey ? -1 : 1);
+            else if (e.key === 'ArrowUp') go(-1);
+        });
+        return el('label', { class: 'pip-row', for: `pip-${c}` },
+            symbol(c.toLowerCase()), el('span', { class: 'label', text: COLOR_NAMES[c] }), input,
+            el('span', { class: 'out', id: `pip-out-${c}` }));
+    }));
+}
+
+function renderPipOutputs() {
+    const total = COLORS.reduce((a, c) => a + (state.pips[c] || 0), 0);
+    $('pips-summary').textContent = total ? plural(total, 'pip', 'pips') : '';
+    for (const c of COLORS) {
+        const n = result.basics?.[c];
+        $(`pip-out-${c}`).textContent = state.pips[c] && n != null ? `${n} ${n === 1 ? BASICS[c][0] : BASICS[c][1]}` : '';
+    }
+}
+
 // ---------------------------------------------------------------- Results
 
 function renderResults() {
     const list = $('basics');
     const r = result;
     $('basics-empty').hidden = r.colors.length > 0;
+    $('basics-empty').textContent = state.mode === 'pips'
+        ? 'Enter pip totals to see your basics.'
+        : 'Add spells with colored mana costs to see your basics.';
     list.replaceChildren(...r.perColor.map(pc => {
         const [one, many] = BASICS[pc.color];
         const meta = [];
         if (pc.weight) meta.push(plural(+pc.weight.toFixed(1), 'pip', 'pips'));
+        if (pc.share != null) meta.push(`${pct(pc.share)} of pips`);
         if (pc.sources !== pc.basics) meta.push(plural(pc.sources, 'source', 'sources'));
         const lines = [
             el('p', { class: 'basic-count' }, el('strong', { text: String(pc.basics) }), ` ${pc.basics === 1 ? one : many}`),
@@ -398,6 +457,13 @@ function wireCurve() {
 // ---------------------------------------------------------------- Update loop
 
 function compute() {
+    if (state.mode === 'pips') {
+        result = analyzePips(state);
+        renderDeckHints();
+        renderResults();
+        renderPipOutputs();
+        return;
+    }
     result = analyze(state);
     if (state.landsAuto) {
         const sug = suggestion();
@@ -590,6 +656,14 @@ function wire() {
             setCards(FORMATS[input.value].cards);
         });
     }
+    for (const input of document.querySelectorAll('input[name="mode"]')) {
+        input.addEventListener('change', () => {
+            state.mode = input.value;
+            renderDeck();
+            changed();
+            if (state.mode === 'pips') $('pip-W').focus();
+        });
+    }
     for (const input of document.querySelectorAll('input[name="draw"]')) {
         input.addEventListener('change', () => { state.onDraw = input.value === 'draw'; changed(); });
     }
@@ -676,6 +750,7 @@ function wire() {
 }
 
 function renderAll() {
+    renderPipRows();
     renderDeck();
     renderSpells();
     renderNonbasics();

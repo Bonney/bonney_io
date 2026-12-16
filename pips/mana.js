@@ -372,6 +372,26 @@ export function analyze({ format = 'constructed', cards, lands = 0, onDraw = fal
     };
 }
 
+/**
+ * Quick mode: no spells, just the total colored pips per color. Lands are
+ * split in proportion to pips, with at least one of each color entered.
+ */
+export function analyzePips({ format = 'constructed', cards, lands = 0, pips = {} }) {
+    const library = librarySize(format, cards);
+    const L = int(lands, library);
+    const weights = Object.fromEntries(COLORS.map(c => [c, int(pips[c], 999)]));
+    const colors = COLORS.filter(c => weights[c] > 0);
+    const total = colors.reduce((a, c) => a + weights[c], 0);
+    const floors = Object.fromEntries(colors.map(c => [c, L >= colors.length ? 1 : 0]));
+    const basics = colors.length && L ? proportional(colors, weights, L, floors) : {};
+    return {
+        mode: 'pips', library, lands: L, basicsTotal: L, nonbasics: 0,
+        colors, basics, weights, totalPips: total,
+        perColor: colors.map(c => ({ color: c, basics: basics[c] || 0, sources: basics[c] || 0, weight: weights[c], share: weights[c] / total, hardest: null })),
+        spellCount: 0, avgMV: 0, curve: [], onCurve: null, rowChance: [], warnings: [],
+    };
+}
+
 function identity(mask) {
     const cs = COLORS.filter(c => c !== 'C' && (mask & BIT[c]));
     if (cs.length > 1) return 'M';
