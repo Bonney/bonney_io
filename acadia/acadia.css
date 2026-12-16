@@ -1,0 +1,51 @@
+/*
+  Acadia: the color theme, and the two parts only this page has.
+  Everything else comes from app-page.css. See /design.md.
+*/
+
+/* Light mode: pale violet, from the icon. */
+@media (prefers-color-scheme: light) {
+    :root:has([data-app="acadia"]) {
+        --background: #f3eeff;
+        --secondary-text: #676378;
+        --accent: #3200d6;
+        --accent-soft: rgb(50 0 214 / 0.1);
+        --code-bg: #e4dcfa;
+    }
+}
+
+/* Dark mode: deep violet with a pale cyan accent. */
+@media (prefers-color-scheme: dark) {
+    :root:has([data-app="acadia"]) {
+        --background: #42249f;
+        --surface: rgb(18 4 78 / 0.24);
+        --surface-hover: rgb(18 4 78 / 0.4);
+        --surface-solid: #351b88;
+        --primary-text: #ffffff;
+        --subtitle-text: #e9e3fc;
+        --secondary-text: #d3c9f5;
+        --tertiary-text: #a291e0;
+        --accent: #8eeaf3;
+        --accent-soft: rgb(142 234 243 / 0.16);
+        --code-bg: #2d1576;
+        --pill-bg: rgb(255 255 255 / 0.12);
+        --ruby: #ffd27a;
+    }
+}
+
+/* Show enough of each phone to include the playback controls. */
+[data-app="acadia"] .stage { --crop: 750 / 1300; }
+
+/* iPhone Duo: one wide picture, shown whole. */
+[data-app="acadia"] .duo { padding-bottom: clamp(28px, 5vw, 56px); }
+[data-app="acadia"] .duo img { flex-basis: 860px; aspect-ratio: auto; }
+
+/* Sideloading: the File Info report. */
+.notes { display: flex; flex-direction: column; gap: 14px; }
+.report { list-style: none; padding-block: 10px; font-size: 16px; }
+.report li { display: flex; gap: 12px; padding-block: 10px; }
+.report li + li { border-top: 1px solid var(--line); }
+.report li::before { content: "✓"; flex: none; width: 1em; text-align: center; font-weight: 700; color: var(--accent); }
+.report li.warn::before { content: "!"; color: var(--ruby); }
+
+.card + .report { margin-top: 16px; }

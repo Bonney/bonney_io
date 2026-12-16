@@ -1,10 +1,16 @@
-This repo contains the source for [bonney.cc](https://bonney.cc).
+The source for [bonney.cc](https://bonney.cc).
+
+## Design system
+
+See [design.md](design.md) for colors, type and components. It's also a page on
+the site, at `/design.html`. Update it when you change the shared CSS.
 
 ## Cross-posting to Mastodon and Bluesky
 
 After each deploy, the `syndicate` job in `.github/workflows/jekyll.yml` posts
 new posts to Mastodon and Bluesky, then commits `_data/syndication.yml` with
-links to the copies so nothing is posted twice. Remember to pull afterwards.
+links to the copies so nothing is posted twice. Pull after a deploy to get that
+commit.
 
 - Only posts dated on or after `syndication.since` in `_config.yml` are posted.
 - `syndicate: false` in a post's front matter skips it.
@@ -27,4 +33,4 @@ One-time setup, from this folder:
    gh secret set BLUESKY_APP_PASSWORD
    ```
 
-A service without its secret is skipped, so either can be set up first.
+If a service has no secret, it's skipped. You can set up just one.

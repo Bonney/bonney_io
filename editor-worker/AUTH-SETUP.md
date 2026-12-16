@@ -1,8 +1,8 @@
 # Sign in with GitHub: one-time setup
 
-The editor signs in through a GitHub App. Its tokens can only reach the
-repositories the app is installed on and expire after eight hours. The Worker
-(`src/worker.js`) refreshes them from an encrypted, HttpOnly cookie.
+The editor uses a GitHub App for sign-in. Its tokens only work on repositories
+where the app is installed, and they expire after eight hours. The Worker
+(`src/worker.js`) renews them using an encrypted, HttpOnly cookie.
 
 ## 1. Create the GitHub App
 
@@ -33,9 +33,9 @@ repositories** → `Bonney/bonneycc` → **Install**.
 
 ## 3. Give the Worker the app's credentials
 
-The client ID is public and lives in `wrangler.jsonc` as `GITHUB_CLIENT_ID`,
-next to `ALLOWED_LOGINS` (who may sign in). The client secret is a wrangler
-secret. From `editor-worker/`, run this and paste it when asked:
+The client ID isn't secret. It goes in `wrangler.jsonc` as `GITHUB_CLIENT_ID`,
+next to `ALLOWED_LOGINS`, the list of accounts that can sign in. To save the
+client secret, run this from `editor-worker/` and paste it when asked:
 
 ```bash
 npx wrangler@4 secret put GITHUB_CLIENT_SECRET
@@ -55,12 +55,12 @@ app the first time you sign in.
 - Delete the old fine-grained token at <https://github.com/settings/personal-access-tokens>.
 - Delete the **bonney.cc editor** passkey from the Passwords app. The editor
   no longer uses it.
-- To cut off every session at once, revoke the app's access at
+- To sign out everywhere, revoke the app's access at
   <https://github.com/settings/apps/authorizations> or generate a new client
-  secret. Rotating the secret also invalidates every session cookie.
+  secret. A new secret also makes every existing session cookie invalid.
 
 ## Local testing
 
-`npx wrangler@4 dev` reads secrets from `.dev.vars` (git-ignored, placeholder
-values). That's enough to test the editor and the signed-out paths. Real
-sign-in only works on new.bonney.cc, the one callback URL on the app.
+`npx wrangler@4 dev` reads secrets from `.dev.vars`, which is git-ignored and has
+placeholder values. You can test the editor this way, but not sign-in. That only
+works on new.bonney.cc because it's the only callback URL set on the app.

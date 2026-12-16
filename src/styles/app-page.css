@@ -1,0 +1,117 @@
+/*
+  App pages: the parts shared by /acadia/, /wotter/ and any later app page.
+  Built on the tokens and the .card, .pill, .badge and .section styles in
+  sections.css. Documented, with live examples, in /design.md.
+
+  An app's own stylesheet only sets its color theme, plus anything that truly
+  exists on that one page.
+*/
+
+/* Breaks out of the reading column, to the same width as Pips. */
+.wide {
+    --w: min(1120px, calc(100vw - 2 * var(--gutter)));
+    width: var(--w);
+    margin-inline: calc((100% - var(--w)) / 2);
+}
+
+/* Header: icon, name, subtitle, description, like the home page intro. */
+.app-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: clamp(40px, 8vw, 72px) var(--inset) 40px;
+}
+.app-head > img { width: 64px; height: 64px; border-radius: 15px; margin-bottom: 8px; }
+.app-head h1 { font-size: clamp(40px, 7vw, 52px); line-height: 1.06; }
+.app-head .subtitle {
+    margin-top: -6px;
+    font-family: var(--display);
+    font-feature-settings: "ss03", "ss07";
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--secondary-text);
+}
+.app-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px; font-size: 14px; color: var(--secondary-text); }
+.app-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; font-size: 15px; }
+
+/* Screenshots. The images carry their own device frame. */
+.stage {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: clamp(14px, 3vw, 36px);
+    padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 48px) 0;
+    border-radius: 12px;
+    background: var(--surface);
+    overflow: hidden;
+}
+/* --crop is the visible part of each phone, as an aspect ratio. */
+.stage img { flex: 0 1 280px; min-width: 0; aspect-ratio: var(--crop, 750 / 900); object-fit: cover; object-position: top; }
+@media (max-width: 760px) { .stage img:not(.lead-shot) { display: none; } }
+.caption { margin-top: 12px; padding-inline: var(--inset); font-size: 14px; text-align: center; color: var(--secondary-text); }
+
+/* Phones show one screenshot, so a caption for all three doesn't fit. */
+@media (max-width: 760px) { .stage + .caption { display: none; } }
+
+/* Feature: a card with text beside one screenshot. */
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 36px; align-items: center; }
+.feature > img { width: 100%; max-width: 260px; margin-inline: auto; }
+@media (max-width: 640px) { .feature { grid-template-columns: 1fr; gap: 24px; } }
+
+/* Points: a bold lead-in, then a sentence. */
+.points { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.points li { color: var(--subtitle-text); font-size: 16px; line-height: 1.45; }
+.points b { color: var(--primary-text); font-weight: 600; }
+.points + .note { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.note { color: var(--subtitle-text); font-size: 16px; line-height: 1.45; }
+.note b { color: var(--primary-text); font-weight: 600; }
+
+/* Feature grid: small cards with a line icon. */
+.feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 640px) { .feature-grid { grid-template-columns: 1fr; } }
+.feature-grid .card { display: flex; flex-direction: column; gap: 4px; }
+.feature-grid svg { width: 26px; height: 26px; margin-bottom: 8px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.feature-grid h3 { font-size: 20px; }
+.feature-grid p { color: var(--subtitle-text); font-size: 16px; line-height: 1.45; }
+
+/* Rows in one card: .spec pairs a term with its detail, .qa stacks them. */
+.spec, .qa { padding-block: 10px; }
+.spec > div, .qa > div { padding-block: 16px; }
+.spec > div + div, .qa > div + div { border-top: 1px solid var(--line); }
+.spec > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 24px; }
+@media (max-width: 640px) { .spec > div { grid-template-columns: 1fr; } }
+.spec dt { font-size: 16px; font-weight: 600; }
+.spec dd { margin: 0; color: var(--subtitle-text); font-size: 16px; line-height: 1.45; }
+.qa > div { display: flex; flex-direction: column; gap: 6px; }
+.qa h3 { font-size: 20px; }
+.qa p { color: var(--subtitle-text); font-size: 16px; line-height: 1.5; }
+.card + .spec, .card + .qa, .stage + .feature-grid { margin-top: 16px; }
+
+/* Flow: where data goes, as two nodes and the link between them. */
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 20px; }
+.flow-node { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.flow-node svg { box-sizing: content-box; width: 32px; height: 32px; padding: 12px; margin-bottom: 8px; border-radius: 12px; background: var(--pill-bg); fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.flow-node b { font-size: 16px; font-weight: 600; }
+.flow-node span, .flow-link { font-size: 14px; line-height: 1.4; color: var(--secondary-text); }
+.flow-link { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.flow-link b { color: var(--accent); font-weight: 600; }
+.flow-link i { width: 100%; height: 2px; border-radius: 2px; background: var(--accent); }
+@media (max-width: 640px) {
+    .flow { grid-template-columns: 1fr; }
+    .flow-link i { width: 2px; height: 32px; }
+}
+
+/* Long text inside a section, such as a privacy policy. */
+.section > .prose { padding-inline: var(--inset); }
+.section > .prose h3 { font-size: 22px; }
+.section > .prose table { font-size: 16px; }
+
+/* Support pages: cards line up the way they do on the app page. */
+.page > .card { margin-inline: calc(-1 * var(--inset)); }
+.page .qa h3 { margin-top: 0; font-weight: 700; }
+
+/* Trademarks and similar, above the site footer. */
+.app-legal { margin-top: 56px; padding-inline: var(--inset); font-size: 14px; color: var(--secondary-text); }
