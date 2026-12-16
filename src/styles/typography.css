@@ -21,6 +21,7 @@ h1, h2, h3, h4, h5, h6 {
     text-wrap: balance;
     letter-spacing: -0.03em;
     font-family: var(--display);
+    font-feature-settings: "ss03", "ss07";
 }
 h4, h5, h6 {
     font-family: var(--sans);
