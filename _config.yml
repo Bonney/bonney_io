@@ -13,6 +13,13 @@ kramdown:
 
 permalink: /posts/:year/:month/:slug.html
 
+# Cross-posting new posts after each deploy: .github/scripts/syndicate.rb.
+# Posts dated before `since` are never cross-posted.
+syndication:
+  since: 2026-12-16 10:00:00 -0500
+  mastodon: https://mastodon.social
+  bluesky: bonney.io
+
 defaults:
   - scope:
       path: ""
