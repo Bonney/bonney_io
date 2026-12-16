@@ -1,4 +1,8 @@
-import { analyze, analyzePips, parseCost, formatCost, suggestLands, turnFor, deckSize, librarySize, FORMATS, MIN_CARDS, MAX_CARDS, BASICS, COLOR_NAMES, COLORS } from './mana.js';
+---
+# Front matter so Jekyll stamps the mana.js import with the build time.
+# Browsers cache files for hours, and a stale mana.js breaks this script.
+---
+import { analyze, analyzePips, parseCost, formatCost, suggestLands, turnFor, deckSize, librarySize, FORMATS, MIN_CARDS, MAX_CARDS, BASICS, COLOR_NAMES, COLORS } from './mana.js?v={{ site.time | date: '%s' }}';
 
 const STORE = 'pips:v1';
 const $ = id => document.getElementById(id);
