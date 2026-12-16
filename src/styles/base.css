@@ -30,7 +30,7 @@ body {
 
 :root {
     --sans: system-ui, -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
-    --display: "Bricolage Grotesque", var(--sans);
+    --display: "Miranda Sans", var(--sans);
     --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
 }
 
