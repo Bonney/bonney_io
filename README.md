@@ -1,5 +1,10 @@
 This repo contains the source for [bonney.cc](https://bonney.cc).
 
+## Design system
+
+See [design.md](design.md) for colors, type and components. It's also a page on
+the site, at `/design.html`. Update it when you change the shared CSS.
+
 ## Cross-posting to Mastodon and Bluesky
 
 After each deploy, the `syndicate` job in `.github/workflows/jekyll.yml` posts
