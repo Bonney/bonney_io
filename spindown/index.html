@@ -50,20 +50,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #field { position: absolute; inset: 0; display: grid; gap: var(--gap); padding: var(--sa-t) var(--sa-r) var(--sa-b) var(--sa-l); }
 .cell { position: relative; container-type: size; border-radius: var(--r); min-width: 0; min-height: 0; --et: 0px; --er: 0px; --eb: 0px; --el: 0px; }
 .mat { position: absolute; inset: 0; container-type: size; overflow: hidden; border-radius: var(--r); touch-action: none; transition: filter .4s; }
-/* Each seat glows out into the safe-area margins beside it (notch, home bar, rounded corners), fading
-   to black at the screen edge. Layout tags the screen edges a seat touches with et/er/eb/el. */
+/* Each seat fills the safe-area margins beside it (notch, home bar, browser toolbars) with a deeper
+   shade of its player's color. Layout tags the screen edges a seat touches with et/er/eb/el. */
 .cell.et { --et: var(--sa-t); } .cell.er { --er: var(--sa-r); } .cell.eb { --eb: var(--sa-b); } .cell.el { --el: var(--sa-l); }
 .cell::before {
   content: ""; position: absolute; pointer-events: none; border-radius: var(--r); transition: filter .4s;
   inset: calc(-1 * var(--et)) calc(-1 * var(--er)) calc(-1 * var(--eb)) calc(-1 * var(--el));
   background: var(--glow);
-  --m: rgb(0 0 0 / .35);
-  --mask: linear-gradient(to bottom, transparent, var(--m) calc(var(--et) * .45), #000 var(--et)),
-    linear-gradient(to top, transparent, var(--m) calc(var(--eb) * .45), #000 var(--eb)),
-    linear-gradient(to right, transparent, var(--m) calc(var(--el) * .45), #000 var(--el)),
-    linear-gradient(to left, transparent, var(--m) calc(var(--er) * .45), #000 var(--er));
-  -webkit-mask: var(--mask); -webkit-mask-composite: source-in;
-  mask: var(--mask); mask-composite: intersect;
 }
 .night .cell { --glow: color-mix(in oklab, var(--bg) 45%, #000); }
 .bright .cell { --glow: color-mix(in oklab, var(--bg) 70%, #000); }
