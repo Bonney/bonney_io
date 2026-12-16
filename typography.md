@@ -1,49 +1,49 @@
 ---
 layout: page
-title: A Typographic Kitchen Sink
+title: Typography test page
 permalink: /typography.html
 ---
 
 *(This content is AI-generated.)*
 
-Every so often it's worth checking that the plumbing still works. This page has no point other than to run every tag in `typography.css` through its paces at once — headings, lists, tables, code, and all the little inline elements nobody thinks about until they're missing.
+This is a test page for `typography.css`. It has at least one of every element the stylesheet covers.
 
-Let's start with a sentence that's doing too much: this is <strong>strong</strong>, this is <em>emphasis</em>, and this is <strong><em>both at once</em></strong>. Here's <u>an underline</u>, here's some <mark>highlighted text</mark>, and here's <small>a small aside</small> trailing off after it. Chemistry gets <sub>subscripts</sub> like H<sub>2</sub>O, and math gets <sup>superscripts</sup> like x<sup>2</sup>. Editing marks show up as <del>deleted text</del> and <ins>inserted text</ins> side by side. A citation might read <cite>The Elements of Typographic Style</cite>, and a variable in a sentence might read <var>n</var> items remaining. Hovering over <abbr title="Cascading Style Sheets">CSS</abbr> should surface a dotted underline and a tooltip.
+This is <strong>strong</strong>, this is <em>emphasis</em>, and this is <strong><em>both at once</em></strong>. Here's <u>an underline</u>, here's some <mark>highlighted text</mark>, and here's <small>small text</small>. There are <sub>subscripts</sub>, as in H<sub>2</sub>O, and <sup>superscripts</sup>, as in x<sup>2</sup>. This is <del>deleted text</del> and this is <ins>inserted text</ins>. This is a citation, <cite>The Elements of Typographic Style</cite>, and this is a variable, <var>n</var>. <abbr title="Cascading Style Sheets">CSS</abbr> has a dotted underline, and a tooltip when you hover over it.
 
-## Heading Two Sets the Scene
+## Heading two
 
-Section headings use `IBM Plex Sans`, balanced line wrapping, and a slightly tightened letter-spacing. Body copy underneath just wants to be read.
+Headings one to three use DM Sans with balanced line wrapping and tight letter spacing.
 
-### Heading Three Narrows the Focus
+### Heading three
 
-Some paragraphs are just paragraphs. This one exists to prove that line-height, margin resets, and paragraph flow behave the way the parent container expects — no surprise margins sneaking in from the browser defaults.
+This is a plain paragraph, long enough to wrap onto a second line so you can check the line height. Paragraphs have no margins. The space between them comes from the container.
 
-#### Heading Four Gets Practical
+#### Heading four
 
-Here's a mixed list to check bullets, numbering, and nesting all at once.
+Headings four to six use the system font. Below are a bulleted list and a numbered list.
 
-- Unordered items get a disc
-- Including this one
-  - And a nested item, still a disc
-- Order doesn't matter here
+- First item
+- Second item
+  - Nested item
+- Third item
 
-1. Ordered lists count normally
+1. First item
 2. Second item
-   1. Nested ordered items switch to lower-alpha
-   2. Second nested item
-      1. And a third level drops to lower-roman
-      2. Just to see how deep this goes
-3. Back out to the top level
+   1. Second level, with letters
+   2. Another one
+      1. Third level, with Roman numerals
+      2. Another one
+3. Third item
 
-##### Heading Five Holds Its Own
+##### Heading five
 
-> Blockquotes get a left border and a touch of reduced opacity, so a quoted paragraph reads as clearly separate from the surrounding text without shouting about it.
+> This is a blockquote. It has a bar on the left and slightly lighter text.
 
-###### Heading Six Is the Quiet One
+###### Heading six
 
-By the time you're at `h6`, the size has flattened out and the weight is inherited rather than forced — useful for labels more than section titles.
+Heading six is the same size as heading five, but not bold.
 
-Code shows up two ways. Inline, like `const rhythm = "gap, not margin"`, sits on a tinted background sized to the surrounding text. A full block looks like this:
+This is inline code: `const gap = 16`. This is a code block:
 
 ```js
 function setSpacing(el, value) {
@@ -52,7 +52,7 @@ function setSpacing(el, value) {
 }
 ```
 
-Tables get borders, a tinted header row, and a caption pinned to the top:
+This is a table with a caption:
 
 <table>
 <caption>Elements covered on this page</caption>
@@ -61,22 +61,20 @@ Tables get borders, a tinted header row, and a caption pinned to the top:
 </thead>
 <tbody>
 <tr><td>Headings</td><td>h1–h6</td><td>h1 comes from the layout, not this page</td></tr>
-<tr><td>Inline</td><td>strong, em, u, mark, small</td><td>All stacked in the opening paragraph</td></tr>
-<tr><td>Code</td><td>code, pre</td><td>Inline and block, both JetBrains Mono</td></tr>
+<tr><td>Inline</td><td>strong, em, u, mark, small</td><td>In the first paragraph</td></tr>
+<tr><td>Code</td><td>code, pre</td><td>Inline and block, both system monospace</td></tr>
 <tr><td>Structure</td><td>ul, ol, blockquote</td><td>Three levels of nested ordered lists</td></tr>
 </tbody>
 </table>
 
-And finally, an image with a caption, to check that figures center themselves and figcaption drops to the secondary text color underneath:
+This is a figure with a caption. Both should be centered:
 
 <figure markdown="1">
 ![Otter avatar](/src/images/avatar-200x200.png)
 
-<figcaption>The avatar, doing figure/figcaption duty.</figcaption>
+<figcaption>My avatar.</figcaption>
 </figure>
 
-There is also support for inline *Magic: the Gathering* mana symbols, so I can put {W}{U}{B}{R}{G} inline with other text when referring to Magic.
+*Magic: The Gathering* mana symbols work in text: {W}{U}{B}{R}{G}.
 
-I can even do native Scryfall links, using the square-bracket `[[]]` syntax that feels familiar from Discord and Reddit, allowing me to link to cards like [[Bonny Pall, Clearcutter]] just by typing `[​[Bonny Pall, Clearcutter]​]` in my Markdown file.
-
-That's the whole sink. If everything above looks right, `typography.css` is behaving.
+Card names in double square brackets link to Scryfall. [[Bonny Pall, Clearcutter]] is typed as `[​[Bonny Pall, Clearcutter]​]`.
