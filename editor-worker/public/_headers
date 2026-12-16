@@ -1,16 +1,17 @@
-# Security headers for the editor. The token lives on this origin, so the
-# policy only lets this site's own files run, and only lets the page talk to
-# GitHub's API and fetch the post layout from bonney.cc.
+# Security headers for the editor's static files (the Worker at /auth/* sets
+# its own). The page holds a GitHub token, so the policy only lets this
+# site's own files run, and only lets the page talk to its own sign-in
+# routes, GitHub's API, and bonney.cc for the post layout.
 
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src https://api.github.com https://bonney.cc; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types editor
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://api.github.com https://bonney.cc; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types editor
   Strict-Transport-Security: max-age=63072000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), publickey-credentials-create=(self), publickey-credentials-get=(self)
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), publickey-credentials-create=(), publickey-credentials-get=()
   X-Robots-Tag: noindex, nofollow
 
 # The preview frame: no scripts at all; the site's CSS, fonts and images.

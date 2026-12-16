@@ -1,8 +1,9 @@
 // Service worker for the editor. Network first (so the preview always uses
 // the latest site CSS and layout when online), falling back to the cache
-// when offline. Never touches GitHub API requests.
+// when offline. Never touches GitHub API requests or the /auth/ sign-in
+// routes.
 
-const CACHE = 'editor-v2';
+const CACHE = 'editor-v3';
 
 const SHELL = [
     '/',
@@ -55,6 +56,7 @@ self.addEventListener('fetch', (event) => {
     if (request.method !== 'GET') return;
     const url = new URL(request.url);
     if (!CACHEABLE_HOSTS.has(url.host)) return;
+    if (url.host === self.location.host && url.pathname.startsWith('/auth/')) return;
     const key = keyFor(url, request);
 
     event.respondWith((async () => {
