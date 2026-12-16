@@ -8,7 +8,7 @@
     --bar: #2550a4;
     width: var(--w);
     margin-inline: calc((100% - var(--w)) / 2);
-    padding-top: clamp(32px, 6vw, 56px);
+    padding-top: clamp(40px, 8vw, 72px);
 }
 @media (prefers-color-scheme: dark) {
     .pips {
@@ -18,17 +18,25 @@
     }
 }
 
-/* Header */
+/* Header: stacked like the home page intro. Icon, name, subtitle, description. */
 .pips-head {
     display: flex;
-    gap: 18px;
-    align-items: flex-start;
-    padding: 0 var(--inset) 28px;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 var(--inset) 36px;
     max-width: 760px;
 }
-.pips-head img { width: 56px; height: 56px; border-radius: 13px; flex: none; margin-top: 4px; }
-.pips-head > div { display: flex; flex-direction: column; gap: 4px; }
-.pips-head h1 { font-size: clamp(38px, 7vw, 52px); line-height: 1.06; }
+.pips-head img { width: 64px; height: 64px; border-radius: 15px; margin-bottom: 8px; }
+.pips-head h1 { font-size: clamp(40px, 7vw, 52px); line-height: 1.06; }
+.pips-head .subtitle {
+    margin-top: -6px;
+    font-family: var(--display);
+    font-feature-settings: "ss03", "ss07";
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--secondary-text);
+}
 
 /* Layout */
 .pips-grid { display: grid; gap: 16px; }
