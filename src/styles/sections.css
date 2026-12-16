@@ -147,10 +147,8 @@ a.card:hover { background: var(--surface-hover); text-decoration: none; }
     margin: 28px 0 10px;
 }
 
-/* Post cards: one featured, then a two-up grid. */
-.post-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.post-cards .featured { grid-column: 1 / -1; }
-@media (max-width: 640px) { .post-cards { grid-template-columns: 1fr; } }
+/* Post cards: one featured, then the rest, each full width. */
+.post-cards { display: flex; flex-direction: column; gap: 16px; }
 .post-card { display: flex; flex-direction: column; gap: 8px; }
 .post-card h2 { font-size: 26px; letter-spacing: -0.03em; line-height: 1.05; }
 .post-card.featured h2 { font-size: clamp(36px, 6vw, 52px); }
