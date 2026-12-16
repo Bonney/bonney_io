@@ -1,13 +1,24 @@
-// The phone post editor, served as static files from new.bonney.cc: its own
-// origin, so nothing on bonney.cc can reach the GitHub token it stores.
-// Deploy: npx wrangler deploy (from this folder).
+// The phone post editor, served from new.bonney.cc: its own origin, so
+// nothing on bonney.cc can reach the GitHub token it uses.
+// Static files come straight from ./public; only /auth/* runs the Worker
+// (src/worker.js), which handles Sign in with GitHub.
+// Deploy: npx wrangler deploy (from this folder). Setup: AUTH-SETUP.md.
 {
   "name": "bonneycc-editor",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
+    "not_found_handling": "none",
+    "run_worker_first": ["/auth/*"]
+  },
+  // The GitHub App's client ID (public) and the GitHub usernames allowed to
+  // sign in. GITHUB_CLIENT_SECRET is a secret:
+  // npx wrangler secret put GITHUB_CLIENT_SECRET
+  "vars": {
+    "GITHUB_CLIENT_ID": "Iv23lion56aRx7vXU8nj",
+    "ALLOWED_LOGINS": "Bonney"
   },
   "workers_dev": false,
   "preview_urls": false,

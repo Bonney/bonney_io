@@ -3,7 +3,9 @@
 //
 // Writes a Markdown post, previews it inside the real post layout (fetched
 // from bonney.cc and shown in a frame sandboxed with scripts off), and
-// publishes the post and its images to GitHub as one commit. No server.
+// publishes the post and its images to GitHub as one commit. The only
+// server part is GitHub sign-in (src/worker.js), which hands this page a
+// short-lived token.
 
 'use strict';
 
@@ -15,7 +17,6 @@ const IMAGE_DIR = 'src/images/assets';
 const IMAGE_MAX_EDGE = 2000;
 const IMAGE_QUALITY = 0.82;
 const IMAGE_SCHEME = 'draft-image:';
-const SESSION_IDLE_MS = 10 * 60 * 1000;
 
 const $ = (sel) => document.querySelector(sel);
 const els = {
@@ -49,8 +50,8 @@ const tt = window.trustedTypes?.createPolicy('editor', {
 const parseHTML = (html) => new DOMParser().parseFromString(tt.createHTML(html), 'text/html');
 
 // ---------------------------------------------------------------------------
-// Storage: one small IndexedDB key-value store (draft with image blobs,
-// the encrypted token, and the device key)
+// Storage: one small IndexedDB key-value store (the draft, with its image
+// blobs)
 
 const db = (() => {
     let opening;
@@ -578,285 +579,90 @@ function renderAttachments() {
 }
 
 // ---------------------------------------------------------------------------
-// Token. Always encrypted at rest, in two layers:
-//   inner: AES-GCM under a lock key that comes from a passkey (the WebAuthn
-//          PRF extension, so Face ID releases it) or, where passkeys can't do
-//          that, from a passphrase (PBKDF2, 600,000 rounds).
-//   outer: AES-GCM under a non-extractable device key that never leaves this
-//          browser's storage (Safari keeps it wrapped by the Keychain).
-// Unlocked, the token is held only in memory, and is forgotten after ten
-// minutes in the background.
+// GitHub sign-in. The Worker at /auth/* runs the GitHub App sign-in and keeps
+// the tokens in an HttpOnly cookie this page can't read. The page asks it for
+// a current access token when it needs one and holds that only in memory.
 
-const LOCK_INFO = new TextEncoder().encode('bonney.cc editor token v1');
-const PASSPHRASE_MIN = 12;
-let sessionToken = null;
+let session = null; // { token, expiresAt, login }
+let signedOut = false; // the Worker said there's no session
 
-const randomBytes = (n) => crypto.getRandomValues(new Uint8Array(n));
-
-async function deviceKey() {
-    let key = await db.get('deviceKey');
-    if (!key) {
-        key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-        await db.set('deviceKey', key);
-    }
-    return key;
-}
-
-async function seal(key, bytes) {
-    const iv = randomBytes(12);
-    return { iv, data: new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes)) };
-}
-
-async function unseal(key, { iv, data }) {
-    return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data));
-}
-
-async function passphraseKey(passphrase, salt) {
-    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(passphrase), 'PBKDF2', false, ['deriveKey']);
-    return crypto.subtle.deriveKey(
-        { name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 600000 },
-        base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-}
-
-async function prfKey(secret) {
-    const base = await crypto.subtle.importKey('raw', secret, 'HKDF', false, ['deriveKey']);
-    return crypto.subtle.deriveKey(
-        { name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: LOCK_INFO },
-        base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-}
-
-// Whether passkeys here can hand out a PRF secret (iOS 18+, recent Chrome).
-async function passkeysCanLock() {
-    if (!window.PublicKeyCredential || !window.isSecureContext) return false;
+// A current session, or null if signed out. Offline or unreachable throws.
+async function fetchSession() {
+    let res;
     try {
-        const caps = await PublicKeyCredential.getClientCapabilities?.();
-        if (caps && 'extension:prf' in caps) return !!caps['extension:prf'];
-    } catch { /* fall through */ }
-    return (await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable?.()) ?? false;
-}
-
-// Face ID (or the device's equivalent), then the passkey's PRF output for
-// this salt. Call it straight from a tap: Safari wants a user gesture.
-async function passkeySecret(credentialId, prfSalt) {
-    let assertion;
-    try {
-        assertion = await navigator.credentials.get({
-            publicKey: {
-                challenge: randomBytes(32),
-                rpId: location.hostname,
-                allowCredentials: [{ type: 'public-key', id: credentialId }],
-                userVerification: 'required',
-                timeout: 120000,
-                extensions: { prf: { eval: { first: prfSalt } } },
-            },
-        });
+        res = await fetch('/auth/token', { method: 'POST', cache: 'no-store', credentials: 'same-origin' });
     } catch (err) {
-        throw new PublishError(err.name === 'NotAllowedError' ? 'Face ID was cancelled.' : `The passkey didn't work: ${err.message}`);
+        throw new PublishError(`Couldn't reach the sign-in service (${err.message}). Check your connection and try again.`);
     }
-    const first = assertion?.getClientExtensionResults().prf?.results?.first;
-    if (!first) throw new PublishError("This passkey can't unlock the token on this device.");
-    return new Uint8Array(first);
-}
-
-async function createPasskey(prfSalt) {
-    let credential;
-    try {
-        credential = await navigator.credentials.create({
-            publicKey: {
-                rp: { id: location.hostname, name: 'bonney.cc editor' },
-                user: { id: randomBytes(16), name: 'GitHub token', displayName: 'bonney.cc editor' },
-                challenge: randomBytes(32),
-                pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
-                authenticatorSelection: { residentKey: 'required', userVerification: 'required' },
-                timeout: 120000,
-                extensions: { prf: { eval: { first: prfSalt } } },
-            },
-        });
-    } catch (err) {
-        throw new PublishError(err.name === 'NotAllowedError' ? 'The passkey wasn\'t created.' : `Couldn't create a passkey: ${err.message}`);
+    if (res.status === 401) {
+        session = null;
+        signedOut = true;
+        return null;
     }
-    const prf = credential.getClientExtensionResults().prf;
-    if (prf?.enabled === false) throw new PublishError("This device's passkeys can't lock a token. Use a passphrase instead.");
-    const id = new Uint8Array(credential.rawId);
-    const first = prf?.results?.first;
-    return { id, secret: first ? new Uint8Array(first) : null };
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data?.token) throw new PublishError(`The sign-in service answered ${res.status}. Try again in a moment.`);
+    session = data;
+    signedOut = false;
+    return session;
 }
 
-async function sealToken(token, lockKey, params) {
-    const inner = await seal(lockKey, new TextEncoder().encode(token));
-    const joined = new Uint8Array(inner.iv.length + inner.data.length);
-    joined.set(inner.iv);
-    joined.set(inner.data, inner.iv.length);
-    const outer = await seal(await deviceKey(), joined);
-    await db.set('token', { v: 1, ...params, iv: outer.iv, data: outer.data });
-    sessionToken = token;
-}
+const sessionFresh = () => session && (!session.expiresAt || session.expiresAt - Date.now() > 2 * 60 * 1000);
 
-async function openToken(record, lockKey) {
-    let joined;
-    try {
-        joined = await unseal(await deviceKey(), record);
-    } catch {
-        throw new PublishError("The saved token can't be read on this device any more. Set it again from the menu.");
-    }
-    const plain = await unseal(lockKey, { iv: joined.slice(0, 12), data: joined.slice(12) });
-    return new TextDecoder().decode(plain);
-}
-
+// The access token, or null after offering to sign in.
 async function getToken() {
-    if (sessionToken) return sessionToken;
-    const record = await db.get('token');
-    if (!record) return null;
-    return unlockToken(record);
+    if (sessionFresh()) return session.token;
+    if (await fetchSession()) return session.token;
+    if (confirm('Sign in with GitHub to publish? Your draft stays saved on this device.')) await signIn();
+    return null;
 }
 
-function unlockToken(record) {
-    const dialog = $('#unlock-dialog');
-    const form = $('#unlock-form');
-    const input = $('#unlock-input');
-    const error = $('#unlock-error');
-    const usesPasskey = record.method === 'passkey';
-    $('#unlock-text').textContent = usesPasskey
-        ? 'Use Face ID to unlock the GitHub token.'
-        : 'Enter the passphrase that locks the GitHub token.';
-    $('#unlock-label').hidden = usesPasskey;
-    input.required = !usesPasskey;
-    input.value = '';
-    $('#unlock-submit').textContent = usesPasskey ? 'Unlock with Face ID' : 'Unlock';
-    error.textContent = '';
-    return new Promise((resolve) => {
-        const onSubmit = async (e) => {
-            e.preventDefault();
-            try {
-                const lockKey = usesPasskey
-                    ? await prfKey(await passkeySecret(record.credentialId, record.prfSalt))
-                    : await passphraseKey(input.value, record.salt);
-                error.textContent = 'Unlocking…';
-                sessionToken = await openToken(record, lockKey);
-                dialog.close('unlocked');
-            } catch (err) {
-                error.textContent = err instanceof PublishError ? err.message
-                    : usesPasskey ? "That passkey doesn't unlock this token." : 'Wrong passphrase.';
-                if (!usesPasskey) input.select();
-            }
-        };
-        form.addEventListener('submit', onSubmit);
-        dialog.addEventListener('close', () => {
-            form.removeEventListener('submit', onSubmit);
-            resolve(sessionToken);
-        }, { once: true });
-        dialog.showModal();
-    });
+async function signIn() {
+    await saveNow();
+    location.assign('/auth/login');
 }
 
-async function updateTokenState() {
-    const record = await db.get('token');
-    $('#token-state').textContent = !record
-        ? 'No GitHub token on this device yet.'
-        : record.method === 'passkey'
-            ? 'Token saved on this device, locked with Face ID.'
-            : 'Token saved on this device, locked with a passphrase.';
-    $('#token-button').textContent = record ? 'Replace GitHub token…' : 'Set GitHub token…';
-}
-
-const cleanToken = (value) => value.replace(/[\s\u00A0\u200B-\u200D\u2060\uFEFF]/g, '');
-
-async function askForToken() {
-    const dialog = $('#token-dialog');
-    const form = $('#token-form');
-    const error = $('#token-error');
-    const passkeyRadio = form.querySelector('input[name="lock"][value="passkey"]');
-    const passphraseRadio = form.querySelector('input[name="lock"][value="passphrase"]');
-    const passphraseLabel = $('#passphrase-label');
-    const passphraseInput = $('#passphrase-input');
-
-    const canUsePasskey = await passkeysCanLock();
-    passkeyRadio.disabled = !canUsePasskey;
-    (canUsePasskey ? passkeyRadio : passphraseRadio).checked = true;
-    const showPassphrase = () => {
-        passphraseLabel.hidden = !passphraseRadio.checked;
-        passphraseInput.required = passphraseRadio.checked;
-    };
-    showPassphrase();
-    form.addEventListener('change', showPassphrase);
-
-    $('#token-input').value = '';
-    passphraseInput.value = '';
-    error.textContent = canUsePasskey ? '' : "Passkeys here can't lock a token, so use a passphrase.";
-
-    // A passkey made in this dialog is kept for a retry (say, after a typo
-    // in the token) so it isn't made twice.
-    let made = null;
-
-    return new Promise((resolve) => {
-        let saved = false;
-        const onSubmit = async (e) => {
-            e.preventDefault();
-            // Pasted tokens can carry invisible characters (spaces, zero-width
-            // or non-breaking spaces) that make the browser refuse the request.
-            const token = cleanToken($('#token-input').value);
-            const usePasskey = passkeyRadio.checked;
-            try {
-                if (!token) throw new PublishError('Paste a token first.');
-                if (!/^(github_pat_|ghp_)[A-Za-z0-9_]+$/.test(token)) {
-                    throw new PublishError("That doesn't look like a GitHub token. It should start with github_pat_ and contain only letters, numbers and underscores.");
-                }
-                let lockKey, params;
-                if (usePasskey) {
-                    // Straight from the tap, before any network wait.
-                    if (!made) {
-                        const prfSalt = randomBytes(32);
-                        const { id, secret } = await createPasskey(prfSalt);
-                        made = { id, prfSalt, secret };
-                    }
-                    // Some browsers only give the secret on a sign-in, not on
-                    // creation; that sign-in may need a fresh tap.
-                    if (!made.secret) {
-                        try {
-                            made.secret = await passkeySecret(made.id, made.prfSalt);
-                        } catch {
-                            throw new PublishError('Passkey created. Tap Save again and use Face ID to finish.');
-                        }
-                    }
-                    lockKey = await prfKey(made.secret);
-                    params = { method: 'passkey', credentialId: made.id, prfSalt: made.prfSalt };
-                } else {
-                    const passphrase = passphraseInput.value;
-                    if (passphrase.length < PASSPHRASE_MIN) throw new PublishError(`Use a passphrase of at least ${PASSPHRASE_MIN} characters.`);
-                    const salt = randomBytes(16);
-                    lockKey = await passphraseKey(passphrase, salt);
-                    params = { method: 'passphrase', salt };
-                }
-                error.textContent = 'Checking token…';
-                await checkToken(token);
-                await sealToken(token, lockKey, params);
-                saved = true;
-                dialog.close('save');
-            } catch (err) {
-                console.error(err);
-                error.textContent = err instanceof PublishError ? err.message : `Something went wrong: ${err.message}`;
-            }
-        };
-        form.addEventListener('submit', onSubmit);
-        dialog.addEventListener('close', () => {
-            form.removeEventListener('submit', onSubmit);
-            form.removeEventListener('change', showPassphrase);
-            updateTokenState();
-            resolve(saved ? sessionToken : null);
-        }, { once: true });
-        dialog.showModal();
-    });
-}
-
-// Forget the unlocked token after a while in the background.
-let hiddenAt = 0;
-document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-        hiddenAt = Date.now();
-        saveNow();
-    } else if (sessionToken && Date.now() - hiddenAt > SESSION_IDLE_MS) {
-        sessionToken = null;
+async function signOut() {
+    try {
+        await fetch('/auth/logout', { method: 'POST', cache: 'no-store', credentials: 'same-origin' });
+    } catch (err) {
+        console.error(err);
     }
+    session = null;
+    signedOut = true;
+}
+
+function updateAccountState() {
+    $('#account-state').textContent = session
+        ? `Signed in to GitHub as ${session.login}.`
+        : signedOut ? 'Not signed in to GitHub.' : "Couldn't check the GitHub sign-in.";
+    $('#account-button').textContent = session ? 'Sign out of GitHub' : 'Sign in with GitHub';
+}
+
+// The Worker sends the browser back here with ?signed-in or ?auth-error=…
+const AUTH_ERRORS = {
+    denied: 'Sign-in was cancelled on GitHub.',
+    expired: 'The sign-in took too long or was started in another browser. Try again.',
+    account: `That GitHub account isn't allowed to publish to ${REPO.owner}/${REPO.name}.`,
+    github: 'GitHub refused the sign-in. Try again in a moment.',
+    config: "Sign-in isn't set up on the server yet (missing GitHub App settings).",
+};
+
+function handleAuthReturn() {
+    const params = new URLSearchParams(location.search);
+    if (!params.has('signed-in') && !params.has('auth-error')) return;
+    history.replaceState(null, '', '/');
+    if (params.has('signed-in')) {
+        fetchSession()
+            .then((s) => setStatus(s ? `Signed in as ${s.login}` : 'Not signed in'))
+            .catch((err) => console.error(err));
+    } else {
+        showResult('Not signed in', AUTH_ERRORS[params.get('auth-error')] ?? 'Sign-in failed. Try again.');
+    }
+}
+
+// Save the draft when the page goes to the background.
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) saveNow();
 });
 
 // ---------------------------------------------------------------------------
@@ -880,18 +686,14 @@ async function gh(token, path, { method = 'GET', body } = {}) {
         console.error(err);
         throw new PublishError(`Couldn't reach GitHub (${err.message}). Check your connection and try again.`);
     }
-    if (res.status === 401) throw new PublishError('GitHub rejected the token. It may be wrong, revoked or expired: set a new one from the menu.');
+    if (res.status === 401) {
+        session = null;
+        throw new PublishError('GitHub rejected the sign-in. It may have been revoked: sign in again from the menu.');
+    }
     if (res.status === 403 && res.headers.get('x-ratelimit-remaining') === '0') throw new PublishError('GitHub rate limit reached. Try again in a few minutes.');
-    if (res.status === 403) throw new PublishError(`The token can't do that (${method} ${path}). It needs Contents: read and write on ${REPO.owner}/${REPO.name}.`);
+    if (res.status === 403) throw new PublishError(`GitHub won't let the editor do that (${method} ${path}). The GitHub App needs Contents: read and write on ${REPO.owner}/${REPO.name}.`);
     const data = res.status === 204 ? null : await res.json().catch(() => null);
     return { status: res.status, ok: res.ok, data };
-}
-
-async function checkToken(token) {
-    if (!token) throw new PublishError('Paste a token first.');
-    const { status } = await gh(token, '');
-    if (status === 404) throw new PublishError(`This token can't see ${REPO.owner}/${REPO.name}. Give it access to that repository.`);
-    if (status !== 200) throw new PublishError(`GitHub answered ${status} while checking the token.`);
 }
 
 const expect = (result, what) => {
@@ -949,8 +751,12 @@ async function publish() {
     if (!draft.body.trim()) return showResult('Nothing to publish', 'Write something first.');
     if (!navigator.onLine) return showResult("You're offline", "The draft is saved on this device. Publish once you're back online.");
 
-    let token = await getToken();
-    if (!token && !(await db.get('token'))) token = await askForToken();
+    let token;
+    try {
+        token = await getToken();
+    } catch (err) {
+        return showResult('Not published', err.message, 'Your draft is still saved.');
+    }
     if (!token) return;
 
     const files = buildFiles();
@@ -962,7 +768,9 @@ async function publish() {
         setStatus('Checking…');
         // Refuse to overwrite: same file name, or same slug in the same month
         // (which would give the same URL).
-        const listing = expect(await gh(token, `/contents/_posts?ref=${REPO.branch}`), 'list _posts');
+        const posts = await gh(token, `/contents/_posts?ref=${REPO.branch}`);
+        if (posts.status === 404) throw new PublishError(`Your GitHub sign-in can't see ${REPO.owner}/${REPO.name}. Install the GitHub App on that repository.`);
+        const listing = expect(posts, 'list _posts');
         const clash = listing.find((f) => f.name === files.fileName
             || (f.name.startsWith(files.ym) && f.name.slice(11) === `${draft.slug}.md`));
         if (clash) throw new PublishError(`A post named ${clash.name} already exists. Change the slug and try again.`);
@@ -1006,7 +814,6 @@ async function publish() {
     } catch (err) {
         console.error(err);
         setStatus('Not published');
-        if (err instanceof PublishError && /rejected the token/.test(err.message)) sessionToken = null;
         showResult('Not published', err instanceof PublishError ? err.message : `Something went wrong: ${err.message}`, 'Your draft is still saved.');
     } finally {
         els.publish.disabled = false;
@@ -1016,7 +823,7 @@ async function publish() {
 els.publish.addEventListener('click', publish);
 
 // ---------------------------------------------------------------------------
-// Menu, dialogs, import, sign out
+// Menu, dialogs, import
 
 // Each paragraph is a string, or a list of strings and { href, text } links.
 // Built from DOM nodes: nothing here is ever parsed as HTML.
@@ -1051,31 +858,23 @@ async function resetDraft() {
 const hasContent = (d) => !!(d.title.trim() || d.body.trim() || Object.keys(d.images).length);
 
 $('#menu-button').addEventListener('click', async () => {
-    await updateTokenState();
+    if (!sessionFresh()) await fetchSession().catch((err) => console.error(err));
+    updateAccountState();
     $('#menu').showModal();
 });
 
-$('#token-button').addEventListener('click', () => {
+$('#account-button').addEventListener('click', async () => {
+    if (!session) return signIn();
+    if (!confirm(`Sign out of GitHub (${session.login})? The draft stays on this device.`)) return;
+    await signOut();
     $('#menu').close();
-    askForToken();
+    setStatus('Signed out');
 });
 
 $('#new-draft-button').addEventListener('click', async () => {
     if (hasContent(draft) && !confirm('Discard this draft and start a new one?')) return;
     $('#menu').close();
     await resetDraft();
-});
-
-$('#sign-out-button').addEventListener('click', async () => {
-    if (!confirm('Sign out? This deletes the token and the draft from this device. It can\'t be undone.\n\nThe Face ID passkey stays in the Passwords app; delete "bonney.cc editor" there if you no longer need it.')) return;
-    sessionToken = null;
-    clearTimeout(saveTimer);
-    await db.clear();
-    revokeAll();
-    draft = emptyDraft();
-    loadIntoUI();
-    $('#menu').close();
-    setStatus('Signed out');
 });
 
 // Import: a draft copied from the old editor at bonney.cc/editor, as JSON
@@ -1179,6 +978,12 @@ async function start() {
     }
     loadIntoUI();
     setStatus(navigator.onLine ? '' : 'Offline · drafts still save');
+    handleAuthReturn();
+
+    // The token used to be pasted in and kept here, encrypted. Sign-in
+    // replaced that, so drop what's left of it.
+    db.del('token').catch(() => {});
+    db.del('deviceKey').catch(() => {});
 
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register(tt.createScriptURL('/sw.js'), { scope: '/' }).catch((err) => console.error(err));
