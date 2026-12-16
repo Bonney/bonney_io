@@ -1,0 +1,37 @@
+/*
+  Wotter's color theme, taken from its icon: a bright blue tile with an aqua
+  drop. Everything else on these pages comes from app-page.css and the shared
+  styles. See /design.md.
+*/
+
+/* Light mode: pale aqua with the icon's blue as the accent. */
+@media (prefers-color-scheme: light) {
+    :root:has([data-app="wotter"]) {
+        --background: #e9f8fc;
+        --secondary-text: #57666d;
+        --accent: #0058c2;
+        --accent-soft: rgb(0 98 214 / 0.08);
+        --code-bg: #d9eff6;
+    }
+}
+
+/* Dark mode: a greener blue than the home page's. */
+@media (prefers-color-scheme: dark) {
+    :root:has([data-app="wotter"]) {
+        --background: #005a85;
+        --surface: rgb(0 30 58 / 0.26);
+        --surface-hover: rgb(0 30 58 / 0.42);
+        --surface-solid: #004a6e;
+        --primary-text: #ffffff;
+        --subtitle-text: #e0f4fc;
+        --secondary-text: #cfe8f3;
+        --tertiary-text: #86bfd8;
+        --accent: #93edff;
+        --accent-soft: rgb(147 237 255 / 0.1);
+        --code-bg: #004a6e;
+        --pill-bg: rgb(255 255 255 / 0.1);
+    }
+}
+
+/* The drink labels, under the note about them. */
+.drink-labels { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
