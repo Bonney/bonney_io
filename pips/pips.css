@@ -376,5 +376,5 @@
 
 /* Light mode: the paper ground, faintly tinted with the icon's red. */
 @media (prefers-color-scheme: light) {
-    :root:has(#pips) { --background: #fdf5f4; }
+    :root:has(#pips) { --background: #fbe9e7; }
 }
