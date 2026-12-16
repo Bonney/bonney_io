@@ -333,3 +333,48 @@
 .pips-bar:hover { text-decoration: none; }
 .pips-bar.none { display: none; }
 @media (min-width: 960px) { .pips-bar { display: none; } }
+
+/* Modes: the spell list, or just pip totals per color. */
+.pips[data-mode="pips"] .spells-only,
+.pips[data-mode="spells"] .pips-only { display: none !important; }
+.mode { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; padding-inline: 4px; }
+
+.pip-rows { display: flex; flex-direction: column; gap: 8px; }
+.pip-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) 5.5rem 7rem; align-items: center; gap: 12px; }
+@media (max-width: 420px) {
+    .pip-row { grid-template-columns: 32px minmax(0, 1fr) 5.5rem; }
+    .pip-row .out { display: none; }
+}
+.pip-row .ms { font-size: 24px; }
+.pip-row .label { font-size: 17px; }
+.pip-row input { text-align: center; font-size: 20px !important; font-weight: 600; padding-block: 6px !important; }
+.pip-row .out { font-size: 14px; color: var(--secondary-text); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Dark mode: Pips trades the site's blue ground for the red of its icon. */
+@media (prefers-color-scheme: dark) {
+    :root:has(#pips) {
+        --background: #a51d34;
+        --surface: rgb(70 4 18 / 0.24);
+        --surface-hover: rgb(70 4 18 / 0.4);
+        --surface-solid: #8a1229;
+        --primary-text: #ffffff;
+        --secondary-text: #f6cdd2;
+        --subtitle-text: #fde6e9;
+        --tertiary-text: #e59aa5;
+        --accent: #ffd0c7;
+        --accent-soft: rgb(255 208 199 / 0.16);
+        --code-bg: #8a1229;
+        --pill-bg: rgb(255 255 255 / 0.12);
+        /* Red warnings vanish on a red ground: use amber here. */
+        --ruby: #ffd27a;
+    }
+    .pips {
+        --field: rgb(70 4 18 / 0.35);
+        --bar: #ed754c;
+    }
+}
+
+/* Light mode: the paper ground, faintly tinted with the icon's red. */
+@media (prefers-color-scheme: light) {
+    :root:has(#pips) { --background: #fdf5f4; }
+}
