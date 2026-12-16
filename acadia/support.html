@@ -1,63 +1,56 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>Acadia Support</title>
-<meta name="description" content="Get help with Acadia, the podcast player built around an Inbox.">
-<link rel="stylesheet" href="site.css">
-</head>
-<body>
+---
+layout: base
+title: Acadia Support
+description: "Get help with Acadia, the podcast player built around an Inbox."
+theme_light: "#f3eeff"
+theme_dark: "#42249f"
+---
+<link rel="stylesheet" href="/src/styles/app-page.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="/acadia/acadia.css?v={{ site.time | date: '%s' }}">
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="iconfill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#5a2cf5"/>
-      <stop offset="1" stop-color="#2600a8"/>
-    </linearGradient>
-    <symbol id="logo" viewBox="0 0 1024 1024">
-      <rect width="1024" height="1024" rx="230" fill="url(#iconfill)"/>
-      <path fill="#ffffff" fill-opacity=".8" fill-rule="evenodd" d="M512,101 C738.99,101 923,285.01 923,512 C923,738.99 738.99,923 512,923 C285.01,923 101,738.99 101,512 C101,285.01 285.01,101 512,101 Z M512,256 C370.62,256 256,370.62 256,512 C256,653.38 370.62,768 512,768 C653.38,768 768,653.38 768,512 C768,370.62 653.38,256 512,256 Z"/>
-      <path fill="#ffffff" transform="translate(321 322)" d="M190.99,0 C85.68,0 0,85.6 0,190.81 C0,282.06 64.6,358.55 150.5,377.18 L150.41,600.5 C150.46,622.88 168.62,641 191,641 C213.32,641 232,622.32 232,600 C232,599.98 231.83,525.71 231.5,377.18 C317.37,358.55 382,282.06 382,190.81 C382,85.6 296.32,0 191.01,0 Z"/>
-    </symbol>
-  </defs>
-</svg>
+<article class="page prose" data-app="acadia">
+    <h1>Need a hand?</h1>
+    <p class="lead">Acadia is made by one person. Email is the best way to reach me, and I read everything.</p>
+    <nav class="app-nav" aria-label="Acadia">
+        <a href="/acadia/">Acadia</a>
+        <a href="/acadia/#features">Features</a>
+        <a href="/acadia/#faq">FAQ</a>
+        <a href="/acadia/#privacy-policy">Privacy Policy</a>
+    </nav>
+    <p><a class="pill strong" href="mailto:CONTACT_EMAIL?subject=Acadia%20support">Email support</a></p>
+    <p>When something goes wrong, it helps to include your device, its iOS or macOS version, the Acadia version (Preferences &rarr; About), and the show&rsquo;s name or feed address.</p>
 
-<div class="wrap nav-shell"><nav class="nav" aria-label="Main">
-  <a class="brand" href="index.html" aria-label="Acadia home"><svg aria-hidden="true"><use href="#logo"/></svg><span>Acadia</span></a>
-  <ul>
-    <li class="hide-sm"><a href="index.html#features">Features</a></li>
-    <li><a href="support.html" aria-current="page">Support</a></li>
-    <li><a href="index.html#privacy-policy">Privacy</a></li>
-  </ul>
-</nav></div>
-
-<main class="wrap">
-<article class="doc">
-<p class="eyebrow">Support</p>
-<h1>Need a hand?</h1>
-<p class="meta">Acadia is made by one person. Email is the best way to reach me, and I read everything.</p>
-<p><a class="contact" href="mailto:CONTACT_EMAIL?subject=Acadia%20support">Email support</a></p>
-<p>When something goes wrong, it helps to include your device, its iOS or macOS version, the Acadia version (Preferences &rarr; About), and the show&rsquo;s name or feed address.</p>
-
-<h2>Common questions</h2>
-<div class="qa"><h3>A show won&rsquo;t subscribe or refresh.</h3><p>Pull to refresh in the Library, or open the Activity sheet to see which feeds failed and why. If a feed works in another app but not in Acadia, email me the feed address.</p></div>
-<div class="qa"><h3>New episodes aren&rsquo;t arriving in the background.</h3><p>iOS decides when background refresh runs, based on how often you open the app. Make sure Background App Refresh is on for Acadia in Settings. Opening the app always checks for new episodes.</p></div>
-<div class="qa"><h3>Episodes go to the queue or archive instead of the Inbox.</h3><p>Each show can send new episodes to the Inbox, the top or bottom of the queue, or straight to the Archive. Check the show&rsquo;s settings from its page in the Library.</p></div>
-<div class="qa"><h3>How do I move my podcasts from another app?</h3><p>Export an OPML file from your old app, then import it in Acadia from Preferences. You can export your Acadia subscriptions as OPML the same way.</p></div>
-<div class="qa"><h3>My devices aren&rsquo;t in sync.</h3><p>Sync uses your iCloud account. Check that you&rsquo;re signed in to the same Apple Account on each device, that iCloud Drive is on, and that Sync with iCloud is on in Preferences. The Activity sheet shows the last sync.</p></div>
-<div class="qa"><h3>Can I restore my library?</h3><p>Acadia backs up your subscriptions and listening state to iCloud Drive. Restore from Preferences after reinstalling.</p></div>
-<div class="qa"><h3>What data does Acadia collect?</h3><p>None. See the <a href="index.html#privacy-policy">privacy policy</a>.</p></div>
+    <h2>Common questions</h2>
+    <div class="card qa">
+        <div>
+            <h3>A show won&rsquo;t subscribe or refresh.</h3>
+            <p>Pull to refresh in the Library, or open the Activity sheet to see which feeds failed and why. If a feed works in another app but not in Acadia, email me the feed address.</p>
+        </div>
+        <div>
+            <h3>New episodes aren&rsquo;t arriving in the background.</h3>
+            <p>iOS decides when background refresh runs, based on how often you open the app. Make sure Background App Refresh is on for Acadia in Settings. Opening the app always checks for new episodes.</p>
+        </div>
+        <div>
+            <h3>Episodes go to the queue or archive instead of the Inbox.</h3>
+            <p>Each show can send new episodes to the Inbox, the top or bottom of the queue, or straight to the Archive. Check the show&rsquo;s settings from its page in the Library.</p>
+        </div>
+        <div>
+            <h3>How do I move my podcasts from another app?</h3>
+            <p>Export an OPML file from your old app, then import it in Acadia from Preferences. You can export your Acadia subscriptions as OPML the same way.</p>
+        </div>
+        <div>
+            <h3>My devices aren&rsquo;t in sync.</h3>
+            <p>Sync uses your iCloud account. Check that you&rsquo;re signed in to the same Apple Account on each device, that iCloud Drive is on, and that Sync with iCloud is on in Preferences. The Activity sheet shows the last sync.</p>
+        </div>
+        <div>
+            <h3>Can I restore my library?</h3>
+            <p>Acadia backs up your subscriptions and listening state to iCloud Drive. Restore from Preferences after reinstalling.</p>
+        </div>
+        <div>
+            <h3>What data does Acadia collect?</h3>
+            <p>None. See the <a href="/acadia/#privacy-policy">privacy policy</a>.</p>
+        </div>
+    </div>
 </article>
-</main>
 
-<footer><div class="wrap">
-  <div class="foot">
-    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg><span>Acadia</span></a>
-    <ul><li><a href="index.html">Home</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="support.html">Support</a></li><li><a href="index.html#privacy-policy">Privacy Policy</a></li></ul>
-  </div>
-  <p class="legal">&copy; 2026 Matt Bonney. Apple, iPhone, iPad, iCloud and App Store are trademarks of Apple Inc.</p>
-</div></footer>
-</body>
-</html>
+<p class="app-legal">Apple, iPhone, iPad, iCloud and App Store are trademarks of Apple Inc.</p>
