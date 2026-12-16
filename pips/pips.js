@@ -760,7 +760,7 @@ function renderAll() {
 
 // Match the browser's dark-mode chrome to the red ground.
 document.querySelector('meta[name="theme-color"][media*="dark"]')?.setAttribute('content', '#a51d34');
-document.querySelector('meta[name="theme-color"][media*="light"]')?.setAttribute('content', '#fffdfb');
+document.querySelector('meta[name="theme-color"][media*="light"]')?.setAttribute('content', '#fcf4ef');
 
 state = load();
 wire();

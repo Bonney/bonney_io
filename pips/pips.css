@@ -374,18 +374,7 @@
     }
 }
 
-/* Light mode: the paper ground fades into a tint of the icon's red. */
+/* Light mode: the paper ground carries a tint of the icon's red. */
 @media (prefers-color-scheme: light) {
-    :root:has(#pips) { --background: #fbe9e7; }
-    /* A fixed layer under the page: paper white at the top of the window,
-       fading to the tint at the bottom. */
-    body:has(#pips) { background: transparent; }
-    body:has(#pips)::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        background: linear-gradient(#fffdfb, var(--background));
-        pointer-events: none;
-    }
+    :root:has(#pips) { --background: #fcf4ef; }
 }
