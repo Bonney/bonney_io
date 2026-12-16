@@ -1,17 +1,21 @@
-// Phone post editor for bonney.cc.
-// Writes a Markdown post, previews it inside the real post layout
-// (/editor/preview.html, rendered by Jekyll), and publishes the post and its
-// images to GitHub as one commit. No server: the token stays on this device.
+// Phone post editor for bonney.cc, served from its own origin so that
+// nothing on the main site can reach the GitHub token.
+//
+// Writes a Markdown post, previews it inside the real post layout (fetched
+// from bonney.cc and shown in a frame sandboxed with scripts off), and
+// publishes the post and its images to GitHub as one commit. No server.
 
 'use strict';
 
 const REPO = { owner: 'Bonney', name: 'bonneycc', branch: 'main' };
 const SITE = 'https://bonney.cc';
+const PREVIEW_LAYOUT = `${SITE}/editor/preview.html`;
 const TIME_ZONE = 'America/New_York';
 const IMAGE_DIR = 'src/images/assets';
 const IMAGE_MAX_EDGE = 2000;
 const IMAGE_QUALITY = 0.82;
 const IMAGE_SCHEME = 'draft-image:';
+const SESSION_IDLE_MS = 10 * 60 * 1000;
 
 const $ = (sel) => document.querySelector(sel);
 const els = {
@@ -26,8 +30,27 @@ const els = {
     publish: $('#publish-button'),
 };
 
+// Errors whose message is written for the person using the editor.
+class PublishError extends Error {}
+
 // ---------------------------------------------------------------------------
-// Storage: one small IndexedDB key-value store (draft with image blobs, token)
+// Trusted Types. The CSP requires them, so a string can't become HTML or a
+// script URL anywhere except through this one policy. HTML is only parsed
+// for the sandboxed preview, never inserted into this page.
+
+const tt = window.trustedTypes?.createPolicy('editor', {
+    createHTML: (html) => html,
+    createScriptURL: (url) => {
+        if (url === '/sw.js') return url;
+        throw new TypeError(`Blocked script URL: ${url}`);
+    },
+}) ?? { createHTML: (html) => html, createScriptURL: (url) => url };
+
+const parseHTML = (html) => new DOMParser().parseFromString(tt.createHTML(html), 'text/html');
+
+// ---------------------------------------------------------------------------
+// Storage: one small IndexedDB key-value store (draft with image blobs,
+// the encrypted token, and the device key)
 
 const db = (() => {
     let opening;
@@ -174,30 +197,79 @@ function renderMarkdown(text) {
 }
 
 // ---------------------------------------------------------------------------
-// Preview: the iframe holds /editor/preview.html, rendered by the post layout
+// Preview. The frame holds /preview, an empty page on this origin that
+// is sandboxed with scripts off and has its own strict CSP. The post layout
+// is fetched from bonney.cc, stripped of scripts, and copied into it under a
+// <base>, so the site's CSS, fonts and image paths load from bonney.cc.
 
 let frameReady;
 function setupFrame() {
     frameReady = new Promise((resolve) => {
-        els.frame.addEventListener('load', () => {
-            const win = els.frame.contentWindow;
+        const init = async () => {
             const doc = els.frame.contentDocument;
-            if (!doc || !doc.getElementById('post-body')) return resolve(null);
+            if (!doc) return resolve(null);
+            await loadLayout(doc);
+            const win = els.frame.contentWindow;
 
-            // Links shouldn't navigate the preview away.
+            // Links open outside the preview; in-page links scroll.
             doc.addEventListener('click', (e) => {
-                const a = e.target.closest('a[href]');
-                if (!a || a.getAttribute('href').startsWith('#')) return;
+                const a = e.target.closest?.('a[href]');
+                if (!a) return;
                 e.preventDefault();
-                if (a.closest('#post-body')) window.open(a.href, '_blank', 'noopener');
+                const href = a.getAttribute('href');
+                if (href.startsWith('#')) {
+                    doc.getElementById(decodeURIComponent(href.slice(1)))?.scrollIntoView({ block: 'start' });
+                    return;
+                }
+                if (a.closest('#post-body') && /^https?:$/.test(new URL(a.href).protocol)) {
+                    window.open(a.href, '_blank', 'noopener,noreferrer');
+                }
             });
 
-            // The frame is sandboxed without scripts, so the table of
-            // contents is built from here; one scroll listener highlights it.
+            // The table of contents is built from here (toc.js can't run in
+            // the sandbox); one scroll listener highlights it.
             win.addEventListener('scroll', () => highlightToc(doc), { passive: true });
             resolve(doc);
-        }, { once: true });
+        };
+        const doc = els.frame.contentDocument;
+        if (doc?.readyState === 'complete' && doc.location.pathname === '/preview') init();
+        else els.frame.addEventListener('load', init, { once: true });
     });
+}
+
+async function loadLayout(doc) {
+    try {
+        const res = await fetch(PREVIEW_LAYOUT, { mode: 'cors', credentials: 'omit', cache: 'no-cache' });
+        if (!res.ok) throw new Error(`${res.status}`);
+        const shell = parseHTML(await res.text());
+        shell.querySelectorAll('script, noscript, base, meta[http-equiv], link:not([rel~="stylesheet"]), iframe, object, embed')
+            .forEach((n) => n.remove());
+        const base = doc.createElement('base');
+        base.href = `${SITE}/`;
+        doc.head.replaceChildren(base, ...importAll(doc, shell.head));
+        doc.body.replaceChildren(...importAll(doc, shell.body));
+        copyAttributes(shell.documentElement, doc.documentElement);
+        copyAttributes(shell.body, doc.body);
+    } catch (err) {
+        console.error(err);
+        const note = doc.createElement('p');
+        note.textContent = "Couldn't load the post layout from bonney.cc, so this preview is unstyled.";
+        const h1 = doc.createElement('h1');
+        const body = doc.createElement('div');
+        body.id = 'post-body';
+        const header = doc.createElement('header');
+        header.className = 'post-header';
+        header.append(h1);
+        doc.body.replaceChildren(note, header, body);
+    }
+}
+
+const importAll = (doc, parent) => [...parent.childNodes].map((n) => doc.importNode(n, true));
+
+function copyAttributes(from, to) {
+    for (const { name, value } of from.attributes) {
+        if (!name.startsWith('on')) to.setAttribute(name, value);
+    }
 }
 
 let renderTimer;
@@ -209,7 +281,8 @@ function scheduleRender(delay = 120) {
 async function renderPreview() {
     const doc = await frameReady;
     if (!doc) return;
-    const html = renderMarkdown(draft.body);
+    const body = doc.getElementById('post-body');
+    if (!body) return;
     const title = draft.title.trim() || 'Untitled post';
 
     doc.title = title;
@@ -223,8 +296,10 @@ async function renderPreview() {
         time.textContent = displayDate();
     }
 
-    const body = doc.getElementById('post-body');
-    body.innerHTML = html;
+    // Parsed here, inert, then copied into the sandboxed frame.
+    const rendered = parseHTML(renderMarkdown(draft.body));
+    rendered.querySelectorAll('script').forEach((n) => n.remove());
+    body.replaceChildren(...importAll(doc, rendered.body));
 
     // Reading time, same formula as _layouts/post.html
     const words = (body.textContent.match(/\S+/g) || []).length;
@@ -235,8 +310,7 @@ async function renderPreview() {
     updateToc(doc, body);
 }
 
-// Same markup and behaviour as /src/web-components/toc.js, which can't run
-// inside the sandboxed preview.
+// Same markup and behaviour as /src/web-components/toc.js on bonney.cc.
 function updateToc(doc, body) {
     const layout = doc.querySelector('.post-layout');
     const toc = doc.querySelector('nav.toc');
@@ -419,7 +493,7 @@ els.imageInput.addEventListener('change', async () => {
             await saveNow();
         } catch (err) {
             console.error(err);
-            showResult('Image not added', `<p>${escapeHTML(file.name)} couldn't be read as an image.</p>`);
+            showResult('Image not added', `${file.name} couldn't be read as an image.`);
         }
     }
 });
@@ -504,36 +578,135 @@ function renderAttachments() {
 }
 
 // ---------------------------------------------------------------------------
-// Token: stored in IndexedDB on this device only, optionally encrypted with
-// AES-GCM under a key derived (PBKDF2) from a passphrase.
+// Token. Always encrypted at rest, in two layers:
+//   inner: AES-GCM under a lock key that comes from a passkey (the WebAuthn
+//          PRF extension, so Face ID releases it) or, where passkeys can't do
+//          that, from a passphrase (PBKDF2, 600,000 rounds).
+//   outer: AES-GCM under a non-extractable device key that never leaves this
+//          browser's storage (Safari keeps it wrapped by the Keychain).
+// Unlocked, the token is held only in memory, and is forgotten after ten
+// minutes in the background.
 
+const LOCK_INFO = new TextEncoder().encode('bonney.cc editor token v1');
+const PASSPHRASE_MIN = 12;
 let sessionToken = null;
 
-async function deriveKey(passcode, salt) {
-    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(passcode), 'PBKDF2', false, ['deriveKey']);
+const randomBytes = (n) => crypto.getRandomValues(new Uint8Array(n));
+
+async function deviceKey() {
+    let key = await db.get('deviceKey');
+    if (!key) {
+        key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+        await db.set('deviceKey', key);
+    }
+    return key;
+}
+
+async function seal(key, bytes) {
+    const iv = randomBytes(12);
+    return { iv, data: new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes)) };
+}
+
+async function unseal(key, { iv, data }) {
+    return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data));
+}
+
+async function passphraseKey(passphrase, salt) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(passphrase), 'PBKDF2', false, ['deriveKey']);
     return crypto.subtle.deriveKey(
         { name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 600000 },
         base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
 }
 
-async function storeToken(token, passcode) {
-    if (!passcode) {
-        await db.set('token', { locked: false, token });
-    } else {
-        const salt = crypto.getRandomValues(new Uint8Array(16));
-        const iv = crypto.getRandomValues(new Uint8Array(12));
-        const key = await deriveKey(passcode, salt);
-        const data = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(token)));
-        await db.set('token', { locked: true, salt, iv, data });
+async function prfKey(secret) {
+    const base = await crypto.subtle.importKey('raw', secret, 'HKDF', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+        { name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: LOCK_INFO },
+        base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+
+// Whether passkeys here can hand out a PRF secret (iOS 18+, recent Chrome).
+async function passkeysCanLock() {
+    if (!window.PublicKeyCredential || !window.isSecureContext) return false;
+    try {
+        const caps = await PublicKeyCredential.getClientCapabilities?.();
+        if (caps && 'extension:prf' in caps) return !!caps['extension:prf'];
+    } catch { /* fall through */ }
+    return (await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable?.()) ?? false;
+}
+
+// Face ID (or the device's equivalent), then the passkey's PRF output for
+// this salt. Call it straight from a tap: Safari wants a user gesture.
+async function passkeySecret(credentialId, prfSalt) {
+    let assertion;
+    try {
+        assertion = await navigator.credentials.get({
+            publicKey: {
+                challenge: randomBytes(32),
+                rpId: location.hostname,
+                allowCredentials: [{ type: 'public-key', id: credentialId }],
+                userVerification: 'required',
+                timeout: 120000,
+                extensions: { prf: { eval: { first: prfSalt } } },
+            },
+        });
+    } catch (err) {
+        throw new PublishError(err.name === 'NotAllowedError' ? 'Face ID was cancelled.' : `The passkey didn't work: ${err.message}`);
     }
+    const first = assertion?.getClientExtensionResults().prf?.results?.first;
+    if (!first) throw new PublishError("This passkey can't unlock the token on this device.");
+    return new Uint8Array(first);
+}
+
+async function createPasskey(prfSalt) {
+    let credential;
+    try {
+        credential = await navigator.credentials.create({
+            publicKey: {
+                rp: { id: location.hostname, name: 'bonney.cc editor' },
+                user: { id: randomBytes(16), name: 'GitHub token', displayName: 'bonney.cc editor' },
+                challenge: randomBytes(32),
+                pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+                authenticatorSelection: { residentKey: 'required', userVerification: 'required' },
+                timeout: 120000,
+                extensions: { prf: { eval: { first: prfSalt } } },
+            },
+        });
+    } catch (err) {
+        throw new PublishError(err.name === 'NotAllowedError' ? 'The passkey wasn\'t created.' : `Couldn't create a passkey: ${err.message}`);
+    }
+    const prf = credential.getClientExtensionResults().prf;
+    if (prf?.enabled === false) throw new PublishError("This device's passkeys can't lock a token. Use a passphrase instead.");
+    const id = new Uint8Array(credential.rawId);
+    const first = prf?.results?.first;
+    return { id, secret: first ? new Uint8Array(first) : null };
+}
+
+async function sealToken(token, lockKey, params) {
+    const inner = await seal(lockKey, new TextEncoder().encode(token));
+    const joined = new Uint8Array(inner.iv.length + inner.data.length);
+    joined.set(inner.iv);
+    joined.set(inner.data, inner.iv.length);
+    const outer = await seal(await deviceKey(), joined);
+    await db.set('token', { v: 1, ...params, iv: outer.iv, data: outer.data });
     sessionToken = token;
+}
+
+async function openToken(record, lockKey) {
+    let joined;
+    try {
+        joined = await unseal(await deviceKey(), record);
+    } catch {
+        throw new PublishError("The saved token can't be read on this device any more. Set it again from the menu.");
+    }
+    const plain = await unseal(lockKey, { iv: joined.slice(0, 12), data: joined.slice(12) });
+    return new TextDecoder().decode(plain);
 }
 
 async function getToken() {
     if (sessionToken) return sessionToken;
     const record = await db.get('token');
     if (!record) return null;
-    if (!record.locked) return (sessionToken = record.token);
     return unlockToken(record);
 }
 
@@ -542,19 +715,29 @@ function unlockToken(record) {
     const form = $('#unlock-form');
     const input = $('#unlock-input');
     const error = $('#unlock-error');
+    const usesPasskey = record.method === 'passkey';
+    $('#unlock-text').textContent = usesPasskey
+        ? 'Use Face ID to unlock the GitHub token.'
+        : 'Enter the passphrase that locks the GitHub token.';
+    $('#unlock-label').hidden = usesPasskey;
+    input.required = !usesPasskey;
     input.value = '';
+    $('#unlock-submit').textContent = usesPasskey ? 'Unlock with Face ID' : 'Unlock';
     error.textContent = '';
     return new Promise((resolve) => {
         const onSubmit = async (e) => {
             e.preventDefault();
             try {
-                const key = await deriveKey(input.value, record.salt);
-                const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: record.iv }, key, record.data);
-                sessionToken = new TextDecoder().decode(plain);
+                const lockKey = usesPasskey
+                    ? await prfKey(await passkeySecret(record.credentialId, record.prfSalt))
+                    : await passphraseKey(input.value, record.salt);
+                error.textContent = 'Unlocking…';
+                sessionToken = await openToken(record, lockKey);
                 dialog.close('unlocked');
-            } catch {
-                error.textContent = 'Wrong passphrase.';
-                input.select();
+            } catch (err) {
+                error.textContent = err instanceof PublishError ? err.message
+                    : usesPasskey ? "That passkey doesn't unlock this token." : 'Wrong passphrase.';
+                if (!usesPasskey) input.select();
             }
         };
         form.addEventListener('submit', onSubmit);
@@ -570,40 +753,94 @@ async function updateTokenState() {
     const record = await db.get('token');
     $('#token-state').textContent = !record
         ? 'No GitHub token on this device yet.'
-        : record.locked ? 'Token saved on this device, locked with a passphrase.' : 'Token saved on this device.';
+        : record.method === 'passkey'
+            ? 'Token saved on this device, locked with Face ID.'
+            : 'Token saved on this device, locked with a passphrase.';
     $('#token-button').textContent = record ? 'Replace GitHub token…' : 'Set GitHub token…';
 }
 
-function askForToken() {
+const cleanToken = (value) => value.replace(/[\s\u00A0\u200B-\u200D\u2060\uFEFF]/g, '');
+
+async function askForToken() {
     const dialog = $('#token-dialog');
     const form = $('#token-form');
     const error = $('#token-error');
+    const passkeyRadio = form.querySelector('input[name="lock"][value="passkey"]');
+    const passphraseRadio = form.querySelector('input[name="lock"][value="passphrase"]');
+    const passphraseLabel = $('#passphrase-label');
+    const passphraseInput = $('#passphrase-input');
+
+    const canUsePasskey = await passkeysCanLock();
+    passkeyRadio.disabled = !canUsePasskey;
+    (canUsePasskey ? passkeyRadio : passphraseRadio).checked = true;
+    const showPassphrase = () => {
+        passphraseLabel.hidden = !passphraseRadio.checked;
+        passphraseInput.required = passphraseRadio.checked;
+    };
+    showPassphrase();
+    form.addEventListener('change', showPassphrase);
+
     $('#token-input').value = '';
-    $('#passcode-input').value = '';
-    error.textContent = '';
+    passphraseInput.value = '';
+    error.textContent = canUsePasskey ? '' : "Passkeys here can't lock a token, so use a passphrase.";
+
+    // A passkey made in this dialog is kept for a retry (say, after a typo
+    // in the token) so it isn't made twice.
+    let made = null;
+
     return new Promise((resolve) => {
         let saved = false;
         const onSubmit = async (e) => {
             e.preventDefault();
-            const token = $('#token-input').value.trim();
-            const passcode = $('#passcode-input').value;
-            if (passcode && passcode.length < 10) {
-                error.textContent = 'Use a passphrase of at least 10 characters, or leave it empty.';
-                return;
-            }
-            error.textContent = 'Checking token…';
+            // Pasted tokens can carry invisible characters (spaces, zero-width
+            // or non-breaking spaces) that make the browser refuse the request.
+            const token = cleanToken($('#token-input').value);
+            const usePasskey = passkeyRadio.checked;
             try {
+                if (!token) throw new PublishError('Paste a token first.');
+                if (!/^(github_pat_|ghp_)[A-Za-z0-9_]+$/.test(token)) {
+                    throw new PublishError("That doesn't look like a GitHub token. It should start with github_pat_ and contain only letters, numbers and underscores.");
+                }
+                let lockKey, params;
+                if (usePasskey) {
+                    // Straight from the tap, before any network wait.
+                    if (!made) {
+                        const prfSalt = randomBytes(32);
+                        const { id, secret } = await createPasskey(prfSalt);
+                        made = { id, prfSalt, secret };
+                    }
+                    // Some browsers only give the secret on a sign-in, not on
+                    // creation; that sign-in may need a fresh tap.
+                    if (!made.secret) {
+                        try {
+                            made.secret = await passkeySecret(made.id, made.prfSalt);
+                        } catch {
+                            throw new PublishError('Passkey created. Tap Save again and use Face ID to finish.');
+                        }
+                    }
+                    lockKey = await prfKey(made.secret);
+                    params = { method: 'passkey', credentialId: made.id, prfSalt: made.prfSalt };
+                } else {
+                    const passphrase = passphraseInput.value;
+                    if (passphrase.length < PASSPHRASE_MIN) throw new PublishError(`Use a passphrase of at least ${PASSPHRASE_MIN} characters.`);
+                    const salt = randomBytes(16);
+                    lockKey = await passphraseKey(passphrase, salt);
+                    params = { method: 'passphrase', salt };
+                }
+                error.textContent = 'Checking token…';
                 await checkToken(token);
-                await storeToken(token, passcode);
+                await sealToken(token, lockKey, params);
                 saved = true;
                 dialog.close('save');
             } catch (err) {
-                error.textContent = err.message;
+                console.error(err);
+                error.textContent = err instanceof PublishError ? err.message : `Something went wrong: ${err.message}`;
             }
         };
         form.addEventListener('submit', onSubmit);
         dialog.addEventListener('close', () => {
             form.removeEventListener('submit', onSubmit);
+            form.removeEventListener('change', showPassphrase);
             updateTokenState();
             resolve(saved ? sessionToken : null);
         }, { once: true });
@@ -611,10 +848,19 @@ function askForToken() {
     });
 }
 
+// Forget the unlocked token after a while in the background.
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+        hiddenAt = Date.now();
+        saveNow();
+    } else if (sessionToken && Date.now() - hiddenAt > SESSION_IDLE_MS) {
+        sessionToken = null;
+    }
+});
+
 // ---------------------------------------------------------------------------
 // GitHub REST API
-
-class PublishError extends Error {}
 
 async function gh(token, path, { method = 'GET', body } = {}) {
     let res;
@@ -630,8 +876,9 @@ async function gh(token, path, { method = 'GET', body } = {}) {
             },
             body: body ? JSON.stringify(body) : undefined,
         });
-    } catch {
-        throw new PublishError("Couldn't reach GitHub. Check your connection and try again.");
+    } catch (err) {
+        console.error(err);
+        throw new PublishError(`Couldn't reach GitHub (${err.message}). Check your connection and try again.`);
     }
     if (res.status === 401) throw new PublishError('GitHub rejected the token. It may be wrong, revoked or expired: set a new one from the menu.');
     if (res.status === 403 && res.headers.get('x-ratelimit-remaining') === '0') throw new PublishError('GitHub rate limit reached. Try again in a few minutes.');
@@ -697,13 +944,13 @@ function buildFiles(now = new Date()) {
 }
 
 async function publish() {
-    if (!draft.title.trim()) return showResult('Add a title', '<p>The post needs a title before it can be published.</p>');
-    if (!validSlug(draft.slug)) return showResult('Fix the slug', '<p>Use lowercase letters, numbers and dashes.</p>');
-    if (!draft.body.trim()) return showResult('Nothing to publish', '<p>Write something first.</p>');
-    if (!navigator.onLine) return showResult("You're offline", '<p>The draft is saved on this device. Publish once you\'re back online.</p>');
+    if (!draft.title.trim()) return showResult('Add a title', 'The post needs a title before it can be published.');
+    if (!validSlug(draft.slug)) return showResult('Fix the slug', 'Use lowercase letters, numbers and dashes.');
+    if (!draft.body.trim()) return showResult('Nothing to publish', 'Write something first.');
+    if (!navigator.onLine) return showResult("You're offline", "The draft is saved on this device. Publish once you're back online.");
 
     let token = await getToken();
-    if (!token) token = await askForToken();
+    if (!token && !(await db.get('token'))) token = await askForToken();
     if (!token) return;
 
     const files = buildFiles();
@@ -752,15 +999,15 @@ async function publish() {
         const commitURL = `https://github.com/${REPO.owner}/${REPO.name}/commit/${commit.sha}`;
         await resetDraft();
         setStatus('Published');
-        showResult('Published', `
-            <p>The post will be live once the Pages build finishes, usually in a minute or two.</p>
-            <p><a href="${files.url}" target="_blank" rel="noopener">${escapeHTML(files.url)}</a></p>
-            <p><a href="${actions}" target="_blank" rel="noopener">Pages build status</a> · <a href="${commitURL}" target="_blank" rel="noopener">Commit</a></p>`);
+        showResult('Published',
+            'The post will be live once the Pages build finishes, usually in a minute or two.',
+            [{ href: files.url, text: files.url }],
+            [{ href: actions, text: 'Pages build status' }, ' · ', { href: commitURL, text: 'Commit' }]);
     } catch (err) {
         console.error(err);
         setStatus('Not published');
         if (err instanceof PublishError && /rejected the token/.test(err.message)) sessionToken = null;
-        showResult('Not published', `<p>${escapeHTML(err instanceof PublishError ? err.message : `Something went wrong: ${err.message}`)}</p><p>Your draft is still saved.</p>`);
+        showResult('Not published', err instanceof PublishError ? err.message : `Something went wrong: ${err.message}`, 'Your draft is still saved.');
     } finally {
         els.publish.disabled = false;
     }
@@ -769,15 +1016,28 @@ async function publish() {
 els.publish.addEventListener('click', publish);
 
 // ---------------------------------------------------------------------------
-// Menu, dialogs, sign out
+// Menu, dialogs, import, sign out
 
-function escapeHTML(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
-function showResult(title, html) {
+// Each paragraph is a string, or a list of strings and { href, text } links.
+// Built from DOM nodes: nothing here is ever parsed as HTML.
+function showResult(title, ...paragraphs) {
     $('#result-title').textContent = title;
-    $('#result-body').innerHTML = html;
+    $('#result-body').replaceChildren(...paragraphs.map((parts) => {
+        const p = document.createElement('p');
+        for (const part of [].concat(parts)) {
+            if (typeof part === 'string') {
+                p.append(part);
+                continue;
+            }
+            const a = document.createElement('a');
+            a.href = part.href;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.textContent = part.text;
+            p.append(a);
+        }
+        return p;
+    }));
     $('#result-dialog').showModal();
 }
 
@@ -787,6 +1047,8 @@ async function resetDraft() {
     await db.set('draft', draft);
     loadIntoUI();
 }
+
+const hasContent = (d) => !!(d.title.trim() || d.body.trim() || Object.keys(d.images).length);
 
 $('#menu-button').addEventListener('click', async () => {
     await updateTokenState();
@@ -799,13 +1061,13 @@ $('#token-button').addEventListener('click', () => {
 });
 
 $('#new-draft-button').addEventListener('click', async () => {
-    if ((draft.title || draft.body) && !confirm('Discard this draft and start a new one?')) return;
+    if (hasContent(draft) && !confirm('Discard this draft and start a new one?')) return;
     $('#menu').close();
     await resetDraft();
 });
 
 $('#sign-out-button').addEventListener('click', async () => {
-    if (!confirm('Sign out? This deletes the token and the draft from this device. It can\'t be undone.')) return;
+    if (!confirm('Sign out? This deletes the token and the draft from this device. It can\'t be undone.\n\nThe Face ID passkey stays in the Passwords app; delete "bonney.cc editor" there if you no longer need it.')) return;
     sessionToken = null;
     clearTimeout(saveTimer);
     await db.clear();
@@ -814,6 +1076,82 @@ $('#sign-out-button').addEventListener('click', async () => {
     loadIntoUI();
     $('#menu').close();
     setStatus('Signed out');
+});
+
+// Import: a draft copied from the old editor at bonney.cc/editor, as JSON
+// with images as base64 JPEG. Checked field by field; only text, numbers
+// and JPEG blobs come through.
+function base64ToBlob(b64, type) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type });
+}
+
+function parseImportedDraft(text) {
+    let data;
+    try {
+        data = JSON.parse(text.trim());
+    } catch {
+        throw new PublishError("That isn't a copied draft. Copy it again from bonney.cc/editor.");
+    }
+    const str = (v, max) => typeof v === 'string' && v.length <= max;
+    if (data?.type !== 'bonney-draft' || data.v !== 1 || !str(data.title, 500) || !str(data.slug, 200) || !str(data.body, 2_000_000)
+        || typeof data.images !== 'object' || data.images === null) {
+        throw new PublishError("That isn't a copied draft. Copy it again from bonney.cc/editor.");
+    }
+    const images = {};
+    let maxId = 0;
+    for (const [id, image] of Object.entries(data.images)) {
+        const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/]+={0,2})$/.exec(image?.data ?? '');
+        if (!/^\d{1,6}$/.test(id) || !m || !str(image.alt ?? '', 1000)) throw new PublishError('One of the draft\'s images is damaged.');
+        images[id] = {
+            blob: base64ToBlob(m[1], 'image/jpeg'),
+            width: Number(image.width) || 0,
+            height: Number(image.height) || 0,
+            alt: (image.alt ?? '').replace(/[\[\]\n]/g, ''),
+        };
+        maxId = Math.max(maxId, Number(id));
+    }
+    return {
+        title: data.title,
+        slug: validSlug(data.slug) ? data.slug : '',
+        slugEdited: !!data.slugEdited && validSlug(data.slug),
+        body: data.body,
+        images,
+        nextImage: Math.max(Number(data.nextImage) || 1, maxId + 1),
+    };
+}
+
+$('#import-button').addEventListener('click', () => {
+    $('#menu').close();
+    const dialog = $('#import-dialog');
+    const form = $('#import-form');
+    const input = $('#import-input');
+    const error = $('#import-error');
+    input.value = '';
+    error.textContent = '';
+    const onSubmit = async (e) => {
+        e.preventDefault();
+        try {
+            const imported = parseImportedDraft(input.value);
+            if (hasContent(draft) && !confirm('Replace the draft in the editor with the imported one?')) return;
+            revokeAll();
+            draft = imported;
+            await saveNow();
+            loadIntoUI();
+            dialog.close('import');
+            setStatus('Draft imported');
+        } catch (err) {
+            error.textContent = err instanceof PublishError ? err.message : `Something went wrong: ${err.message}`;
+        }
+    };
+    form.addEventListener('submit', onSubmit);
+    dialog.addEventListener('close', () => {
+        form.removeEventListener('submit', onSubmit);
+        input.value = '';
+    }, { once: true });
+    dialog.showModal();
 });
 
 // Write / Preview tabs (narrow screens)
@@ -825,7 +1163,6 @@ document.querySelector('.tabs').addEventListener('click', (e) => {
     if (button.dataset.show === 'preview') renderPreview();
 });
 
-document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
 addEventListener('online', () => setStatus('Back online'));
 addEventListener('offline', () => setStatus('Offline · drafts still save'));
 
@@ -834,10 +1171,6 @@ addEventListener('offline', () => setStatus('Offline · drafts still save'));
 
 async function start() {
     setupFrame();
-    // The iframe may have loaded before this script ran.
-    if (els.frame.contentDocument?.readyState === 'complete' && els.frame.contentDocument.getElementById('post-body')) {
-        els.frame.dispatchEvent(new Event('load'));
-    }
     try {
         const saved = await db.get('draft');
         if (saved) draft = { ...emptyDraft(), ...saved };
@@ -848,7 +1181,7 @@ async function start() {
     setStatus(navigator.onLine ? '' : 'Offline · drafts still save');
 
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/editor/sw.js', { scope: '/editor/' }).catch((err) => console.error(err));
+        navigator.serviceWorker.register(tt.createScriptURL('/sw.js'), { scope: '/' }).catch((err) => console.error(err));
     }
     if (navigator.storage?.persist) navigator.storage.persist();
 }

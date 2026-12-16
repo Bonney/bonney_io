@@ -29,6 +29,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html, body {
     margin: 0;
@@ -290,3 +291,21 @@ dialog a { color: var(--accent); word-break: break-all; }
 .error:empty { display: none; }
 
 .attachments li.unused img { opacity: 0.4; }
+
+/* Token lock choice */
+dialog fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0; padding: 8px 12px; display: flex; flex-direction: column; gap: 4px; }
+dialog legend { font-size: 14px; color: var(--muted); padding: 0 4px; }
+dialog label.choice { flex-direction: row; align-items: center; gap: 8px; color: var(--fg); font-size: 16px; min-height: 36px; }
+dialog label.choice input { width: 20px; height: 20px; margin: 0; }
+dialog label.choice:has(input:disabled) { opacity: 0.5; }
+
+dialog textarea {
+    font: 13px/1.4 ui-monospace, Menlo, monospace;
+    min-height: 120px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--field);
+    color: var(--fg);
+    resize: vertical;
+}
