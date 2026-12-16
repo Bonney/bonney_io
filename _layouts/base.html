@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#fffdfb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="{% if page.url == '/' or page.url == '/index.html' %}#f5f8fe{% else %}#fffdfb{% endif %}" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#2550a4" media="(prefers-color-scheme: dark)">
 
     <title>{{ page.title | default: "bonney.cc" }}</title>
