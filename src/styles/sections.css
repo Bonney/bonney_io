@@ -112,20 +112,9 @@ a.card:hover { background: var(--surface-hover); text-decoration: none; }
 
 /* Home ---------------------------------------------------------------- */
 
-/* Light mode: the home page's paper ground fades into a tint of the blue. */
+/* Light mode: the home page's paper ground carries a tint of the blue. */
 @media (prefers-color-scheme: light) {
-    :root:has(body.is-home) { --background: #eaf0fc; }
-    /* A fixed layer under the page: paper white at the top of the window,
-       fading to the tint at the bottom. */
-    body.is-home { background: transparent; }
-    body.is-home::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        background: linear-gradient(#fffdfb, var(--background));
-        pointer-events: none;
-    }
+    :root:has(body.is-home) { --background: #f4f7fe; }
 }
 
 .intro {
