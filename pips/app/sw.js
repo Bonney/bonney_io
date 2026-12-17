@@ -7,8 +7,9 @@ const CACHE = `pips-app-${VERSION}`;
 const MANA = 'https://cdn.jsdelivr.net/npm/mana-font@latest/css/mana.min.css';
 const ASSETS = [
     ...['app.css', 'app.js', '/pips/mana.js', '/pips/deck.js', '/pips/dom.js', '/pips/tint.js', '/pips/theme.css',
-        '/src/styles/colors.css', '/src/styles/fonts.css'].map(path => `${path}?v=${VERSION}`),
-    'manifest.webmanifest', 'icon-192.png', '/src/fonts/DMSans/DMSans-Variable.woff2',
+        '/src/styles/colors.css', '/src/styles/fonts.css', '/src/styles/system-ui.css',
+        '/src/web-components/system-ui.js'].map(path => `${path}?v=${VERSION}`),
+    'manifest.webmanifest', 'icon-192.png', '/src/images/icons.svg', '/src/fonts/DMSans/DMSans-Variable.woff2',
 ];
 
 // The mana symbols come from a CDN. Pips still works without them, so a

@@ -5,6 +5,7 @@ import { analyze, analyzePips, parseCost, formatCost, suggestLands, turnFor, dec
 import { EXAMPLE, LOW, blank, clean, encode, importDeck, load, pct, plural, store } from '/pips/deck.js?v={{ site.time | date: '%s' }}';
 import { el, symbol, symbols } from '/pips/dom.js?v={{ site.time | date: '%s' }}';
 import { applyTint } from '/pips/tint.js?v={{ site.time | date: '%s' }}';
+import { icon, refresh, toast } from '/src/web-components/system-ui.js?v={{ site.time | date: '%s' }}';
 
 const $ = id => document.getElementById(id);
 const wide = matchMedia('(min-width: 640px)'); // Matches app.css: results sit beside the other tabs.
@@ -13,15 +14,6 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let state = null;
 let result = null;
 
-const icon = name => {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', 'icon');
-    svg.setAttribute('aria-hidden', 'true');
-    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', `#i-${name}`);
-    svg.append(use);
-    return svg;
-};
 const landName = (color, n) => BASICS[color][n === 1 ? 0 : 1];
 
 // ---------------------------------------------------------------- State
@@ -83,62 +75,31 @@ function update() {
     renderSummary();
     if ($('spell-sheet').open) renderSpellSheet();
     if ($('land-sheet').open) renderLandSheet();
+    refresh(); // Turns stepper buttons off at their limits.
 }
 
 // ---------------------------------------------------------------- Controls
 
 const syncs = []; // Called after each update, to show the current values.
 
-/** A number with − and + buttons. Hold a button to repeat, or tap the number to type. */
+/** A number with − and + buttons. The shared script changes the number, and this keeps it in step with the deck. */
 function stepper({ id, label, get, set, min = () => 0, max = () => 99 }) {
-    const input = el('input', { type: 'text', id, inputmode: 'numeric', pattern: '[0-9]*', autocomplete: 'off', enterkeyhint: 'done', 'aria-label': label });
-    const button = (d, text, name) => {
-        const b = el('button', { type: 'button', 'aria-label': `${name} ${label.toLowerCase()}`, text });
-        let timer, held = false;
-        const step = () => {
-            const n = Math.max(min(), Math.min(max(), get() + d));
-            if (n === get()) return stop();
-            set(n);
-            input.value = n;
-        };
-        const stop = () => clearTimeout(timer);
-        b.addEventListener('pointerdown', e => {
-            if (e.button) return;
-            held = false;
-            stop();
-            const repeat = () => { held = true; timer = setTimeout(repeat, 80); step(); };
-            timer = setTimeout(repeat, 420);
-        });
-        for (const type of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(type, stop);
-        b.addEventListener('click', () => { if (!held) step(); held = false; });
-        return b;
-    };
-    const less = button(-1, '−', 'Fewer');
-    const more = button(1, '+', 'More');
+    const input = el('input', { type: 'number', id, inputmode: 'numeric', autocomplete: 'off', enterkeyhint: 'done', 'aria-label': label });
+    const button = (step, name, word) => el('button', { type: 'button', 'data-step': step, 'aria-label': `${word} ${label.toLowerCase()}` }, icon(name));
 
     input.addEventListener('focus', () => input.select());
     input.addEventListener('input', () => {
-        const digits = input.value.replace(/\D/g, '').slice(0, 3);
-        if (digits !== input.value) input.value = digits;
         // Wait for a whole number in range: typing 41 passes through 4.
-        if (digits && Number(digits) >= min() && Number(digits) <= max()) set(Number(digits));
-    });
-    input.addEventListener('blur', () => {
-        if (input.value) {
-            const n = Math.max(min(), Math.min(max(), Number(input.value)));
-            if (n !== get()) set(n);
-        }
-        input.value = get();
+        if (input.value !== '' && input.validity.valid && Number(input.value) !== get()) set(Number(input.value));
     });
     input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
 
     syncs.push(() => {
-        const n = get();
-        if (document.activeElement !== input) input.value = n;
-        less.disabled = n <= min();
-        more.disabled = n >= max();
+        input.min = min();
+        input.max = max();
+        if (document.activeElement !== input) input.value = get();
     });
-    return el('div', { class: 'stepper' }, less, input, more);
+    return el('div', { class: 'stepper' }, button(-1, 'minus', 'Fewer'), input, button(1, 'plus', 'More'));
 }
 
 function wireSegment(key, get, set) {
@@ -152,7 +113,7 @@ function swipeRow({ content, label, onTap, onDelete }) {
     const row = el('li', { class: 'swipe' },
         el('button', { type: 'button', class: 'cell', 'aria-label': label, onclick: () => (row.scrollLeft > 4 ? closeSwipes() : onTap()) }, content),
         // The edit sheet has a delete button too, for VoiceOver and keyboards.
-        el('button', { type: 'button', class: 'swipe-delete', tabindex: '-1', 'aria-hidden': 'true', text: 'Delete', onclick: onDelete }));
+        el('button', { type: 'button', class: 'swipe-delete strong danger', tabindex: '-1', 'aria-hidden': 'true', text: 'Delete', onclick: onDelete }));
     return row;
 }
 
@@ -160,16 +121,6 @@ function closeSwipes(except) {
     for (const row of document.querySelectorAll('.swipe')) {
         if (row !== except && row.scrollLeft > 0) row.scrollTo({ left: 0, behavior: 'smooth' });
     }
-}
-
-let toastTimer;
-function toast(text, action) {
-    const box = $('toast');
-    box.replaceChildren(el('span', { text }));
-    if (action) box.append(el('button', { type: 'button', text: action.label, onclick: () => { box.classList.remove('shown'); action.run(); } }));
-    box.classList.add('shown');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => box.classList.remove('shown'), action ? 5000 : 2800);
 }
 
 // ---------------------------------------------------------------- Sheets
@@ -236,7 +187,8 @@ function wireSheet(sheet) {
 /** An alert. Resolves to true if they chose the action. With no action, it only has an OK button. */
 function ask(title, text, action) {
     const box = $('alert');
-    box.classList.toggle('notice', !action);
+    $('alert-cancel').hidden = !action;
+    $('alert-ok').className = action ? 'strong danger' : 'strong';
     $('alert-title').textContent = title;
     $('alert-text').textContent = text;
     $('alert-ok').textContent = action ?? 'OK';
@@ -269,8 +221,8 @@ function renderSpells() {
             label: `${s.qty} ${s.name || formatCost(cost) || 'spell'}${chance.long ? `. ${chance.long}` : ''}`,
             content: [
                 el('span', { class: 'qty', text: String(s.qty) }),
-                el('span', { class: 'what' }, s.name ? el('span', { class: 'name', text: s.name }) : null, costLine),
-                el('span', { class: `chance${chance.low ? ' low' : ''}`, text: chance.text }),
+                el('span', { class: 'label what' }, s.name ? el('span', { class: 'name', text: s.name }) : null, costLine),
+                el('span', { class: `value${chance.low ? ' low' : ''}`, text: chance.text }),
                 icon('chevron'),
             ],
             onTap: () => editSpell(i),
@@ -284,8 +236,8 @@ function removeFrom(key, i, name) {
     const [item] = state[key].splice(i, 1);
     changed();
     toast(`${name} deleted`, {
-        label: 'Undo',
-        run: () => { if (state === deck) { state[key].splice(i, 0, item); changed(); } },
+        action: 'Undo',
+        onAction: () => { if (state === deck) { state[key].splice(i, 0, item); changed(); } },
     });
 }
 
@@ -409,7 +361,7 @@ function wireSpells() {
 function wirePips() {
     $('pip-rows').replaceChildren(...COLORS.map(c => el('div', { class: 'cell pip-row' },
         symbol(c.toLowerCase()),
-        el('span', { class: 'label' }, COLOR_NAMES[c], el('span', { class: 'sub muted', id: `pip-out-${c}` })),
+        el('span', { class: 'label' }, COLOR_NAMES[c], el('small', { id: `pip-out-${c}` })),
         stepper({
             id: `pip-${c}`, label: `${COLOR_NAMES[c]} pips`, max: () => 999,
             get: () => state.pips[c], set: n => { state.pips[c] = n; changed(); },
@@ -448,11 +400,12 @@ function renderDeck() {
 let land = null; // The nonbasic land in the sheet.
 
 function renderNonbasics() {
-    $('nonbasic-list').replaceChildren(...state.nonbasics.map((n, i) => swipeRow({
+    for (const row of $('nonbasic-list').querySelectorAll('.swipe')) row.remove();
+    $('add-nonbasic').parentElement.before(...state.nonbasics.map((n, i) => swipeRow({
         label: `${n.qty} ${n.name || 'nonbasic land'}, ${n.colors.map(c => COLOR_NAMES[c]).join(', ') || 'no colors'}`,
         content: [
             el('span', { class: 'qty', text: String(n.qty) }),
-            el('span', { class: 'what' }, el('span', { class: 'name', text: n.name || 'Nonbasic land' })),
+            el('span', { class: 'label name', text: n.name || 'Nonbasic land' }),
             el('span', { class: 'symbols' }, n.colors.map(c => symbol(c.toLowerCase()))),
             icon('chevron'),
         ],
@@ -537,15 +490,15 @@ function renderResults() {
         if (pc.share != null) meta.push(`${pct(pc.share)} of pips`);
         if (pc.sources !== pc.basics) meta.push(plural(pc.sources, 'source', 'sources'));
         const h = pc.hardest;
-        const hardest = h && el('span', { class: `sub hardest${h.chance < LOW ? ' low' : ''}` },
+        const hardest = h && el('small', { class: `hardest${h.chance < LOW ? ' low' : ''}` },
             el('span', { class: 'symbols' }, symbols(parseCost(state.spells[h.row].cost))),
             el('span', { text: `${pct(h.chance)} on turn ${h.turn}` }),
             el('span', { class: 'muted', text: Number.isFinite(h.need) ? `${h.need} sources for 90%` : `over ${r.lands} sources for 90%` }));
         return el('li', { class: 'cell basic' },
             symbol(pc.color.toLowerCase()),
-            el('span', { class: 'what' },
+            el('span', { class: 'label what' },
                 el('span', { class: 'name', text: landName(pc.color, pc.basics) }),
-                meta.length ? el('span', { class: 'sub muted', text: meta.join(' · ') }) : null,
+                meta.length ? el('small', { text: meta.join(' · ') }) : null,
                 hardest),
             el('strong', { class: 'count', text: String(pc.basics) }));
     }));
@@ -626,8 +579,8 @@ function openImport() {
 
 async function runImport() {
     const go = $('import-go');
-    if (go.disabled) return;
-    go.disabled = true;
+    if (go.ariaBusy === 'true') return;
+    go.ariaBusy = 'true';
     $('import-status').textContent = 'Looking up cards on Scryfall…';
     try {
         const { deck, message } = await importDeck($('import-text').value);
@@ -640,7 +593,7 @@ async function runImport() {
         if (message.includes('Couldn’t find')) ask('Deck imported', message);
         else toast(message);
     } finally {
-        go.disabled = false;
+        go.ariaBusy = 'false';
     }
 }
 
