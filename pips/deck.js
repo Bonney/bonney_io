@@ -85,7 +85,8 @@ export function decode(text) {
     });
 }
 
-export function load() {
+/** The deck from a share link, or the saved one. `first` is the deck for a first visit. */
+export function load(first = EXAMPLE) {
     const m = location.hash.match(/^#d=([\w-]+)$/);
     if (m) {
         try {
@@ -98,7 +99,7 @@ export function load() {
         const saved = localStorage.getItem(STORE);
         if (saved) return clean(JSON.parse(saved));
     } catch { /* Private mode or bad data. */ }
-    return clean(EXAMPLE);
+    return clean(first);
 }
 
 export function store(state) {

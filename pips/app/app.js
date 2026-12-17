@@ -655,7 +655,8 @@ function wireActions() {
     });
     item('menu-clear', async () => {
         if (!await ask('Clear this deck?', 'This removes all your spells, pip totals and nonbasic lands.', 'Clear')) return;
-        setState(clean(blank(state)));
+        // Pip totals can't suggest a land count, so keep the one they have.
+        setState(clean({ ...blank(state), lands: state.mode === 'pips' ? state.lands : 0 }));
     });
 
     $('share').addEventListener('click', share);
@@ -716,7 +717,8 @@ function wireTabs() {
 
 // ---------------------------------------------------------------- Start
 
-state = load();
+// A first visit starts with pip totals, all at zero.
+state = load({ ...blank(), mode: 'pips', lands: 17 });
 wireSegment('mode', () => state.mode, v => { state.mode = v; });
 wireSegment('format', () => state.format, v => { state.format = v; setCards(FORMATS[v].cards); });
 wireSegment('draw', () => (state.onDraw ? 'draw' : 'play'), v => { state.onDraw = v === 'draw'; });

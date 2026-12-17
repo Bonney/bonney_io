@@ -29,6 +29,8 @@ The rest comes from the folder above: `mana.js`, `deck.js`, `dom.js`, `tint.js` 
   in on them.
 - Edits apply as you make them. Change `state`, then call `changed()`, which saves the
   deck and draws everything again.
+- A first visit opens on pip totals at zero with 17 lands. `/pips/` opens on the example
+  deck.
 - Spells with no cost and no name are dropped when their sheet closes. `/pips/` keeps
   an empty row instead.
 - At 640px wide, the tabs move to the top and the results stay on screen. That includes
