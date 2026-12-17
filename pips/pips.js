@@ -5,6 +5,7 @@
 import { analyze, analyzePips, parseCost, suggestLands, turnFor, deckSize, librarySize, FORMATS, MIN_CARDS, MAX_CARDS, BASICS, COLOR_NAMES, COLORS } from './mana.js?v={{ site.time | date: '%s' }}';
 import { EXAMPLE, LOW, blank, clean, encode, importDeck, load, pct, plural, store } from './deck.js?v={{ site.time | date: '%s' }}';
 import { el, symbol, symbols } from './dom.js?v={{ site.time | date: '%s' }}';
+import { applyTint } from './tint.js?v={{ site.time | date: '%s' }}';
 
 const $ = id => document.getElementById(id);
 
@@ -352,6 +353,7 @@ function wireCurve() {
 function compute() {
     if (state.mode === 'pips') {
         result = analyzePips(state);
+        applyTint(result.weights);
         renderDeckHints();
         renderResults();
         renderPipOutputs();
@@ -366,6 +368,7 @@ function compute() {
             result = analyze(state);
         }
     }
+    applyTint(result.weights);
     renderDeckHints();
     renderChances();
     renderResults();
@@ -526,10 +529,6 @@ function renderAll() {
     save();
     compute();
 }
-
-// Match the browser's dark-mode chrome to the red ground.
-document.querySelector('meta[name="theme-color"][media*="dark"]')?.setAttribute('content', '#a51d34');
-document.querySelector('meta[name="theme-color"][media*="light"]')?.setAttribute('content', '#fcf4ef');
 
 state = load();
 wire();

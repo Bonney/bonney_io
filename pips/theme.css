@@ -1,33 +1,47 @@
-/* Pips's colors, shared by /pips/ and /pips/app/. Load after colors.css. */
+/* Pips's colors, shared by /pips/ and /pips/app/. Load after colors.css.
+   These are the grays for a deck with no colored pips. tint.js replaces the
+   hex grays with tinted ones, at the same lightness, as the deck's pips change. */
 
 :root {
-    /* The paper ground carries a tint of the icon's red. */
-    --background: #fcf4ef;
+    --background: #f0f0f0;
+    --surface: rgb(0 0 0 / 0.03);
+    --surface-hover: rgb(0 0 0 / 0.06);
+    --surface-solid: #e8e8e8;
+    --primary-text: #333333;
+    --subtitle-text: #424242;
+    --secondary-text: #606060;
+    --tertiary-text: #808080;
+    --line: rgb(0 0 0 / 0.13);
+    --line-strong: rgb(0 0 0 / 0.2);
+    --accent: #525252;
+    --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+    --code-bg: var(--surface-solid);
+    --pill-bg: rgb(0 0 0 / 0.06);
+
     --field: #ffffff;
     --seg-on: #ffffff;
-    --bar: #2550a4;
+    --bar: #696969;
 }
 
-/* Dark mode: Pips trades the site's blue ground for the red of its icon. */
 @media (prefers-color-scheme: dark) {
     :root {
-        --background: #a51d34;
-        --surface: rgb(70 4 18 / 0.24);
-        --surface-hover: rgb(70 4 18 / 0.4);
-        --surface-solid: #8a1229;
+        --background: #292929;
+        --surface: rgb(0 0 0 / 0.2);
+        --surface-hover: rgb(0 0 0 / 0.32);
+        --surface-solid: #1d1d1d;
         --primary-text: #ffffff;
-        --secondary-text: #f6cdd2;
-        --subtitle-text: #fde6e9;
-        --tertiary-text: #e59aa5;
-        --accent: #ffd0c7;
-        --accent-soft: rgb(255 208 199 / 0.16);
-        --code-bg: #8a1229;
+        --subtitle-text: #e8e8e8;
+        --secondary-text: #c7c7c7;
+        --tertiary-text: #9e9e9e;
+        --line: rgb(255 255 255 / 0.16);
+        --line-strong: rgb(255 255 255 / 0.26);
+        --accent: #d1d1d1;
         --pill-bg: rgb(255 255 255 / 0.12);
         /* Red warnings vanish on a red ground: use amber here. */
         --ruby: #ffd27a;
 
-        --field: rgb(70 4 18 / 0.35);
+        --field: rgb(0 0 0 / 0.25);
         --seg-on: rgb(255 255 255 / 0.2);
-        --bar: #ed754c;
+        --bar: #ababab;
     }
 }

@@ -9,7 +9,8 @@ for phones and tablets, with its own [CLAUDE.md](app/CLAUDE.md).
 | `index.html` | The page, on `layout: base` with the site header and footer |
 | `pips.css` | Layout and form controls |
 | `pips.js` | Rendering and controls |
-| `theme.css` | The color theme. Shared with `app/` |
+| `theme.css` | The colors with no tint. Shared with `app/` |
+| `tint.js` | The page tint, from the deck's mix of pips. Shared with `app/` |
 | `deck.js` | The deck: cleaning, saving, share links and deck list import. Shared with `app/` |
 | `dom.js` | Helpers for building elements. Shared with `app/` |
 | `mana.js` | The math: cost parsing, probabilities and land suggestions. No DOM code. Shared with `app/` |
@@ -21,7 +22,8 @@ for phones and tablets, with its own [CLAUDE.md](app/CLAUDE.md).
   `pips.js`. Because of it, Liquid also processes the files: don't write `{{` or
   `{%` in the JavaScript.
 - After changing a shared file, check `/pips/app/` too.
-- `mana.js` must not have front matter or use the DOM, so it can run in Node.
+- `mana.js` must not have front matter or use the DOM, so it can run in Node. `tint.js`
+  only uses the DOM in `applyTint()`, for the same reason.
 - Saved decks use the `pips:v1` key in localStorage, and share links hold the
   deck in `#d=`. Old saves and links have to keep working. When you add a field,
   update `clean()`, `encode()`, `decode()` and `blank()` in `deck.js`, and have `clean()` fill
@@ -33,10 +35,19 @@ for phones and tablets, with its own [CLAUDE.md](app/CLAUDE.md).
 
 Pips uses the site's color variables and `.card`, but doesn't load
 `app-page.css`. It has its own `.pips` and `.pips-head` in place of `.wide` and
-`.app-head`, and its theme is in `theme.css` instead of using `data-app`. If you
-change a background color, update `theme_light` and `theme_dark` in `index.html`,
-the two colors at the end of `pips.js`, and the colors in `app/index.html` and
+`.app-head`, and its theme is in `theme.css` instead of using `data-app`.
+
+The page is gray until the deck has colored pips. Then `tint.js` sets the color
+variables from a hue and strength for each color, each pair, and three or more
+colors. To change a tint, edit `HUE` and `STRENGTH` there. Lightness is in both
+files, so change `LIGHT` or `DARK` in `tint.js` and the matching gray in `theme.css`
+together. If you change the gray background, also update `theme_light` and
+`theme_dark` in `index.html`, and the colors in `app/index.html` and
 `app/manifest.webmanifest`.
+
+The last tint is saved under `pips:tint` in localStorage. A short script in both
+pages applies it before the page draws, so it doesn't flash gray.
+
 `/design.md` covers the rest.
 
 ## Checking changes
@@ -48,5 +59,6 @@ repo root and compare against a result you've worked out or trust:
 node -e "import('./pips/mana.js').then(m => console.log(m.parseCost('2WU')))"
 ```
 
-Then run the site and check both modes (Spell list and Pip totals), a share link,
+Then run the site and check the tint with no pips and with one, two and three colors,
+both modes (Spell list and Pip totals), a share link,
 a reload, and deck list import, at phone and desktop widths.

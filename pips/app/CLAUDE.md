@@ -13,7 +13,7 @@ works offline and can be added to the Home Screen. It does the same things as
 | `manifest.webmanifest` | Home Screen name, icons and display mode |
 | `*.png` | Home Screen icons. They're square because iOS rounds the corners |
 
-The rest comes from the folder above: `mana.js`, `deck.js`, `dom.js` and
+The rest comes from the folder above: `mana.js`, `deck.js`, `dom.js`, `tint.js` and
 `theme.css`. Change those there, following `../CLAUDE.md`, and check both pages.
 
 ## Rules

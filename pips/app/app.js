@@ -4,6 +4,7 @@
 import { analyze, analyzePips, parseCost, formatCost, suggestLands, turnFor, deckSize, librarySize, FORMATS, MIN_CARDS, MAX_CARDS, BASICS, COLOR_NAMES, COLORS } from '/pips/mana.js?v={{ site.time | date: '%s' }}';
 import { EXAMPLE, LOW, blank, clean, encode, importDeck, load, pct, plural, store } from '/pips/deck.js?v={{ site.time | date: '%s' }}';
 import { el, symbol, symbols } from '/pips/dom.js?v={{ site.time | date: '%s' }}';
+import { applyTint } from '/pips/tint.js?v={{ site.time | date: '%s' }}';
 
 const $ = id => document.getElementById(id);
 const wide = matchMedia('(min-width: 640px)'); // Matches app.css: results sit beside the other tabs.
@@ -70,6 +71,7 @@ function update() {
             result = analyze(state);
         }
     }
+    applyTint(result.weights);
     document.body.dataset.mode = state.mode;
     for (const sync of syncs) sync();
     renderSpells();

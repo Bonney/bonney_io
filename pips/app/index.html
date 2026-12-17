@@ -7,8 +7,8 @@ description: "Pips for phones and tablets: work out how many of each basic land 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#fcf4ef" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#a51d34" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f0f0f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#292929" media="(prefers-color-scheme: dark)">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Pips">
@@ -27,6 +27,13 @@ description: "Pips for phones and tablets: work out how many of each basic land 
     <link rel="stylesheet" href="/pips/theme.css?v={{ site.time | date: '%s' }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mana-font@latest/css/mana.min.css" crossorigin="anonymous">
     <link rel="stylesheet" href="app.css?v={{ site.time | date: '%s' }}">
+    <script>
+        // Use the last tint before the page draws, so it doesn't flash gray. Share links hold a different deck.
+        try {
+            const css = !location.hash.startsWith('#d=') && localStorage.getItem('pips:tint');
+            if (css) document.head.append(Object.assign(document.createElement('style'), { id: 'tint', textContent: css }));
+        } catch { /* Private mode. */ }
+    </script>
     <script type="module" src="app.js?v={{ site.time | date: '%s' }}"></script>
 </head>
 <body data-tab="spells" data-mode="spells">

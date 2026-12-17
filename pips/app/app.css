@@ -14,10 +14,6 @@
     --glass: color-mix(in srgb, var(--background) 76%, transparent);
     --radius: 20px;
 }
-@media (prefers-color-scheme: light) {
-    /* The site's grays are too light for small text on the tinted ground. */
-    :root { --secondary-text: #6b6763; --tertiary-text: #8a8580; }
-}
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }

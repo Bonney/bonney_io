@@ -273,6 +273,6 @@ Shows where an app's data goes. Add `role="img"` and an `aria-label` that descri
 
 ### Exceptions
 
-- Pips has its own versions of `.wide` and `.app-head`, called `.pips` and `.pips-head`. Its colors are in `pips/theme.css` instead of being set with `data-app`.
+- Pips has its own versions of `.wide` and `.app-head`, called `.pips` and `.pips-head`. Its colors are in `pips/theme.css` instead of being set with `data-app`, and `pips/tint.js` tints them to match the deck's mana colors.
 - The touch version of Pips, at `/pips/app/`, uses the same colors and type but has its own layout and controls, styled like an iOS app.
 - Spindown, Commander, Queue and the editor have their own styles and aren't covered here.

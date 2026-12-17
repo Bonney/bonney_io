@@ -2,11 +2,18 @@
 layout: base
 title: Pips — Mana base calculator for Magic
 description: "Work out how many of each basic land your Magic: The Gathering deck needs, from the mana costs and curve of your spells."
-theme_light: "#fcf4ef"
-theme_dark: "#a51d34"
+theme_light: "#f0f0f0"
+theme_dark: "#292929"
 ---
 <link rel="stylesheet" href="/pips/theme.css?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="/pips/pips.css?v={{ site.time | date: '%s' }}">
+<script>
+    // Use the last tint before the page draws, so it doesn't flash gray. Share links hold a different deck.
+    try {
+        const css = !location.hash.startsWith('#d=') && localStorage.getItem('pips:tint');
+        if (css) document.head.append(Object.assign(document.createElement('style'), { id: 'tint', textContent: css }));
+    } catch { /* Private mode. */ }
+</script>
 
 <div class="pips" id="pips" data-mode="spells">
     <header class="pips-head">

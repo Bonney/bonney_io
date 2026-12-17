@@ -6,7 +6,7 @@ const VERSION = '{{ site.time | date: "%s" }}';
 const CACHE = `pips-app-${VERSION}`;
 const MANA = 'https://cdn.jsdelivr.net/npm/mana-font@latest/css/mana.min.css';
 const ASSETS = [
-    ...['app.css', 'app.js', '/pips/mana.js', '/pips/deck.js', '/pips/dom.js', '/pips/theme.css',
+    ...['app.css', 'app.js', '/pips/mana.js', '/pips/deck.js', '/pips/dom.js', '/pips/tint.js', '/pips/theme.css',
         '/src/styles/colors.css', '/src/styles/fonts.css'].map(path => `${path}?v=${VERSION}`),
     'manifest.webmanifest', 'icon-192.png', '/src/fonts/DMSans/DMSans-Variable.woff2',
 ];
