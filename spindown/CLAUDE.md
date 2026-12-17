@@ -12,8 +12,12 @@ added to the Home Screen.
 | `fonts/` | Barlow Condensed, with its license |
 
 Jekyll copies this folder as is. There's no front matter, so Liquid doesn't work
-here. The app has its own dark design and doesn't use the site's layout, styles or
-`/design.md`.
+here. The app is always dark and doesn't use the site's layout or `/design.md`.
+
+The sheets (Players, Options, History and so on) are shared dialogs, and their buttons,
+switches, lists and fields come from `/src/styles/system-ui.css`. `:root` in
+`index.html` sets the shared color variables to Spindown's own colors. The mats, the
+round menu and their buttons have their own styles.
 
 ## Rules
 
@@ -22,7 +26,12 @@ here. The app has its own dark design and doesn't use the site's layout, styles 
   background.
 - If you add a file the app needs, add it to `ASSETS` in `sw.js` too. If any file
   in that list is missing, the new service worker won't install.
-- Keep it self-contained: no CDN files or requests to other sites.
+- Keep it self-contained: no CDN files or requests to other sites. The shared CSS is on
+  the same site and is in `ASSETS`, so it works offline. When only the shared CSS
+  changes, the service worker updates it without a new version number.
+- The shared CSS styles every `<button>` and `<input>`. The `:where(.mat button, …)` rule
+  undoes the parts that don't fit on a mat. Don't use the shared class names, such as
+  `.cell`, on the table. The seats are `.seat`.
 - Games are saved in localStorage under `spindown:v1`. Old saves have to keep
   loading, so give new fields a default. `LEGACY` and `normColor()` already
   convert colors from older versions.
@@ -41,6 +50,6 @@ those to find your way around.
 The service worker only registers over HTTPS, so localhost always shows the
 current files. Check with 1, 2, 4 and 6 players, in portrait and landscape: tap
 and hold to change life, slide sideways for commander damage, slide up or down for
-the player menu, then undo. Test on a real iPhone for anything involving long
+the player menu, then undo. Open every sheet too. Test on a real iPhone for anything involving long
 presses, safe areas or the Home Screen app. After a deploy, reload twice to see
 the new version.

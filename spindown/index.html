@@ -15,6 +15,8 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles/colors.css">
+<link rel="stylesheet" href="/src/styles/system-ui.css">
 <style>
 @font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: block; src: url("fonts/barlow-condensed-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: block; src: url("fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
@@ -22,13 +24,23 @@
 :root {
   --gap: 6px;
   --r: 14px;
-  --sheet: #1a1a1d;
-  --raise: #2a2a2f;
+  /* The colors the shared controls use. The app is always dark, so these replace both modes in colors.css. */
+  --background: #1a1a1d;
+  --surface: rgb(255 255 255 / .05);
+  --surface-solid: #26262b;
+  --primary-text: #f2f2f5;
+  --subtitle-text: #d2d2d8;
+  --secondary-text: #a0a0a9;
+  --tertiary-text: #85858e;
   --line: #333339;
-  --ink: #f2f2f5;
-  --fade: #9a9aa3;
-  --accent: #a24fa8;
-  --accent: oklch(.62 .26 328);
+  --line-strong: #4a4a52;
+  --pill-bg: rgb(255 255 255 / .1);
+  --field: rgb(0 0 0 / .4);
+  --seg-on: rgb(255 255 255 / .2);
+  --accent: oklch(.58 .25 328);
+  --accent-soft: oklch(.58 .25 328 / .25);
+  --on-accent: #fff;
+  --danger: oklch(.73 .19 27);
   --cond: "Barlow Condensed", "DIN Condensed", "Arial Narrow", sans-serif-condensed, sans-serif;
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, Roboto, sans-serif;
   --rainbow: conic-gradient(from 200deg, #9be3a6, #8db8ff, #c08cff, #ff93c9, #ffd08c, #9be3a6);
@@ -38,10 +50,12 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 :root { color-scheme: dark; background-color: #000; }
 * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+h2, p { margin: 0; }
 input { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
-html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font-family: var(--sans); overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; height: 100%; background: #000; color: var(--primary-text); font-family: var(--sans); overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; }
 body { position: fixed; inset: 0; touch-action: none; }
-button { font: inherit; color: inherit; cursor: pointer; }
+/* The shared controls are for the sheets. Everything on the table is sized to its mat instead. */
+:where(.mat button, .mat input, #radial button, #hub) { min-height: 0; padding: 0; gap: normal; color: inherit; line-height: normal; white-space: inherit; }
 .i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; }
 
@@ -50,12 +64,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* A little extra room on every side keeps the seats clear of the notch, home bar and browser toolbars. */
 #field { --edge: 10px; position: absolute; inset: 0; display: grid; gap: var(--gap);
   padding: calc(var(--sa-t) + var(--edge)) calc(var(--sa-r) + var(--edge)) calc(var(--sa-b) + var(--edge)) calc(var(--sa-l) + var(--edge)); }
-.cell { position: relative; container-type: size; border-radius: var(--r); min-width: 0; min-height: 0; }
+.seat { position: relative; container-type: size; border-radius: var(--r); min-width: 0; min-height: 0; }
 .mat { position: absolute; inset: 0; container-type: size; overflow: hidden; border-radius: var(--r); touch-action: none; transition: filter .4s; }
-.cell.r180 .mat { transform: rotate(180deg); }
-.cell.r90 .mat, .cell.r270 .mat { inset: auto; left: 50%; top: 50%; width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(90deg); }
-.cell.r270 .mat { transform: translate(-50%, -50%) rotate(-90deg); }
-.cell.pick::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 5px #fff, inset 0 0 50px rgba(255,255,255,.45); pointer-events: none; z-index: 9; }
+.seat.r180 .mat { transform: rotate(180deg); }
+.seat.r90 .mat, .seat.r270 .mat { inset: auto; left: 50%; top: 50%; width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(90deg); }
+.seat.r270 .mat { transform: translate(-50%, -50%) rotate(-90deg); }
+.seat.pick::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 5px #fff, inset 0 0 50px rgba(255,255,255,.45); pointer-events: none; z-index: 9; }
 
 /* Themes. Night: muted tints with glowing numerals. Bright: Spindown's saturated colors. */
 .night .mat { --tint: color-mix(in oklab, var(--bg) 55%, #101014); color: color-mix(in oklab, var(--bg) 6%, #fff); background: radial-gradient(130% 100% at 50% 35%, color-mix(in oklab, var(--bg) 70%, #141418), var(--tint)); }
@@ -135,7 +149,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mb { min-width: 0; min-height: 0; border: 0; border-radius: min(5cqh, 16px); background: rgba(255,255,255,.07); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .45em; padding: 0; font: 600 min(6.8cqh, 4.2cqw)/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; }
 .mb .i { font-size: min(15cqh, 8cqw); stroke-width: 1.8; }
 .mb:active { background: rgba(255,255,255,.16); }
-.mb[aria-pressed="true"] { background: #ececf0; color: #111; }
+.mb[aria-pressed="true"] { background: #ececf0; color: #111; box-shadow: none; }
 .ctiles { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2.5cqh; }
 .tile { min-width: 0; min-height: 0; border-radius: min(5cqh, 16px); background: rgba(255,255,255,.07); display: flex; flex-direction: column; justify-content: center; padding: 1.5cqh 1.5cqw; gap: 1cqh; }
 .tl { display: flex; align-items: center; justify-content: center; gap: .35em; font: 600 min(6.2cqh, 4cqw)/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; opacity: .75; white-space: nowrap; overflow: hidden; }
@@ -175,60 +189,36 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ri:active { opacity: .6; }
 .rx { position: absolute; left: 50%; top: 50%; width: 22%; height: 22%; transform: translate(-50%, -50%); border-radius: 50%; border: 0; background: #2c2c30; color: #aaa; font-size: min(30px, 7vmin); display: grid; place-items: center; }
 
-#toast { position: fixed; inset: 0; margin: auto; height: fit-content; z-index: 25; width: min(320px, 80vw); background: rgba(20,20,24,.92); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; font-size: 14.5px; line-height: 1.45; text-align: center; box-shadow: 0 16px 50px rgba(0,0,0,.6); display: none; }
+#toast { position: fixed; inset: 0; margin: auto; height: fit-content; z-index: 25; width: min(320px, 80vw); background: var(--surface-solid); border-radius: 12px; padding: 16px 18px; font-size: 15px; line-height: 1.45; text-align: center; box-shadow: var(--float); display: none; }
 #toast.on { display: block; animation: pop .3s var(--ease); }
 #toast b { display: block; font: 600 20px/1.1 var(--cond); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
 
-/* Sheets: upright cards for whoever is holding the device. */
-#scrim { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)); touch-action: pan-y; }
-#scrim.on { display: flex; }
-.sheet { width: min(440px, 100%); max-height: 100%; overflow: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 22px; padding: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.6); animation: pop .3s cubic-bezier(.2,1.2,.4,1); overscroll-behavior: contain; }
-.sh { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.sh h2 { margin: 0; font: 600 26px/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; }
-.x { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--raise); color: var(--fade); font-size: 18px; display: grid; place-items: center; }
-.lbl { display: block; font-size: 13px; font-weight: 600; color: var(--fade); margin: 16px 0 8px; }
-.lbl:first-child { margin-top: 0; }
-.seg { display: flex; background: #000; border-radius: 11px; padding: 3px; gap: 2px; }
-.seg button { flex: 1; border: 0; background: none; color: var(--fade); font-weight: 650; font-size: 16px; padding: 9px 0; border-radius: 9px; font-variant-numeric: tabular-nums; }
-.seg button[aria-pressed="true"] { background: var(--raise); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.5); }
-.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-.row:last-child { border-bottom: 0; }
-.row small { display: block; color: var(--fade); font-size: 12.5px; margin-top: 2px; }
-.row input[type="number"] { width: 90px; font: 600 16px var(--sans); color: var(--ink); background: #000; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; text-align: right; -webkit-user-select: text; user-select: text; }
-.switch { appearance: none; -webkit-appearance: none; flex: none; width: 50px; height: 30px; border-radius: 99px; background: var(--raise); position: relative; cursor: pointer; transition: background .2s; margin: 0; }
-.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
-.switch:checked { background: oklch(.74 .22 148); }
-.switch:checked::after { transform: translateX(20px); }
-.btn { display: block; width: 100%; border: 0; border-radius: 13px; padding: 13px; font-weight: 650; font-size: 16px; background: var(--raise); margin-top: 10px; }
-.btn.primary { background: var(--accent); color: #fff; }
-.btn.danger { background: oklch(.63 .26 27); color: #fff; }
-.btn:disabled { opacity: .4; cursor: default; }
-.btns { display: flex; gap: 10px; }
-.btns .btn { flex: 1; }
-.note { color: var(--fade); font-size: 13.5px; line-height: 1.45; margin: 12px 0 0; }
-.note a { color: var(--ink); }
+/* Sheets are shared dialogs, upright for whoever is holding the device. */
+#sheet { touch-action: pan-y; }
+#sheet::backdrop { background: rgb(0 0 0 / .6); }
+.sh { display: flex; align-items: center; justify-content: space-between; }
+.sh h2 { font: 600 26px/1 var(--cond); letter-spacing: .06em; text-transform: uppercase; }
+.sh button { margin-right: -10px; }
+.sh .i { font-size: 20px; }
+.sb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.sb .full { white-space: normal; }
+.sb .strong.danger { color: #1a1a1d; } /* White is too faint on this red. */
+.hint a { color: var(--primary-text); }
 .dice { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.dice button { border: 0; background: var(--raise); border-radius: 12px; padding: 14px 0; font: 600 19px var(--cond); letter-spacing: .04em; }
-.dice button:active { background: var(--line); }
-.result { text-align: center; padding: 14px 0 4px; min-height: 116px; display: grid; align-content: center; gap: 4px; }
+.result { text-align: center; min-height: 116px; display: grid; align-content: center; gap: 4px; }
 .result b { font: 600 72px/1 var(--cond); font-variant-numeric: tabular-nums; }
-.result small { color: var(--fade); font-size: 13px; }
+.result small { color: var(--secondary-text); font-size: 14px; }
 .result.rolling b { opacity: .45; }
 .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.themes button { border: 2px solid transparent; background: #000; border-radius: 16px; padding: 10px; display: grid; gap: 8px; font-weight: 650; }
-.themes button[aria-pressed="true"] { border-color: #fff; }
+.themes button { display: grid; align-items: normal; justify-content: normal; gap: 8px; padding: 10px; border-radius: 12px; }
 .pv { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; aspect-ratio: 1.3; }
 .pv i { border-radius: 7px; display: grid; place-items: center; font: 600 22px var(--cond); font-style: normal; }
-.hist { list-style: none; margin: 8px 0 0; padding: 0; }
-.hist li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
-.hist li:last-child { border-bottom: 0; }
+.stat { display: flex; justify-content: space-between; }
+.hist .cell { min-height: 44px; font-size: 15px; }
 .hist .dot { box-shadow: none; width: 10px; height: 10px; }
-.hist .what { flex: 1; min-width: 0; }
-.hist time { color: var(--fade); font-size: 12px; font-variant-numeric: tabular-nums; }
+.hist time { font-size: 14px; }
 .hist .d { font-weight: 700; font-variant-numeric: tabular-nums; }
 .hist .neg { color: oklch(.72 .23 27); } .hist .pos { color: oklch(.8 .23 148); }
-.stat { display: flex; justify-content: space-between; color: var(--fade); font-size: 13.5px; }
-.empty { color: var(--fade); text-align: center; padding: 24px 0 10px; font-size: 14px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -240,7 +230,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 <button id="hub" aria-label="Game menu"></button>
 <div id="radial" role="dialog" aria-label="Game menu"><div class="disc"></div></div>
 <div id="toast" role="status"></div>
-<div id="scrim"><div class="sheet" role="dialog" aria-modal="true"><div class="sh"><h2></h2><button class="x" aria-label="Close">✕</button></div><div class="sb"></div></div></div>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title" autofocus><div class="sh"><h2 id="sheet-title"></h2><button type="button" class="icon-only quiet" aria-label="Close"></button></div><div class="sb"></div></dialog>
 
 <script>
 'use strict';
@@ -557,7 +547,7 @@ function build() {
   els = {};
   S.players.forEach((p) => {
     const cell = document.createElement('section');
-    cell.className = 'cell';
+    cell.className = 'seat';
     cell.innerHTML = `<div class="mat"><div class="pages">
       <div class="page cmdp off">
         <b>Commander</b><small>Damage you’ve received</small>
@@ -631,7 +621,7 @@ function layout() {
     if (!e) return;
     e.rot = (L.s[i] + (p.flip ? 180 : 0)) % 360;
     e.cell.style.gridArea = AREAS[i];
-    e.cell.className = `cell r${e.rot}`;
+    e.cell.className = `seat r${e.rot}`;
   });
   placeHub();
 }
@@ -1040,7 +1030,7 @@ function openRadial() {
 function closeRadial() {
   if (!radial.classList.contains('show')) return;
   radial.classList.remove('on', 'show');
-  if (!scrim.classList.contains('on')) hub.classList.remove('away');
+  if (!sheet.open) hub.classList.remove('away');
 }
 radial.addEventListener('click', (ev) => {
   const b = ev.target.closest('.ri');
@@ -1050,44 +1040,41 @@ radial.addEventListener('click', (ev) => {
 hub.addEventListener('click', openRadial);
 
 /* ---------- Sheets ---------- */
-const scrim = $('#scrim');
+const sheet = $('#sheet');
+$('.sh button', sheet).innerHTML = icon('close');
 function openSheet(title, html, bind) {
   closeRadial();
-  $('.sh h2', scrim).textContent = title;
-  const body = $('.sb', scrim);
+  $('h2', sheet).textContent = title;
+  const body = $('.sb', sheet);
   body.innerHTML = html;
-  scrim.classList.add('on');
   hub.classList.add('away');
-  $('.sheet', scrim).scrollTop = 0;
+  if (!sheet.open) sheet.showModal();
+  sheet.scrollTop = 0;
   if (bind) bind(body);
 }
-function closeSheet() {
-  scrim.classList.remove('on');
-  $('.sb', scrim).innerHTML = '';
-  hub.classList.remove('away');
-}
-scrim.addEventListener('click', (ev) => { if (ev.target === scrim) closeSheet(); });
-$('.x', scrim).addEventListener('click', closeSheet);
+const closeSheet = () => sheet.close();
+sheet.addEventListener('close', () => { if (!sheet.open) hub.classList.remove('away'); });
+$('.sh button', sheet).addEventListener('click', closeSheet);
+// A tap on the backdrop closes it. Those taps land on the dialog, but outside its box.
+sheet.addEventListener('click', (ev) => {
+  if (ev.target !== sheet) return;
+  const r = sheet.getBoundingClientRect();
+  if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) closeSheet();
+});
 
-function seg(name, values, current, labels = values) {
-  return `<div class="seg" data-g="${name}">${values.map((v, i) => `<button data-v="${v}" aria-pressed="${v === current}">${labels[i]}</button>`).join('')}</div>`;
+function seg(name, label, values, current) {
+  return `<div class="seg full" role="radiogroup" aria-label="${label}">${values.map((v) => `<label><input type="radio" name="${name}" value="${v}"${v === current ? ' checked' : ''}><span>${v}</span></label>`).join('')}</div>`;
 }
 function bindSeg(root, name, onPick) {
-  const g = $(`[data-g="${name}"]`, root);
-  g.addEventListener('click', (ev) => {
-    const b = ev.target.closest('button');
-    if (!b) return;
-    $$('button', g).forEach((x) => x.setAttribute('aria-pressed', x === b));
-    onPick(b.dataset.v);
-  });
+  $$(`input[name="${name}"]`, root).forEach((x) => x.addEventListener('change', () => onPick(+x.value)));
 }
 
 function openDice() {
   openSheet('High roll', `
     <div class="dice">${[4, 6, 8, 10, 12, 20, 100].map((n) => `<button data-n="${n}">D${n}</button>`).join('')}<button data-n="coin">Coin</button></div>
     <div class="result" aria-live="polite"><b>–</b><small>Tap a die to roll</small></div>
-    <button class="btn primary" data-all>Roll a d20 for each player</button>
-    <button class="btn" data-first>Pick who goes first</button>`, (b) => {
+    <button class="strong full" data-all>Roll a d20 for each player</button>
+    <button class="full" data-first>Pick who goes first</button>`, (b) => {
     const res = $('.result', b);
     let anim = null;
     $('.dice', b).addEventListener('click', (ev) => {
@@ -1161,17 +1148,19 @@ function openPlayers() {
   let n = S.players.length, life = S.settings.startLife;
   const presets = [20, 25, 30, 40];
   openSheet('Players', `
-    <span class="lbl">Players</span>${seg('n', [1, 2, 3, 4, 5, 6], n)}
-    <span class="lbl">Starting life</span>${seg('life', presets, life)}
-    <div class="row"><span>Custom starting life</span><input type="number" inputmode="numeric" min="1" max="999" value="${presets.includes(life) ? '' : life}" placeholder="—"></div>
-    <p class="note">Names and colors carry over. Life, counters and history reset.</p>
-    <button class="btn primary" data-go>Start new game</button>`, (b) => {
-    const custom = $('input', b);
-    bindSeg(b, 'n', (v) => { n = +v; });
-    bindSeg(b, 'life', (v) => { life = +v; custom.value = ''; });
+    <div class="stack"><span class="group-title">Players</span>${seg('n', 'Players', [1, 2, 3, 4, 5, 6], n)}</div>
+    <div class="stack">
+      <span class="group-title">Starting life</span>${seg('life', 'Starting life', presets, life)}
+      <div class="group"><label class="cell"><span class="label">Custom starting life</span><input type="number" inputmode="numeric" min="1" max="999" value="${presets.includes(life) ? '' : life}" placeholder="—"></label></div>
+      <p class="hint">Names and colors carry over. Life, counters and history reset.</p>
+    </div>
+    <button class="strong full" data-go>Start new game</button>`, (b) => {
+    const custom = $('input[type="number"]', b);
+    bindSeg(b, 'n', (v) => { n = v; });
+    bindSeg(b, 'life', (v) => { life = v; custom.value = ''; });
     custom.addEventListener('input', () => {
       const v = Math.round(+custom.value);
-      if (v > 0 && v < 1000) { life = v; $$('[data-g="life"] button', b).forEach((x) => x.setAttribute('aria-pressed', +x.dataset.v === v)); }
+      if (v > 0 && v < 1000) { life = v; $$('input[name="life"]', b).forEach((x) => { x.checked = +x.value === v; }); }
     });
     $('[data-go]', b).addEventListener('click', () => { closeSheet(); newGame(n, life); });
   });
@@ -1179,8 +1168,8 @@ function openPlayers() {
 
 function openRestart() {
   openSheet('Restart?', `
-    <p class="note" style="margin-top:0">Everyone goes back to ${S.settings.startLife} life with ${S.players.length} player${S.players.length > 1 ? 's' : ''}. Counters, commander damage and history are cleared.</p>
-    <div class="btns"><button class="btn" data-no>Cancel</button><button class="btn danger" data-yes>Restart</button></div>`, (b) => {
+    <p>Everyone goes back to ${S.settings.startLife} life with ${S.players.length} player${S.players.length > 1 ? 's' : ''}. Counters, commander damage and history are cleared.</p>
+    <div class="actions"><button data-no>Cancel</button><button class="strong danger" data-yes>Restart</button></div>`, (b) => {
     $('[data-no]', b).addEventListener('click', closeSheet);
     $('[data-yes]', b).addEventListener('click', () => { closeSheet(); newGame(S.players.length, S.settings.startLife); });
   });
@@ -1198,8 +1187,8 @@ function openTheme() {
       <button data-t="night" aria-pressed="${S.settings.theme !== 'bright'}"><div class="pv">${preview('night')}</div>Night</button>
       <button data-t="bright" aria-pressed="${S.settings.theme === 'bright'}"><div class="pv">${preview('bright')}</div>Bright</button>
     </div>
-    <button class="btn" data-shuffle>Shuffle player colors</button>
-    <p class="note">Each player can pick their own color: slide their side up or down and choose Color.</p>`, (b) => {
+    <button class="full" data-shuffle>Shuffle player colors</button>
+    <p class="hint">Each player can pick their own color: slide their side up or down and choose Color.</p>`, (b) => {
     $$('.themes button', b).forEach((x) => x.addEventListener('click', () => {
       S.settings.theme = x.dataset.t;
       document.body.className = x.dataset.t === 'bright' ? 'bright' : 'night';
@@ -1224,14 +1213,14 @@ function describe(e) {
   const dot = (id) => `<i class="dot" style="--c:${P(id) ? P(id).color : '#666666'}"></i>`;
   const cls = (d) => (d < 0 ? 'neg' : 'pos');
   switch (e.k) {
-    case 'life': return `${dot(e.pid)}<span class="what">${who(e.pid)} <span class="d ${cls(e.d)}">${signed(e.d)}</span> life</span>`;
-    case 'cmd': return `${dot(e.pid)}<span class="what">${who(e.pid)} <span class="d ${cls(-e.d)}">${signed(e.d)}</span> commander damage from ${esc(srcInfo(e.src).name)}</span>`;
-    case 'out': return `${dot(e.pid)}<span class="what">${who(e.pid)} ${e.to ? 'was knocked out' : 'is back in the game'}</span>`;
+    case 'life': return `${dot(e.pid)}<span class="label">${who(e.pid)} <span class="d ${cls(e.d)}">${signed(e.d)}</span> life</span>`;
+    case 'cmd': return `${dot(e.pid)}<span class="label">${who(e.pid)} <span class="d ${cls(-e.d)}">${signed(e.d)}</span> commander damage from ${esc(srcInfo(e.src).name)}</span>`;
+    case 'out': return `${dot(e.pid)}<span class="label">${who(e.pid)} ${e.to ? 'was knocked out' : 'is back in the game'}</span>`;
     case 'monarch': case 'initiative':
-      return e.to ? `${dot(e.to)}<span class="what">${who(e.to)} took ${TOKENS[e.k]}</span>` : `<i class="dot" style="--c:#666666"></i><span class="what">No one has ${TOKENS[e.k]}</span>`;
+      return e.to ? `${dot(e.to)}<span class="label">${who(e.to)} took ${TOKENS[e.k]}</span>` : `<i class="dot" style="--c:#666666"></i><span class="label">No one has ${TOKENS[e.k]}</span>`;
     default: {
       const c = COUNTERS.find((x) => x.k === e.k);
-      return `${dot(e.pid)}<span class="what">${who(e.pid)} <span class="d">${signed(e.d)}</span> ${c ? c.label.toLowerCase() : e.k}</span>`;
+      return `${dot(e.pid)}<span class="label">${who(e.pid)} <span class="d">${signed(e.d)}</span> ${c ? c.label.toLowerCase() : e.k}</span>`;
     }
   }
 }
@@ -1242,9 +1231,9 @@ function openHistory() {
     const mins = Math.floor((Date.now() - S.started) / 60000);
     const h = S.history.slice().reverse();
     b.innerHTML = `
-      <div class="stat"><span>Game time ${mins >= 60 ? `${Math.floor(mins / 60)}h ` : ''}${mins % 60}m</span><span>${S.history.length} change${S.history.length === 1 ? '' : 's'}</span></div>
-      <button class="btn" data-undo ${h.length ? '' : 'disabled'}>Undo last change</button>
-      ${h.length ? `<ul class="hist">${h.map((e) => `<li>${describe(e)}<time>${new Date(e.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</time></li>`).join('')}</ul>` : '<p class="empty">Nothing has happened yet.</p>'}`;
+      <p class="hint stat"><span>Game time ${mins >= 60 ? `${Math.floor(mins / 60)}h ` : ''}${mins % 60}m</span><span>${S.history.length} change${S.history.length === 1 ? '' : 's'}</span></p>
+      <button class="full" data-undo ${h.length ? '' : 'disabled'}>Undo last change</button>
+      ${h.length ? `<ul class="group hist">${h.map((e) => `<li class="cell">${describe(e)}<time class="value">${new Date(e.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</time></li>`).join('')}</ul>` : '<div class="group empty"><b>Nothing has happened yet</b><span>Changes to life, counters and commander damage show up here.</span></div>'}`;
     $('[data-undo]', b).addEventListener('click', () => { undo(); render(b); });
   };
   openSheet('History', '', render);
@@ -1252,30 +1241,33 @@ function openHistory() {
 
 function openOptions() {
   const s = S.settings;
-  const sw = (k, title, sub) => `<label class="row"><span>${title}${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" class="switch" data-k="${k}" ${s[k] ? 'checked' : ''}></label>`;
+  const sw = (k, title, sub) => `<label class="cell"><span class="label">${title}<small>${sub}</small></span><input type="checkbox" role="switch" data-k="${k}" ${s[k] ? 'checked' : ''}></label>`;
   openSheet('Options', `
-    ${sw('cmdLife', 'Commander damage costs life', 'Taking commander damage also lowers life.')}
-    ${sw('partners', 'Partner commanders', 'Track two commanders per opponent.')}
-    <div class="row"><span>Press and hold changes life by</span></div>
-    ${seg('hold', [5, 10], s.hold, ['5', '10'])}
-    ${sw('haptics', 'Vibration', 'On devices that support it.')}
-    ${'wakeLock' in navigator ? sw('wake', 'Keep screen awake', 'While Spindown is open.') : ''}
-    ${document.fullscreenEnabled ? '<button class="btn" data-fs>Full screen</button>' : ''}
-    <button class="btn" data-reset>Reset everything</button>
-    <p class="note">Tap either side of a player to lose or gain life; hold to change it faster. Slide a player left or right to enter the commander damage they’ve received, or up or down for their counters, color and more. Add Spindown to your home screen to play full screen, even offline.</p>
-    <p class="note">Spindown by <a href="/">Matt Bonney</a>.</p>`, (b) => {
-    $$('.switch', b).forEach((x) => x.addEventListener('change', () => {
+    <div class="group">
+      ${sw('cmdLife', 'Commander damage costs life', 'Taking commander damage also lowers life.')}
+      ${sw('partners', 'Partner commanders', 'Track two commanders per opponent.')}
+    </div>
+    <div class="stack"><span class="group-title">Press and hold changes life by</span>${seg('hold', 'Press and hold changes life by', [5, 10], s.hold)}</div>
+    <div class="group">
+      ${sw('haptics', 'Vibration', 'On devices that support it.')}
+      ${'wakeLock' in navigator ? sw('wake', 'Keep screen awake', 'While Spindown is open.') : ''}
+    </div>
+    ${document.fullscreenEnabled ? '<button class="full" data-fs>Full screen</button>' : ''}
+    <button class="full danger" data-reset>Reset everything</button>
+    <p class="hint">Tap either side of a player to lose or gain life; hold to change it faster. Slide a player left or right to enter the commander damage they’ve received, or up or down for their counters, color and more. Add Spindown to your home screen to play full screen, even offline.</p>
+    <p class="hint">Spindown by <a href="/">Matt Bonney</a>.</p>`, (b) => {
+    $$('[role="switch"]', b).forEach((x) => x.addEventListener('change', () => {
       s[x.dataset.k] = x.checked;
       save();
       if (x.dataset.k === 'wake') { if (x.checked) wake(); else releaseWake(); }
       if (x.dataset.k === 'partners') updateAll();
     }));
-    bindSeg(b, 'hold', (v) => { s.hold = +v; save(); });
+    bindSeg(b, 'hold', (v) => { s.hold = v; save(); });
     const fs = $('[data-fs]', b);
     if (fs) fs.addEventListener('click', () => { closeSheet(); document.documentElement.requestFullscreen().catch(() => {}); });
     $('[data-reset]', b).addEventListener('click', (ev) => {
       const btn = ev.currentTarget;
-      if (!btn.classList.contains('danger')) { btn.classList.add('danger'); btn.textContent = 'Tap again to erase names, colors and settings'; return; }
+      if (!btn.classList.contains('strong')) { btn.classList.add('strong'); btn.textContent = 'Tap again to erase names, colors and settings'; return; }
       dropPending();
       S = freshState(4);
       save();
@@ -1317,8 +1309,8 @@ addEventListener('resize', () => {
 addEventListener('pagehide', () => { commitAll(); save(); });
 addEventListener('keydown', (ev) => {
   if (ev.key !== 'Escape') return;
-  if (scrim.classList.contains('on')) closeSheet();
-  else if (radial.classList.contains('show')) closeRadial();
+  if (sheet.open) return; // The dialog closes itself.
+  if (radial.classList.contains('show')) closeRadial();
   else S.players.forEach((p) => { if (els[p.id].page !== 'main') goPage(p.id, 'main', 1); });
 });
 addEventListener('storage', (ev) => { if (ev.key === KEY) { const s = load(); if (s) { dropPending(); S = s; build(); } } });
