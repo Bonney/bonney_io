@@ -1,7 +1,7 @@
 /* Phone post editor. The preview iframe uses the site's own CSS; this file
-   styles the editor around it to match. The editor only loads files from its
-   own origin, so the site's color tokens (src/styles/colors.css) are copied
-   here and DM Sans is served from /fonts: keep them in step with the site. */
+   lays out the editor around it. The editor only loads files from its own
+   origin, so copy-shared.sh copies the site's colors and controls to
+   /src/styles/, and DM Sans is served from /fonts. */
 
 @font-face {
     font-family: "DM Sans";
@@ -12,28 +12,6 @@
 }
 
 :root {
-    color-scheme: light dark;
-
-    --blue: #2550a4;
-    --blue-deep: #1c4190;
-    --blue-ink: #13306f;
-    --sky: #9fc2ff;
-
-    --background: #fffdfb;
-    --surface-solid: #f6f4f2;
-    --surface-hover: rgb(0 0 0 / 0.05);
-    --primary-text: #353535;
-    --secondary-text: #737373;
-    --tertiary-text: #8f8c89;
-    --line: #dfdddb;
-    --line-strong: #cfccc9;
-    --accent: var(--blue);
-    --accent-soft: rgb(37 80 164 / 0.1);
-    --accent-text: #ffffff;
-    --pill-bg: rgb(0 0 0 / 0.05);
-    --field: var(--surface-solid);
-    --danger: #c62f2f;
-
     --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     --display: "DM Sans", var(--sans);
     --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
@@ -41,27 +19,8 @@
     font-family: var(--sans);
 }
 
-@media (prefers-color-scheme: dark) {
-    /* The deep bonney blue as the ground, with white type, as on the site. */
-    :root {
-        --background: var(--blue);
-        --surface-solid: var(--blue-deep);
-        --surface-hover: rgb(10 30 90 / 0.38);
-        --primary-text: #ffffff;
-        --secondary-text: #c5d4f2;
-        --tertiary-text: #8fa8dc;
-        --line: rgb(255 255 255 / 0.18);
-        --line-strong: rgb(255 255 255 / 0.28);
-        --accent: var(--sky);
-        --accent-soft: rgb(159 194 255 / 0.16);
-        --accent-text: var(--blue-ink);
-        --pill-bg: rgb(255 255 255 / 0.12);
-        --danger: #ff8a8a;
-    }
-}
-
 * { box-sizing: border-box; }
-[hidden] { display: none !important; }
+h2, p { margin: 0; }
 
 html, body {
     margin: 0;
@@ -78,45 +37,7 @@ body {
     overflow: hidden;
 }
 
-:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
 ::selection { background: var(--accent-soft); }
-::placeholder { color: var(--tertiary-text); opacity: 1; }
-
-/* Buttons are the site's pills. */
-button, .button {
-    font: inherit;
-    font-size: 15px;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: 999px;
-    background: var(--pill-bg);
-    color: var(--primary-text);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-}
-
-button:hover, .button:hover { background: var(--surface-hover); }
-button:active, .button:active { filter: brightness(0.92); }
-button:disabled { opacity: 0.5; cursor: default; }
-
-button.primary {
-    background: var(--accent);
-    color: var(--accent-text);
-    font-weight: 600;
-}
-button.primary:hover { filter: brightness(1.08); }
-
-button.danger { color: var(--danger); }
 
 /* Top bar: sticky, holds the Publish button */
 .bar {
@@ -133,10 +54,6 @@ button.danger { color: var(--danger); }
     z-index: 2;
 }
 
-.tabs { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--pill-bg); }
-.tabs button { min-height: 38px; padding: 0 13px; background: transparent; }
-.tabs button[aria-selected="true"] { background: var(--primary-text); color: var(--background); font-weight: 600; }
-
 .status {
     flex: 1;
     min-width: 0;
@@ -147,8 +64,6 @@ button.danger { color: var(--danger); }
     text-overflow: ellipsis;
     text-align: right;
 }
-
-.icon { font-size: 22px; padding: 0 8px; background: transparent; }
 
 /* Panes */
 .panes {
@@ -171,44 +86,20 @@ body[data-view="preview"] .pane.write { display: none; }
 }
 
 .title {
+    flex: none;
     font: 700 30px/1.15 var(--display);
     font-feature-settings: "ss03", "ss07";
     letter-spacing: -0.03em;
     border: 0;
     border-bottom: 1px solid var(--line);
+    border-radius: 0;
     background: transparent;
-    color: var(--primary-text);
     padding: 6px 2px 8px;
-    width: 100%;
 }
 
 .title:focus { outline: none; border-bottom-color: var(--accent); }
 
-.slug-row {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    font: 13px var(--mono);
-    letter-spacing: -0.02em;
-    color: var(--secondary-text);
-    min-width: 0;
-}
-
-.slug-row input:focus, .attachments input:focus, dialog input:focus, dialog textarea:focus {
-    outline: none;
-    border-color: var(--accent);
-}
-
-.slug-row input {
-    flex: 1;
-    min-width: 0;
-    font: inherit;
-    color: var(--primary-text);
-    background: var(--field);
-    border: 1px solid transparent;
-    border-radius: 6px;
-    padding: 6px;
-}
+.slug { flex: none; gap: 2px; font: 14px var(--mono); letter-spacing: -0.02em; }
 
 .toolbar {
     display: flex;
@@ -218,25 +109,18 @@ body[data-view="preview"] .pane.write { display: none; }
     flex: none;
 }
 
-.toolbar button, .toolbar .button { flex: none; padding: 0 12px; }
+.toolbar > * { flex: none; min-width: 44px; padding-inline: 12px; }
 
 #body {
     flex: 1;
     min-height: 120px;
-    width: 100%;
     resize: none;
     font: 16px/1.6 var(--mono);
     letter-spacing: -0.02em;
-    color: var(--primary-text);
-    background: var(--field);
-    border: 1px solid transparent;
-    border-radius: 8px;
     padding: 14px;
     /* Room so the caret isn't hidden at the very bottom */
     scroll-padding-bottom: 40px;
 }
-
-#body:focus { outline: none; border-color: var(--accent); }
 
 .attachments {
     list-style: none;
@@ -267,18 +151,9 @@ body[data-view="preview"] .pane.write { display: none; }
     background: var(--field);
 }
 
-.attachments input {
-    font: inherit;
-    font-size: 14px;
-    padding: 6px;
-    border: 1px solid transparent;
-    border-radius: 6px;
-    background: var(--field);
-    color: var(--primary-text);
-}
-
 .attachments .row { display: flex; gap: 4px; }
-.attachments .row button { min-height: 36px; font-size: 13px; padding: 0 8px; flex: 1; }
+.attachments .row button { flex: 1; padding-inline: 8px; }
+.attachments li.unused img { opacity: 0.4; }
 
 .preview iframe {
     display: block;
@@ -307,48 +182,11 @@ body[data-view="preview"] .pane.write { display: none; }
     .pane.preview { border-left: 0; }
 }
 
+/* The menu starts with who is signed in. */
+#account-state { padding: 6px 12px; }
+
 /* Dialogs */
-dialog {
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--background);
-    color: var(--primary-text);
-    padding: 22px;
-    width: min(480px, calc(100vw - 24px));
-    max-height: calc(100dvh - 24px);
-}
-
-dialog::backdrop { background: rgb(0 0 0 / 0.4); }
-dialog h2 { margin: 0 0 8px; font: 700 24px/1.1 var(--display); font-feature-settings: "ss03", "ss07"; letter-spacing: -0.03em; }
-dialog p { line-height: 1.45; }
-dialog form { display: flex; flex-direction: column; gap: 10px; }
-dialog label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--secondary-text); }
-
-dialog input {
-    font: inherit;
-    font-size: 16px;
-    padding: 10px;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    background: var(--field);
-    color: var(--primary-text);
-}
-
-dialog .actions { display: flex; gap: 8px; justify-content: flex-end; }
+dialog h2 { font: 700 24px/1.1 var(--display); font-feature-settings: "ss03", "ss07"; letter-spacing: -0.03em; }
 dialog a { color: var(--accent); word-break: break-all; }
-.error { color: var(--danger); margin: 0; min-height: 1em; }
-.hint { margin: 0; font-size: 13px; opacity: 0.75; }
-.error:empty { display: none; }
-
-.attachments li.unused img { opacity: 0.4; }
-
-dialog textarea {
-    font: 13px/1.4 var(--mono);
-    min-height: 120px;
-    padding: 10px;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    background: var(--field);
-    color: var(--primary-text);
-    resize: vertical;
-}
+#result-body { display: grid; gap: 10px; }
+#import-input { min-height: 120px; font-family: var(--mono); }

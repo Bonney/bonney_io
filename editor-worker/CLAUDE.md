@@ -10,6 +10,7 @@ Worker named `bonneycc-editor`, separate from the Jekyll site.
 | `public/preview.html` | Empty page the preview is drawn into, with scripts off |
 | `public/sw.js` | Service worker for offline use |
 | `public/_headers` | Security headers, including the Content Security Policy |
+| `copy-shared.sh` | Copies the site's colors, controls and icons into `public/src/` |
 | `src/worker.js` | Sign in with GitHub. Handles `/auth/*` only |
 | `wrangler.jsonc` | Worker settings |
 | `AUTH-SETUP.md` | How the GitHub App and its secret are set up |
@@ -30,6 +31,16 @@ npx wrangler@4 deploy
 Sign-in doesn't work locally, because the GitHub App only allows new.bonney.cc as
 a callback. Everything else does. Never commit `.dev.vars` or a secret.
 
+## Shared controls
+
+Buttons, fields, tabs, the menu and dialogs use the site's `system-ui.css` and
+`system-ui.js`. The editor can't load files from bonney.cc, so Wrangler runs
+`copy-shared.sh` before each dev run and deploy. It copies the shared files into
+`public/src/`, at the same paths they have on bonney.cc. The copies aren't in git. Change
+the originals in `/src/`, and deploy the editor to pick up the change.
+
+`editor.css` only has layout, the title field and the text area.
+
 ## Security rules
 
 This page holds a token that can write to the site's repository.
@@ -48,7 +59,8 @@ This page holds a token that can write to the site's repository.
 
 | If this changes on the site | Update here |
 | --- | --- |
-| `src/styles/colors.css` | The copied colors in `editor.css`, and the `theme-color` tags in `index.html` |
+| `src/styles/colors.css` | The `theme-color` tags in `index.html`. Then deploy the editor |
+| `src/styles/system-ui.css`, `src/web-components/system-ui.js`, `src/images/icons.svg` | Nothing, but deploy the editor |
 | `_layouts/post.html` | `renderPreview()` in `editor.js` looks for `.post-header h1`, `.byline time` and `#post-body`, and copies the reading time formula |
 | `src/web-components/toc.js` | `updateToc()` and `highlightToc()` in `editor.js` |
 | `kramdown` settings in `_config.yml` | The markdown-it setup in `editor.js` |

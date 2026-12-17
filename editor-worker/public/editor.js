@@ -361,7 +361,9 @@ function updateSlugUI() {
     els.slugYM.textContent = `${p.y}/${p.mo}`;
     if (!draft.slugEdited) draft.slug = slugify(draft.title);
     if (els.slug.value !== draft.slug) els.slug.value = draft.slug;
-    els.slug.setCustomValidity(draft.slug && !validSlug(draft.slug) ? 'Use lowercase letters, numbers and dashes' : '');
+    const wrong = !!draft.slug && !validSlug(draft.slug);
+    els.slug.setCustomValidity(wrong ? 'Use lowercase letters, numbers and dashes' : '');
+    els.slug.setAttribute('aria-invalid', String(wrong));
 }
 
 function loadIntoUI() {
@@ -562,11 +564,13 @@ function renderAttachments() {
         row.className = 'row';
         const remove = document.createElement('button');
         remove.type = 'button';
+        remove.className = 'small';
         remove.textContent = 'Remove';
         remove.addEventListener('click', () => removeImage(id));
         if (!referencedImages().includes(id)) {
             const add = document.createElement('button');
             add.type = 'button';
+            add.className = 'small';
             add.textContent = 'Insert';
             add.addEventListener('click', () => insert(`![${draft.images[id].alt}](${IMAGE_SCHEME}${id})\n\n`));
             row.append(add);
@@ -857,23 +861,27 @@ async function resetDraft() {
 
 const hasContent = (d) => !!(d.title.trim() || d.body.trim() || Object.keys(d.images).length);
 
-$('#menu-button').addEventListener('click', async () => {
-    if (!sessionFresh()) await fetchSession().catch((err) => console.error(err));
+const menu = $('#menu');
+menu.addEventListener('beforetoggle', async (e) => {
+    if (e.newState !== 'open') return;
+    if (!sessionFresh()) {
+        $('#account-state').textContent = 'Checking the GitHub sign-in…';
+        await fetchSession().catch((err) => console.error(err));
+    }
     updateAccountState();
-    $('#menu').showModal();
 });
 
 $('#account-button').addEventListener('click', async () => {
+    menu.hidePopover();
     if (!session) return signIn();
     if (!confirm(`Sign out of GitHub (${session.login})? The draft stays on this device.`)) return;
     await signOut();
-    $('#menu').close();
     setStatus('Signed out');
 });
 
 $('#new-draft-button').addEventListener('click', async () => {
+    menu.hidePopover();
     if (hasContent(draft) && !confirm('Discard this draft and start a new one?')) return;
-    $('#menu').close();
     await resetDraft();
 });
 
@@ -923,12 +931,13 @@ function parseImportedDraft(text) {
 }
 
 $('#import-button').addEventListener('click', () => {
-    $('#menu').close();
+    menu.hidePopover();
     const dialog = $('#import-dialog');
     const form = $('#import-form');
     const input = $('#import-input');
     const error = $('#import-error');
     input.value = '';
+    input.removeAttribute('aria-invalid');
     error.textContent = '';
     const onSubmit = async (e) => {
         e.preventDefault();
@@ -942,6 +951,7 @@ $('#import-button').addEventListener('click', () => {
             dialog.close('import');
             setStatus('Draft imported');
         } catch (err) {
+            input.setAttribute('aria-invalid', 'true');
             error.textContent = err instanceof PublishError ? err.message : `Something went wrong: ${err.message}`;
         }
     };

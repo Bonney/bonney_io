@@ -13,40 +13,44 @@
     <link rel="icon" href="/icons/icon-192.png" type="image/png">
     <link rel="apple-touch-icon" href="/icons/icon-192.png">
     <link rel="preload" href="/fonts/DMSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- copy-shared.sh copies the files in /src/ from the site. -->
+    <link rel="stylesheet" href="/src/styles/colors.css">
+    <link rel="stylesheet" href="/src/styles/system-ui.css">
     <link rel="stylesheet" href="/editor.css">
     <script src="/vendor/markdown-it.min.js" defer></script>
     <script src="/editor.js" defer></script>
+    <script type="module" src="/src/web-components/system-ui.js"></script>
 </head>
 <body data-view="write">
     <header class="bar">
-        <div class="tabs" role="tablist" aria-label="View">
+        <div class="seg tabs" role="tablist" aria-label="View">
             <button type="button" role="tab" data-show="write" aria-selected="true">Write</button>
-            <button type="button" role="tab" data-show="preview" aria-selected="false">Preview</button>
+            <button type="button" role="tab" data-show="preview" aria-selected="false" tabindex="-1">Preview</button>
         </div>
         <span class="status" id="status" aria-live="polite"></span>
-        <button type="button" class="icon" id="menu-button" aria-label="Menu" aria-haspopup="dialog">&#8943;</button>
-        <button type="button" class="primary" id="publish-button">Publish</button>
+        <button type="button" class="icon-only quiet" popovertarget="menu" aria-label="Menu"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#more"/></svg></button>
+        <button type="button" class="strong" id="publish-button">Publish</button>
     </header>
 
     <main class="panes">
         <section class="pane write" aria-label="Write">
-            <input id="title" class="title" type="text" placeholder="Title" autocomplete="off" enterkeyhint="next">
-            <div class="slug-row">
+            <input id="title" class="title" type="text" placeholder="Title" aria-label="Title" autocomplete="off" enterkeyhint="next">
+            <label class="affix slug">
                 <span>/posts/<span id="slug-ym"></span>/</span>
-                <input id="slug" type="text" placeholder="slug" autocomplete="off" autocapitalize="none" spellcheck="false">
+                <input id="slug" type="text" placeholder="slug" aria-label="Slug" autocomplete="off" autocapitalize="none" spellcheck="false">
                 <span>.html</span>
-            </div>
+            </label>
             <div class="toolbar" role="toolbar" aria-label="Formatting">
                 <button type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button>
                 <button type="button" data-cmd="italic" aria-label="Italic"><i>I</i></button>
                 <button type="button" data-cmd="link" aria-label="Link">Link</button>
                 <button type="button" data-cmd="quote" aria-label="Quote">&ldquo;&rdquo;</button>
                 <button type="button" data-cmd="heading" aria-label="Heading">H2</button>
-                <label class="button" aria-label="Add image">Image
+                <label class="pill" aria-label="Add image">Image
                     <input id="image-input" type="file" accept="image/*" multiple hidden>
                 </label>
             </div>
-            <textarea id="body" placeholder="Write in Markdown…" autocapitalize="sentences"></textarea>
+            <textarea id="body" aria-label="Post" placeholder="Write in Markdown…" autocapitalize="sentences"></textarea>
             <ul class="attachments" id="attachments" aria-label="Images"></ul>
         </section>
         <section class="pane preview" aria-label="Preview">
@@ -55,35 +59,34 @@
         </section>
     </main>
 
-    <dialog id="menu">
-        <form method="dialog">
-            <h2>Editor</h2>
-            <p id="account-state"></p>
-            <button type="button" id="account-button">Sign in with GitHub</button>
-            <button type="button" id="new-draft-button">New draft</button>
-            <button type="button" id="import-button">Import draft…</button>
-            <button value="close">Close</button>
-        </form>
-    </dialog>
+    <div class="menu end" id="menu" popover>
+        <p class="hint" id="account-state"></p>
+        <button type="button" id="account-button">Sign in with GitHub</button>
+        <hr>
+        <button type="button" id="new-draft-button">New draft</button>
+        <button type="button" id="import-button">Import draft…</button>
+    </div>
 
-    <dialog id="import-dialog">
+    <dialog class="sheet" id="import-dialog" aria-labelledby="import-title">
         <form id="import-form" method="dialog">
-            <h2>Import draft</h2>
+            <h2 id="import-title">Import draft</h2>
             <p>Paste a draft copied from the old editor at bonney.cc/editor.</p>
-            <textarea id="import-input" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Draft"></textarea>
-            <p class="error" id="import-error"></p>
+            <div class="field">
+                <textarea id="import-input" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Draft" aria-describedby="import-error"></textarea>
+                <p class="error" id="import-error" role="alert"></p>
+            </div>
             <div class="actions">
                 <button value="cancel" formnovalidate>Cancel</button>
-                <button type="submit" class="primary" value="import">Import</button>
+                <button type="submit" class="strong" value="import">Import</button>
             </div>
         </form>
     </dialog>
 
-    <dialog id="result-dialog">
+    <dialog id="result-dialog" aria-labelledby="result-title">
         <form method="dialog">
             <h2 id="result-title"></h2>
             <div id="result-body"></div>
-            <div class="actions"><button value="close" class="primary">OK</button></div>
+            <div class="actions"><button value="close" class="strong">OK</button></div>
         </form>
     </dialog>
 </body>

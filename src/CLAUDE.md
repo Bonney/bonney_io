@@ -25,10 +25,12 @@ style, and update it when you add, change or remove a shared class.
 
 ## Also update
 
-- `colors.css`: the editor has its own copy in `/editor-worker/public/editor.css`.
-  The default browser toolbar colors are in `/_layouts/base.html`.
+- `colors.css`: the default browser toolbar colors are in `/_layouts/base.html` and
+  `/editor-worker/public/index.html`.
 - `system-ui.css`, `system-ui.js` and `icons.svg`: the page at `/system-ui/`. See
-  `/system-ui/CLAUDE.md`.
+  `/system-ui/CLAUDE.md`, which lists the tools that use them.
+- The editor gets copies of `colors.css` and the three files above when it's deployed, so
+  it needs a deploy to pick up a change.
 - `toc.js`: the editor's preview has a copy in `/editor-worker/public/editor.js`.
 
 ## Checking changes

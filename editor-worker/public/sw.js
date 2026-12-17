@@ -3,11 +3,15 @@
 // when offline. Never touches GitHub API requests or the /auth/ sign-in
 // routes.
 
-const CACHE = 'editor-v4';
+const CACHE = 'editor-v5';
 
 const SHELL = [
     '/',
     '/editor.css',
+    '/src/styles/colors.css',
+    '/src/styles/system-ui.css',
+    '/src/web-components/system-ui.js',
+    '/src/images/icons.svg',
     '/fonts/DMSans-Variable.woff2',
     '/editor.js',
     '/vendor/markdown-it.min.js',

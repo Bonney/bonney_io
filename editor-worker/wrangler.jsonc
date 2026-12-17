@@ -13,6 +13,12 @@
     "not_found_handling": "none",
     "run_worker_first": ["/auth/*"]
   },
+  // The site's shared colors and controls, copied into public/src/ before each
+  // dev run and deploy. The editor can't load them from bonney.cc.
+  "build": {
+    "command": "sh copy-shared.sh",
+    "watch_dir": ["src", "../src/styles", "../src/web-components"]
+  },
   // The GitHub App's client ID (public) and the GitHub usernames allowed to
   // sign in. GITHUB_CLIENT_SECRET is a secret:
   // npx wrangler secret put GITHUB_CLIENT_SECRET

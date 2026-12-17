@@ -84,8 +84,8 @@ treat a push as publishing. The editor isn't part of that deploy.
 | --- | --- |
 | `_layouts/post.html` | `editor-worker/public/editor.js` |
 | `_layouts/base.html`, `_includes/` | Every page that uses the layout, including Acadia, Wotter and Pips |
-| `src/styles/colors.css` | `editor-worker/public/editor.css` and the `theme-color` tags in `_layouts/base.html` |
-| `src/styles/system-ui.css`, `src/web-components/system-ui.js` | `/system-ui/`, `/design.html` and any other page that loads them |
+| `src/styles/colors.css` | The `theme-color` tags in `_layouts/base.html` and `editor-worker/public/index.html` |
+| `src/styles/system-ui.css`, `src/web-components/system-ui.js`, `src/images/icons.svg` | `/system-ui/`, `/design.html` and every web tool. The editor needs a deploy to get the change |
 | `src/web-components/toc.js` | `editor-worker/public/editor.js` |
 | `permalink` or `kramdown` in `_config.yml` | `editor-worker/public/editor.js` |
 | An app's name, status or icon | Its card in `index.html` |
