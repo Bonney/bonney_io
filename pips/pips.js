@@ -6,6 +6,7 @@ import { analyze, analyzePips, parseCost, suggestLands, turnFor, deckSize, libra
 import { EXAMPLE, LOW, blank, clean, encode, importDeck, load, pct, plural, store } from './deck.js?v={{ site.time | date: '%s' }}';
 import { el, symbol, symbols } from './dom.js?v={{ site.time | date: '%s' }}';
 import { applyTint } from './tint.js?v={{ site.time | date: '%s' }}';
+import { icon, refresh } from '/src/web-components/system-ui.js?v={{ site.time | date: '%s' }}';
 
 const $ = id => document.getElementById(id);
 
@@ -105,13 +106,12 @@ function spellRow(spell, i) {
     const qty = el('input', { type: 'number', class: 'qty', inputmode: 'numeric', min: 0, max: 99, value: spell.qty, 'aria-label': 'Quantity' });
     const name = el('input', { type: 'text', class: 'name', value: spell.name, placeholder: 'Name (optional)', autocomplete: 'off', 'aria-label': 'Card name' });
     const chance = el('span', { class: 'chance r', role: 'cell' });
-    const remove = el('button', { type: 'button', class: 'remove', 'aria-label': 'Remove spell', title: 'Remove', text: '×' });
+    const remove = el('button', { type: 'button', class: 'icon-only small quiet', 'aria-label': 'Remove spell', 'data-tip': 'Remove' }, icon('close'));
 
     const showCost = () => {
         const p = parseCost(cost.value);
         overlay.replaceChildren(...symbols(p));
         wrap.classList.toggle('has-symbols', p.valid && !p.empty);
-        wrap.classList.toggle('invalid', !p.valid);
         cost.setAttribute('aria-invalid', String(!p.valid));
         cost.title = p.valid ? '' : 'Use W, U, B, R, G, C, numbers, X, or braces like {W/U}';
     };
@@ -175,7 +175,7 @@ function nonbasicRow(land, i) {
         COLORS.map(c => {
             const b = el('button', {
                 type: 'button', class: 'toggle', 'aria-pressed': String(land.colors.includes(c)),
-                title: COLOR_NAMES[c], 'aria-label': COLOR_NAMES[c],
+                'aria-label': COLOR_NAMES[c], 'data-tip': COLOR_NAMES[c],
             }, symbol(c.toLowerCase()));
             b.addEventListener('click', () => {
                 const on = land.colors.includes(c);
@@ -185,7 +185,7 @@ function nonbasicRow(land, i) {
             });
             return b;
         }));
-    const remove = el('button', { type: 'button', class: 'remove', 'aria-label': 'Remove land', title: 'Remove', text: '×' });
+    const remove = el('button', { type: 'button', class: 'icon-only small quiet', 'aria-label': 'Remove land', 'data-tip': 'Remove' }, icon('close'));
 
     qty.addEventListener('input', () => { land.qty = qty.value === '' ? 0 : Number(qty.value); changed(); });
     name.addEventListener('input', () => { land.name = name.value; save(); });
@@ -314,14 +314,14 @@ function renderCurve() {
             el('span', { class: 'n', text: c.count ? String(c.count) : '' }),
             el('span', { class: 'bar', style: `height: calc((100% - 24px) * ${c.count / max})` })),
         el('span', { class: 'mv', text: label }));
-        col.dataset.tip = JSON.stringify({ label, count: c.count, parts });
+        col.dataset.spells = JSON.stringify({ label, count: c.count, parts });
         return col;
     }));
 }
 
 function showTip(col) {
     const tip = $('curve-tip');
-    const data = JSON.parse(col.dataset.tip);
+    const data = JSON.parse(col.dataset.spells);
     tip.replaceChildren(
         el('p', {}, el('strong', { text: plural(data.count, 'spell', 'spells') }), el('span', { class: 'muted', text: ` at ${data.label}` })),
         ...data.parts.map(p => el('p', { class: 'muted', text: p })));
@@ -351,6 +351,11 @@ function wireCurve() {
 // ---------------------------------------------------------------- Update loop
 
 function compute() {
+    draw();
+    refresh($('pips')); // The steppers' limits.
+}
+
+function draw() {
     if (state.mode === 'pips') {
         result = analyzePips(state);
         applyTint(result.weights);
@@ -388,7 +393,8 @@ function changed() {
 async function runImport() {
     const status = $('import-status');
     const go = $('import-go');
-    go.disabled = true;
+    if (go.getAttribute('aria-busy') === 'true') return;
+    go.setAttribute('aria-busy', 'true');
     status.textContent = 'Looking up cards on Scryfall…';
     try {
         const { deck, message } = await importDeck($('import-text').value);
@@ -401,7 +407,7 @@ async function runImport() {
         }
         status.textContent = message;
     } finally {
-        go.disabled = false;
+        go.removeAttribute('aria-busy');
     }
 }
 
@@ -442,36 +448,26 @@ function wire() {
     for (const input of document.querySelectorAll('input[name="method"]')) {
         input.addEventListener('change', () => { state.method = input.value; changed(); });
     }
-    // Wait for a whole size: typing 41 passes through 4.
+    // system-ui.js runs the steppers and keeps each number in range. It sends an
+    // input event for every change, including the buttons.
     $('cards').addEventListener('input', () => {
+        // Wait for a whole size: typing 41 passes through 4.
         const n = Math.floor(Number($('cards').value));
         if (n >= MIN_CARDS && n <= MAX_CARDS) setCards(n);
     });
-    $('cards').addEventListener('blur', () => {
-        if ($('cards').value !== '') setCards($('cards').value);
-        $('cards').value = state.cards;
-    });
     $('lands').addEventListener('input', () => {
-        if ($('lands').value === '') return;
-        state.lands = Math.max(0, Math.min(librarySize(state.format, state.cards), Math.floor(Number($('lands').value)) || 0));
+        const n = Math.max(0, Math.min(librarySize(state.format, state.cards), Math.floor(Number($('lands').value)) || 0));
+        // Clearing the field and leaving puts the same number back. Keep following the curve.
+        if ($('lands').value === '' || n === state.lands) return;
+        state.lands = n;
         state.landsAuto = false;
         changed();
     });
-    $('lands').addEventListener('blur', () => { $('lands').value = state.lands; });
     $('ramp').addEventListener('input', () => {
+        if ($('ramp').value === '') return;
         state.ramp = Math.max(0, Math.min(99, Math.floor(Number($('ramp').value)) || 0));
         changed();
     });
-    $('ramp').addEventListener('blur', () => { $('ramp').value = state.ramp; });
-    for (const b of document.querySelectorAll('.stepper button')) {
-        b.addEventListener('click', () => {
-            const input = b.parentElement.querySelector('input');
-            const next = Math.max(0, (Number(input.value) || 0) + Number(b.dataset.step));
-            if (input.id === 'cards') setCards(next);
-            else if (input.id === 'lands') setLands(next);
-            else { state.ramp = Math.min(99, next); input.value = state.ramp; changed(); }
-        });
-    }
 
     $('add-spell').addEventListener('click', () => {
         state.spells.push({ qty: 1, cost: '', name: '' });

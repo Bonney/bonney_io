@@ -8,7 +8,7 @@ for the page tints, also with its own [CLAUDE.md](theme/CLAUDE.md).
 | File | What it is |
 | --- | --- |
 | `index.html` | The page, on `layout: base` with the site header and footer |
-| `pips.css` | Layout and form controls |
+| `pips.css` | Layout, results, and the few controls only Pips has |
 | `pips.js` | Rendering and controls |
 | `theme.css` | The colors with no tint. Shared with `app/` |
 | `tint.js` | The page tint, from the deck's mix of pips. Shared with `app/` and `theme/` |
@@ -33,6 +33,13 @@ for the page tints, also with its own [CLAUDE.md](theme/CLAUDE.md).
   Nothing else leaves the browser.
 
 ## Styles
+
+Buttons, fields, steppers and pickers come from `/src/styles/system-ui.css` and
+`/src/web-components/system-ui.js`. `pips.css` only adds the mana cost field, the color
+toggles and layout. The shared script changes a stepper's number, keeps it in range and
+sends an `input` event, so `pips.js` only listens for that. `compute()` calls `refresh()`,
+because the most lands you can have depends on the deck. Don't use `data-tip` for
+anything but a tooltip: the shared CSS shows its text.
 
 Pips uses the site's color variables and `.card`, but doesn't load
 `app-page.css`. It has its own `.pips` and `.pips-head` in place of `.wide` and
@@ -63,4 +70,5 @@ node -e "import('./pips/mana.js').then(m => console.log(m.parseCost('2WU')))"
 
 Then run the site and check the tint with no pips and with one, two and three colors,
 both modes (Spell list and Pip totals), a share link,
-a reload, and deck list import, at phone and desktop widths.
+a reload, and deck list import, at phone and desktop widths. For the steppers, go past
+a limit, and clear one and leave it.

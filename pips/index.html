@@ -6,6 +6,7 @@ theme_light: "#f0f0f0"
 theme_dark: "#292929"
 ---
 <link rel="stylesheet" href="/pips/theme.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="/src/styles/system-ui.css?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="/pips/pips.css?v={{ site.time | date: '%s' }}">
 <script>
     // Use the last tint before the page draws, so it doesn't flash gray. Share links hold a different deck.
@@ -63,25 +64,25 @@ theme_dark: "#292929"
                         <div class="field">
                             <label for="cards">Cards</label>
                             <div class="stepper">
-                                <button type="button" data-step="-1" aria-label="One fewer card">&minus;</button>
+                                <button type="button" data-step="-1" aria-label="One fewer card"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#minus"/></svg></button>
                                 <input id="cards" type="number" inputmode="numeric" min="20" max="250" aria-describedby="cards-hint">
-                                <button type="button" data-step="1" aria-label="One more card">+</button>
+                                <button type="button" data-step="1" aria-label="One more card"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#plus"/></svg></button>
                             </div>
                         </div>
                         <div class="field">
                             <label for="lands">Lands</label>
                             <div class="stepper">
-                                <button type="button" data-step="-1" aria-label="One fewer land">&minus;</button>
+                                <button type="button" data-step="-1" aria-label="One fewer land"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#minus"/></svg></button>
                                 <input id="lands" type="number" inputmode="numeric" min="0" max="99" aria-describedby="lands-hint">
-                                <button type="button" data-step="1" aria-label="One more land">+</button>
+                                <button type="button" data-step="1" aria-label="One more land"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#plus"/></svg></button>
                             </div>
                         </div>
                         <div class="field spells-only">
                             <label for="ramp">Cheap draw &amp; ramp</label>
                             <div class="stepper">
-                                <button type="button" data-step="-1" aria-label="One fewer">&minus;</button>
+                                <button type="button" data-step="-1" aria-label="One fewer"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#minus"/></svg></button>
                                 <input id="ramp" type="number" inputmode="numeric" min="0" max="99" aria-describedby="ramp-hint">
-                                <button type="button" data-step="1" aria-label="One more">+</button>
+                                <button type="button" data-step="1" aria-label="One more"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#plus"/></svg></button>
                             </div>
                         </div>
                     </div>
@@ -110,8 +111,8 @@ theme_dark: "#292929"
                     <div class="import-body">
                         <label for="import-text" class="hint">Paste a list from Arena, Moxfield or Archidekt. Card names are looked up on <a href="https://scryfall.com">Scryfall</a>; lines like <code>4 1WW</code> work too. This replaces your spells and lands.</label>
                         <textarea id="import-text" rows="8" spellcheck="false" placeholder="4 Lightning Bolt&#10;4 Counterspell&#10;10 Island&#10;8 Mountain"></textarea>
-                        <div class="import-actions">
-                            <button type="button" class="pill strong" id="import-go">Import</button>
+                        <div class="actions">
+                            <button type="button" class="strong" id="import-go">Import</button>
                             <p class="hint" id="import-status" role="status"></p>
                         </div>
                     </div>
@@ -127,11 +128,11 @@ theme_dark: "#292929"
                     </div>
                     <div id="spell-rows" role="rowgroup"></div>
                 </div>
-                <div class="panel-foot">
-                    <button type="button" class="pill" id="add-spell">+ Add spell</button>
+                <div class="actions">
+                    <button type="button" id="add-spell"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#plus"/></svg>Add spell</button>
                     <span class="spacer"></span>
-                    <button type="button" class="pill quiet" id="load-example">Example</button>
-                    <button type="button" class="pill quiet" id="clear">Clear</button>
+                    <button type="button" class="quiet" id="load-example">Example</button>
+                    <button type="button" class="quiet" id="clear">Clear</button>
                 </div>
             </section>
 
@@ -144,8 +145,8 @@ theme_dark: "#292929"
                 <div class="rows nonbasics" role="table" aria-label="Nonbasic lands">
                     <div id="nonbasic-rows" role="rowgroup"></div>
                 </div>
-                <div class="panel-foot">
-                    <button type="button" class="pill" id="add-nonbasic">+ Add nonbasic land</button>
+                <div class="actions">
+                    <button type="button" id="add-nonbasic"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#plus"/></svg>Add nonbasic land</button>
                 </div>
             </section>
         </div>
@@ -160,12 +161,12 @@ theme_dark: "#292929"
                     </div>
                 </div>
                 <ol class="basics" id="basics" aria-live="polite"></ol>
-                <p class="empty muted" id="basics-empty" hidden>Add spells with colored mana costs to see your basics.</p>
+                <p class="muted" id="basics-empty" hidden>Add spells with colored mana costs to see your basics.</p>
                 <dl class="stats" id="stats"></dl>
                 <ul class="warnings" id="warnings"></ul>
-                <div class="panel-foot">
-                    <button type="button" class="pill" id="copy-list">Copy basics</button>
-                    <button type="button" class="pill" id="copy-link">Copy link</button>
+                <div class="actions">
+                    <button type="button" id="copy-list">Copy basics</button>
+                    <button type="button" id="copy-link">Copy link</button>
                     <span class="hint" id="copy-status" role="status"></span>
                 </div>
             </section>
