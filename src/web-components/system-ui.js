@@ -48,6 +48,37 @@ document.addEventListener('change', ({ target }) => {
     target.dispatchEvent(new Event('input', { bubbles: true }));
 });
 
+// Hold a stepper button to keep counting. Each step sends input, and letting go
+// sends change.
+const stepOnce = (button) => {
+    if (!button.isConnected || button.getAttribute('aria-disabled') === 'true') return false;
+    const input = button.closest('.stepper').querySelector('input');
+    const by = +button.dataset.step;
+    if (by < 0) input.stepDown(-by); else input.stepUp(by);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    return true;
+};
+const stepDone = (button) => button.closest('.stepper')?.querySelector('input').dispatchEvent(new Event('change', { bubbles: true }));
+
+let holding, held = false, holdTimer;
+const stopHolding = () => {
+    clearTimeout(holdTimer);
+    if (holding && held) stepDone(holding);
+    holding = null;
+};
+document.addEventListener('pointerdown', ({ target, button }) => {
+    held = false;
+    holding = button ? null : target.closest('.stepper [data-step]');
+    if (!holding) return;
+    const repeat = () => {
+        held = true;
+        if (stepOnce(holding)) holdTimer = setTimeout(repeat, 80);
+    };
+    holdTimer = setTimeout(repeat, 450);
+});
+for (const type of ['pointerup', 'pointercancel']) document.addEventListener(type, stopHolding);
+document.addEventListener('pointerout', ({ relatedTarget }) => { if (!holding?.contains(relatedTarget)) stopHolding(); });
+
 const selectTab = (tab) => {
     for (const other of tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]')) {
         const on = other === tab;
@@ -58,15 +89,11 @@ const selectTab = (tab) => {
     }
 };
 
-document.addEventListener('click', ({ target }) => {
+document.addEventListener('click', ({ target, detail }) => {
+    // Letting go of a held button also clicks it. Clicks from a keyboard have no detail.
     const step = target.closest('.stepper [data-step]');
-    if (step && step.getAttribute('aria-disabled') !== 'true') {
-        const input = step.closest('.stepper').querySelector('input');
-        const by = +step.dataset.step;
-        if (by < 0) input.stepDown(-by); else input.stepUp(by);
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-        input.dispatchEvent(new Event('change', { bubbles: true }));
-    }
+    if (step && !(held && detail) && stepOnce(step)) stepDone(step);
+    held = false;
 
     const tab = target.closest('[role="tab"]');
     if (tab) selectTab(tab);
@@ -84,7 +111,8 @@ document.addEventListener('click', ({ target }) => {
     if (target.closest('.menu > :is(button, a)')) target.closest('.menu[popover]')?.hidePopover();
 });
 
-// Tabs: arrow keys move between them, and Tab moves on to the panel.
+// Tabs: arrow keys move between them, and Tab moves on to the panel. The arrow
+// keys click the tab, so a page only has to listen for clicks.
 document.addEventListener('keydown', (event) => {
     const tab = event.target.closest?.('[role="tab"]');
     if (!tab) return;
@@ -94,8 +122,8 @@ document.addEventListener('keydown', (event) => {
     if (next === undefined) return;
     event.preventDefault();
     const to = tabs[(next + tabs.length) % tabs.length];
-    selectTab(to);
     to.focus();
+    to.click();
 });
 
 // An icon from /src/images/icons.svg, for buttons made in a script.

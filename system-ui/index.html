@@ -239,7 +239,7 @@ noindex: true
 
     <article class="part" id="numbers">
         <h3>Numbers</h3>
-        <p>People can type in a stepper as well as press its buttons. If they leave it empty, the last number comes back. Always show a slider&rsquo;s value. If the exact number matters, use a stepper or a field instead.</p>
+        <p>People can type in a stepper as well as press its buttons, and holding a button keeps counting. If they leave it empty, the last number comes back. Always show a slider&rsquo;s value. If the exact number matters, use a stepper or a field instead.</p>
 {% capture code %}
 <div class="fields">
     <div class="field">
@@ -420,7 +420,7 @@ noindex: true
         <h3>Icons</h3>
         <p>The icons are in <code>/src/images/icons.svg</code>. They&rsquo;re 24 &times; 24 line drawings that take the color of the text around them. Use one when it helps people find an action faster. Most buttons only need words.</p>
         <ul class="specimen icon-grid">
-            {% assign icons = "plus minus close check search more edit trash copy share import image settings list info success warning error play pause back forward timer web" | split: " " %}
+            {% assign icons = "plus minus close check search more edit trash copy share import image settings list info success warning error play pause back forward timer web cards chart chevron backspace" | split: " " %}
             {% for icon in icons %}<li><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#{{ icon }}"/></svg>{{ icon }}</li>
             {% endfor %}
         </ul>
