@@ -1,7 +1,8 @@
 # Pips
 
 A mana base calculator for Magic: The Gathering, at bonney.cc/pips/. It runs
-entirely in the browser, with no build step or dependencies.
+entirely in the browser, with no build step or dependencies. `app/` is the version
+for phones and tablets, with its own [CLAUDE.md](app/CLAUDE.md).
 
 | File | What it is |
 | --- | --- |

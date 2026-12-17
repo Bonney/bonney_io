@@ -27,6 +27,8 @@
     color: var(--secondary-text);
 }
 
+.pips-head .touch-link { margin-top: 8px; }
+
 /* Layout */
 .pips-grid { display: grid; gap: 16px; }
 .pips-inputs, .pips-results { display: flex; flex-direction: column; gap: 16px; min-width: 0; }

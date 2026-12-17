@@ -13,6 +13,7 @@ details. **Read a folder's file before changing anything in it.**
 | [acadia/](acadia/CLAUDE.md) | Website for Acadia, a podcast player | /acadia/ | Jekyll |
 | [wotter/](wotter/CLAUDE.md) | Website for Wotter, a water tracker | /wotter/ | Jekyll |
 | [pips/](pips/CLAUDE.md) | Mana base calculator | /pips/ | Jekyll |
+| [pips/app/](pips/app/CLAUDE.md) | Pips for phones and tablets, works offline | /pips/app/ | Jekyll |
 | [spindown/](spindown/CLAUDE.md) | Life counter, works offline | /spindown/ | Copied as is |
 | [commander/](commander/CLAUDE.md) | QR code framer, not linked from the site | /commander/ | Copied as is |
 | [queue/](queue/CLAUDE.md) | Redirect to /acadia/ | /queue/ | Copied as is |

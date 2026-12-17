@@ -1,0 +1,256 @@
+---
+title: Pips
+description: "Pips for phones and tablets: work out how many of each basic land your Magic: The Gathering deck needs."
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fcf4ef" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#a51d34" media="(prefers-color-scheme: dark)">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Pips">
+    <meta name="format-detection" content="telephone=no">
+    <title>{{ page.title }}</title>
+    <meta name="description" content="{{ page.description }}">
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description" content="{{ page.description }}">
+    <meta property="og:image" content="{{ site.url }}/pips/app/icon-512.png">
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | prepend: site.url }}">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" href="/src/images/Pips-iOS.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="/src/styles/colors.css?v={{ site.time | date: '%s' }}">
+    <link rel="stylesheet" href="/src/styles/fonts.css?v={{ site.time | date: '%s' }}">
+    <link rel="stylesheet" href="/pips/theme.css?v={{ site.time | date: '%s' }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mana-font@latest/css/mana.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="app.css?v={{ site.time | date: '%s' }}">
+    <script type="module" src="app.js?v={{ site.time | date: '%s' }}"></script>
+</head>
+<body data-tab="spells" data-mode="spells">
+
+<svg hidden>
+    <symbol id="i-spells" viewBox="0 0 24 24"><rect x="4" y="6.5" width="11" height="14" rx="2.2"/><path d="M8.5 3.5h9A2.5 2.5 0 0 1 20 6v10.5"/></symbol>
+    <symbol id="i-deck" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></symbol>
+    <symbol id="i-results" viewBox="0 0 24 24"><path d="M5 20v-6M12 20V4M19 20V10" stroke-width="3.4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="3.2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.5V3.5M8 7l4-3.8L16 7M8 10.5H6.5A1.5 1.5 0 0 0 5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3.5v11M8 11l4 3.8 4-3.8M8 8.5H6.5A1.5 1.5 0 0 0 5 10v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-9a1.5 1.5 0 0 0-1.5-1.5H16"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6V4.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V6M6.5 6.5l.8 12.6a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-12.6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2V16M12 8h.01"/></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5.2 5 11.800 0 17c-5-5.200-5-11.800 0-17"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M8.600 5.500h10.400a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8.600L3 12ZM11.500 9.500l5 5M16.500 9.500l-5 5"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+    <p class="nav-title" id="nav-title" aria-hidden="true">Spells</p>
+    <button type="button" class="round glass" popovertarget="menu" aria-label="More"><svg class="icon"><use href="#i-more"/></svg></button>
+</header>
+
+<div class="menu glass" id="menu" popover>
+    <button type="button" id="menu-share"><svg class="icon"><use href="#i-share"/></svg>Share deck</button>
+    <button type="button" id="menu-import"><svg class="icon"><use href="#i-import"/></svg>Import deck list</button>
+    <button type="button" id="menu-example"><svg class="icon"><use href="#i-spells"/></svg>Example deck</button>
+    <button type="button" id="menu-clear" class="danger"><svg class="icon"><use href="#i-trash"/></svg>Clear deck</button>
+    <hr>
+    <a href="/pips/#how-title"><svg class="icon"><use href="#i-info"/></svg>How it works</a>
+    <a href="/pips/"><svg class="icon"><use href="#i-web"/></svg>Pips website</a>
+</div>
+
+<main class="views">
+    <section class="view" id="view-spells" aria-labelledby="title-spells">
+        <div class="title">
+            <h1 id="title-spells">Spells</h1>
+            <p class="muted" id="spells-summary"></p>
+        </div>
+
+        <div class="seg" data-key="mode" role="radiogroup" aria-label="Enter">
+            <label><input type="radio" name="mode" value="spells"><span>Spell list</span></label>
+            <label><input type="radio" name="mode" value="pips"><span>Pip totals</span></label>
+        </div>
+
+        <div class="spells-only stack">
+            <ul class="group list" id="spell-list"></ul>
+            <div class="group empty" id="spells-empty" hidden>
+                <h2>No spells yet</h2>
+                <p class="muted">Add each spell&rsquo;s mana cost, or paste a whole deck list.</p>
+                <button type="button" class="button strong" id="empty-add">Add a spell</button>
+                <button type="button" class="button" id="empty-import">Import deck list</button>
+            </div>
+        </div>
+
+        <div class="pips-only stack">
+            <div class="group" id="pip-rows"></div>
+            <p class="foot">Count the colored mana symbols across all your spells. Hold a button to count faster, or tap the number to type it.</p>
+        </div>
+    </section>
+
+    <section class="view" id="view-deck" aria-labelledby="title-deck">
+        <div class="title">
+            <h1 id="title-deck">Deck</h1>
+            <p class="muted" id="deck-summary"></p>
+        </div>
+
+        <div class="stack">
+            <div class="seg three" data-key="format" role="radiogroup" aria-label="Format">
+                <label><input type="radio" name="format" value="limited"><span>Limited</span></label>
+                <label><input type="radio" name="format" value="constructed"><span>Constructed</span></label>
+                <label><input type="radio" name="format" value="commander"><span>Commander</span></label>
+            </div>
+            <div class="group">
+                <div class="cell" id="cell-cards"><span class="label">Cards</span></div>
+            </div>
+            <p class="foot" id="cards-hint">This counts your commander.</p>
+        </div>
+
+        <div class="stack">
+            <div class="group">
+                <div class="cell" id="cell-lands"><span class="label">Lands</span></div>
+                <label class="cell spells-only"><span class="label">Follow my curve</span><input type="checkbox" class="switch" id="lands-auto" role="switch"></label>
+            </div>
+            <p class="foot" id="lands-hint"></p>
+        </div>
+
+        <div class="stack spells-only">
+            <div class="group">
+                <div class="cell" id="cell-ramp"><span class="label">Cheap draw &amp; ramp</span></div>
+            </div>
+            <p class="foot">Cantrips, mana dorks and other one- and two-mana spells that find lands. Each lowers the suggestion by about a quarter of a land.</p>
+        </div>
+
+        <div class="stack spells-only">
+            <div class="seg" data-key="draw" role="radiogroup" aria-label="Assume you&rsquo;re">
+                <label><input type="radio" name="draw" value="play"><span>On the play</span></label>
+                <label><input type="radio" name="draw" value="draw"><span>On the draw</span></label>
+            </div>
+        </div>
+
+        <div class="stack spells-only">
+            <h2 class="group-title">Nonbasic lands</h2>
+            <div class="group">
+                <ul class="list" id="nonbasic-list"></ul>
+                <button type="button" class="cell action" id="add-nonbasic"><svg class="icon"><use href="#i-plus"/></svg>Add nonbasic land</button>
+            </div>
+            <p class="foot">These count toward your lands, and as a source of each color they make. Pips fills the rest with basics.</p>
+        </div>
+    </section>
+
+    <section class="view" id="view-results" aria-labelledby="title-results">
+        <div class="title">
+            <h1 id="title-results">Basic lands</h1>
+            <p class="muted" id="results-summary"></p>
+        </div>
+
+        <div class="seg spells-only" data-key="method" role="radiogroup" aria-label="Split basics by">
+            <label><input type="radio" name="method" value="curve"><span>By curve</span></label>
+            <label><input type="radio" name="method" value="pips"><span>By pips</span></label>
+        </div>
+
+        <div class="stack">
+            <ol class="group basics" id="basics"></ol>
+            <p class="group empty muted" id="basics-empty" hidden></p>
+            <ul class="warnings" id="warnings"></ul>
+        </div>
+
+        <div class="stack spells-only" id="curve-block">
+            <div class="group-head">
+                <h2 class="group-title">Mana curve</h2>
+                <p class="muted" id="curve-summary"></p>
+            </div>
+            <div class="group curve-card">
+                <div class="curve" id="curve" role="group" aria-label="Spells by mana value"></div>
+                <p class="curve-detail muted" id="curve-detail" role="status"></p>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button type="button" class="button" id="copy-basics">Copy basics</button>
+            <button type="button" class="button strong" id="share">Share deck</button>
+        </div>
+    </section>
+</main>
+
+<div class="dock" id="dock">
+    <button type="button" class="summary glass" id="summary" aria-label="Show results"></button>
+    <nav class="tabs glass" aria-label="Sections">
+        <button type="button" data-tab="spells" aria-current="page"><svg class="icon"><use href="#i-spells"/></svg><span>Spells</span></button>
+        <button type="button" data-tab="deck"><svg class="icon"><use href="#i-deck"/></svg><span>Deck</span></button>
+        <button type="button" data-tab="results"><svg class="icon"><use href="#i-results"/></svg><span>Results</span></button>
+    </nav>
+    <button type="button" class="add glass spells-only" id="add-spell" aria-label="Add spell"><svg class="icon"><use href="#i-plus"/></svg></button>
+</div>
+
+<dialog class="sheet" id="spell-sheet" aria-labelledby="spell-sheet-title">
+    <div class="sheet-body">
+        <header class="sheet-head">
+            <h2 id="spell-sheet-title" tabindex="-1" autofocus>New spell</h2>
+            <button type="button" class="done" data-close>Done</button>
+        </header>
+        <div class="group">
+            <div class="cell cost-cell">
+                <div class="cost" id="cost" role="img" aria-label="No mana cost"></div>
+                <button type="button" class="plain" id="cost-delete" aria-label="Delete last symbol"><svg class="icon"><use href="#i-delete"/></svg></button>
+            </div>
+            <div class="cell" id="cell-qty"><span class="label">Copies</span></div>
+            <label class="cell"><span class="visually-hidden">Card name</span><input type="text" class="text" id="spell-name" placeholder="Name (optional)" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+        </div>
+        <p class="foot" id="spell-chance" role="status"></p>
+        <div class="seg" id="keys-page" role="radiogroup" aria-label="Symbols">
+            <label><input type="radio" name="keys" value="basic" checked><span>Basic</span></label>
+            <label><input type="radio" name="keys" value="hybrid"><span>Hybrid &amp; more</span></label>
+        </div>
+        <div class="keys" id="keys"></div>
+        <button type="button" class="button" id="spell-next">Add another</button>
+        <button type="button" class="button danger" id="spell-delete">Delete spell</button>
+    </div>
+</dialog>
+
+<dialog class="sheet" id="land-sheet" aria-labelledby="land-sheet-title">
+    <div class="sheet-body">
+        <header class="sheet-head">
+            <h2 id="land-sheet-title" tabindex="-1" autofocus>Nonbasic land</h2>
+            <button type="button" class="done" data-close>Done</button>
+        </header>
+        <div class="group">
+            <div class="cell" id="cell-land-qty"><span class="label">Copies</span></div>
+            <label class="cell"><span class="visually-hidden">Land name</span><input type="text" class="text" id="land-name" placeholder="Name (optional)" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+        </div>
+        <h3 class="group-title">Makes</h3>
+        <div class="keys" id="land-colors" role="group" aria-label="Colors it makes"></div>
+        <p class="foot">For a fetch land, choose the colors it can find.</p>
+        <button type="button" class="button danger" id="land-delete">Delete land</button>
+    </div>
+</dialog>
+
+<dialog class="sheet" id="import-sheet" aria-labelledby="import-sheet-title">
+    <div class="sheet-body">
+        <header class="sheet-head">
+            <button type="button" class="cancel" data-close>Cancel</button>
+            <h2 id="import-sheet-title" tabindex="-1" autofocus>Import</h2>
+            <button type="button" class="done" id="import-go">Import</button>
+        </header>
+        <textarea id="import-text" aria-label="Deck list" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="4 Lightning Bolt&#10;4 Counterspell&#10;10 Island&#10;8 Mountain"></textarea>
+        <button type="button" class="button" id="import-paste">Paste</button>
+        <p class="foot" id="import-status" role="status"></p>
+        <p class="foot">Use a list from Arena, Moxfield or Archidekt. Card names are looked up on Scryfall. This replaces your spells and lands.</p>
+    </div>
+</dialog>
+
+<dialog class="alert glass" id="alert" aria-labelledby="alert-title" aria-describedby="alert-text">
+    <h2 id="alert-title"></h2>
+    <p id="alert-text"></p>
+    <div class="alert-buttons">
+        <button type="button" class="button" id="alert-cancel">Cancel</button>
+        <button type="button" class="button danger" id="alert-ok"></button>
+    </div>
+</dialog>
+
+<div class="toast glass" id="toast" role="status"></div>
+
+<noscript><p style="padding: 24px">Pips needs JavaScript to run.</p></noscript>
+</body>
+</html>
