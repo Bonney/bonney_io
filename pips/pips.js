@@ -308,8 +308,10 @@ function renderCurve() {
             class: 'col', role: 'listitem', tabindex: '0',
             'aria-label': `Mana value ${label}: ${plural(c.count, 'spell', 'spells')}${parts.length ? ` (${parts.join(', ')})` : ''}`,
         },
-        el('span', { class: 'n', text: c.count ? String(c.count) : '' }),
-        el('span', { class: 'bar', style: `height: ${(c.count / max) * 100}%` }),
+        // The bar and its count share the space above the axis: leave room for the count.
+        el('span', { class: 'track' },
+            el('span', { class: 'n', text: c.count ? String(c.count) : '' }),
+            el('span', { class: 'bar', style: `height: calc((100% - 24px) * ${c.count / max})` })),
         el('span', { class: 'mv', text: label }));
         col.dataset.tip = JSON.stringify({ label, count: c.count, parts });
         return col;
