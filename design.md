@@ -273,5 +273,5 @@ Shows where an app's data goes. Add `role="img"` and an `aria-label` that descri
 
 ### Exceptions
 
-- Pips has its own versions of `.wide` and `.app-head`, called `.pips` and `.pips-head`. Its colors are set with `#pips` instead of `data-app`.
+- Pips has its own versions of `.wide` and `.app-head`, called `.pips` and `.pips-head`. Its colors are in `pips/theme.css` instead of being set with `data-app`.
 - Spindown, Commander, Queue and the editor have their own styles and aren't covered here.

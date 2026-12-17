@@ -1,0 +1,33 @@
+/* Pips's colors, shared by /pips/ and /pips/app/. Load after colors.css. */
+
+:root {
+    /* The paper ground carries a tint of the icon's red. */
+    --background: #fcf4ef;
+    --field: #ffffff;
+    --seg-on: #ffffff;
+    --bar: #2550a4;
+}
+
+/* Dark mode: Pips trades the site's blue ground for the red of its icon. */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #a51d34;
+        --surface: rgb(70 4 18 / 0.24);
+        --surface-hover: rgb(70 4 18 / 0.4);
+        --surface-solid: #8a1229;
+        --primary-text: #ffffff;
+        --secondary-text: #f6cdd2;
+        --subtitle-text: #fde6e9;
+        --tertiary-text: #e59aa5;
+        --accent: #ffd0c7;
+        --accent-soft: rgb(255 208 199 / 0.16);
+        --code-bg: #8a1229;
+        --pill-bg: rgb(255 255 255 / 0.12);
+        /* Red warnings vanish on a red ground: use amber here. */
+        --ruby: #ffd27a;
+
+        --field: rgb(70 4 18 / 0.35);
+        --seg-on: rgb(255 255 255 / 0.2);
+        --bar: #ed754c;
+    }
+}
