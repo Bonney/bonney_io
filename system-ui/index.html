@@ -633,7 +633,8 @@ noindex: true
         <p>On a page with the site header and footer, add these at the top of the content. The script is only needed for steppers, sliders, tabs, menus and toasts.</p>
         <pre tabindex="0"><code>{% raw %}&lt;link rel="stylesheet" href="/src/styles/system-ui.css?v={{ site.time | date: '%s' }}"&gt;
 &lt;script type="module" src="/src/web-components/system-ui.js?v={{ site.time | date: '%s' }}"&gt;&lt;/script&gt;{% endraw %}</code></pre>
-        <p>A standalone tool links <code>/src/styles/colors.css</code> first, and sets its own font on <code>body</code>.</p>
+        <p>A standalone tool links <code>/src/styles/colors.css</code> first, and sets its own font on <code>body</code>. A tool that&rsquo;s always dark sets the color variables once, after that file, as Spindown and Commander do.</p>
+        <p>The plain element styles apply to the whole page. If part of a tool has its own buttons, undo what doesn&rsquo;t fit with a <code>:where()</code> rule, so the tool&rsquo;s classes still win.</p>
         <p>To show a toast from your own script:</p>
         <pre tabindex="0"><code>import { toast } from '/src/web-components/system-ui.js';
 
@@ -656,7 +657,7 @@ toast('Deleted Socks', { action: 'Undo', onAction: restore });</code></pre>
     <div class="prose changes">
         <h3>Changing it</h3>
         <p>Change <code>system-ui.css</code> and this page together. If one page needs something different, put that in the page&rsquo;s own CSS. If a second page needs it, move it here and add an example.</p>
-        <p>Pips uses all of this. Pips for touch, the Pips theme editor, Spindown, Commander and the post editor are older than this page and still have their own controls.</p>
+        <p>Every web tool on the site uses these controls: Pips, Pips for touch, the Pips theme editor, Spindown, Commander and the post editor. The post editor is on its own address and copies the files when it&rsquo;s deployed.</p>
     </div>
 </section>
 

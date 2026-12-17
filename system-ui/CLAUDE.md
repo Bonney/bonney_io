@@ -40,4 +40,6 @@ At 375px and 1280px, in light and dark mode, with each of the four color themes:
 
 Also check it in Safari. Date, time and color inputs look different in each browser.
 
-Then check `/pips/` and `/design.html`, which use the same files.
+Then check the other pages that use the same files: `/design.html`, `/pips/`,
+`/pips/app/`, `/pips/theme/`, `/spindown/`, `/commander/` and the post editor. The editor
+has its own copies, made when it's deployed. See `/editor-worker/CLAUDE.md`.
