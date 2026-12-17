@@ -20,6 +20,7 @@ details. **Read a folder's file before changing anything in it.**
 | [queue/](queue/CLAUDE.md) | Redirect to /acadia/ | /queue/ | Copied as is |
 | [editor/](editor/CLAUDE.md) | Old editor address, and the new editor's preview layout | /editor/ | Jekyll |
 | [editor-worker/](editor-worker/CLAUDE.md) | Post editor | new.bonney.cc | Cloudflare, deployed by hand |
+| [system-ui/](system-ui/CLAUDE.md) | Design system page for controls, linked only from /design.html | /system-ui/ | Jekyll |
 | [src/](src/CLAUDE.md) | Shared CSS, scripts, fonts and images | /src/ | Copied as is |
 
 ## Which file to change
@@ -35,6 +36,7 @@ details. **Read a folder's file before changing anything in it.**
 | A web tool | `pips/`, `spindown/` or `commander/` | That folder's `CLAUDE.md` |
 | The editor | `editor-worker/`, not `editor/` | `editor-worker/CLAUDE.md` |
 | Shared colors, type or components | `src/styles/` | `src/CLAUDE.md` and `design.md` |
+| Buttons, fields, lists and other controls | `src/styles/system-ui.css` | `system-ui/CLAUDE.md` |
 | The header, footer or page `<head>` | `_includes/`, `_layouts/base.html` | "Changes that affect other folders" below |
 | Card and mana symbols, or layout tags in posts | `_plugins/` | |
 | Deploys and cross-posting | `.github/` | `README.md` |
@@ -83,6 +85,7 @@ treat a push as publishing. The editor isn't part of that deploy.
 | `_layouts/post.html` | `editor-worker/public/editor.js` |
 | `_layouts/base.html`, `_includes/` | Every page that uses the layout, including Acadia, Wotter and Pips |
 | `src/styles/colors.css` | `editor-worker/public/editor.css` and the `theme-color` tags in `_layouts/base.html` |
+| `src/styles/system-ui.css`, `src/web-components/system-ui.js` | `/system-ui/`, `/design.html` and any other page that loads them |
 | `src/web-components/toc.js` | `editor-worker/public/editor.js` |
 | `permalink` or `kramdown` in `_config.yml` | `editor-worker/public/editor.js` |
 | An app's name, status or icon | Its card in `index.html` |
@@ -106,6 +109,7 @@ treat a push as publishing. The editor isn't part of that deploy.
 - **Web tool with the site's header and footer:** copy how `pips/` is set up.
 - **Full-screen or standalone tool:** a folder with its own `index.html` and no
   front matter, like `spindown/`.
+- **Controls in either kind of tool:** use `system-ui.css`. See `/system-ui/`.
 
 Then add a `CLAUDE.md` to the folder and a row to the first table here. Add a card to
 the home page if people should find it.

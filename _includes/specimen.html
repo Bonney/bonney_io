@@ -1,0 +1,7 @@
+<div class="specimen{% if include.class %} {{ include.class }}{% endif %}">
+{{ include.code }}
+</div>
+<details class="markup">
+    <summary>Markup</summary>
+    <pre tabindex="0"><code>{{ include.code | strip | escape }}</code></pre>
+</details>

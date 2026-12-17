@@ -1,0 +1,675 @@
+/*
+  System UI: the default buttons, fields, pickers, lists, menus, dialogs and
+  messages. Documented, with live examples, at /system-ui/.
+
+  Only pages with controls load it. It needs colors.css and nothing else, so a
+  standalone tool can use it. On a page with the site header and footer, link it
+  after base.css.
+
+  Plain HTML elements are styled inside :where(), which has no specificity, so
+  any class can override them. system-ui.js has the few parts that need a script.
+*/
+
+:root {
+    --control: 36px;
+    --control-small: 30px;
+    --row: 48px;
+    --check: 20px;
+    --thumb: 20px;
+
+    --pill-hover: color-mix(in srgb, var(--pill-bg), var(--primary-text) 7%);
+    /* Unselected segments and icons. --secondary-text is too light on a pill. */
+    --control-text: color-mix(in srgb, var(--secondary-text), var(--primary-text) 30%);
+    /* The edge of checkboxes, radio buttons and switches. At least 3:1. */
+    --control-line: color-mix(in srgb, var(--secondary-text) 88%, transparent);
+    --float: 0 0 0 1px var(--line), 0 8px 28px rgb(0 0 0 / 0.18);
+}
+
+@media (pointer: coarse) {
+    :root { --control: 44px; --control-small: 44px; --row: 56px; --check: 24px; --thumb: 28px; }
+}
+
+[hidden]:not([hidden="until-found"]) { display: none !important; }
+:where(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+:where(:disabled, [aria-disabled="true"]) { opacity: 0.45; cursor: default; }
+:where(fieldset) { min-width: 0; margin: 0; padding: 0; border: 0; }
+:where(legend) { padding: 0; }
+:where(button, input, select, textarea)::placeholder { color: var(--tertiary-text); opacity: 1; }
+
+/* Line icons, from /src/images/icons.svg. They take the color of the text. */
+.icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Buttons ------------------------------------------------------------- */
+
+:where(button, input[type="button"], input[type="submit"], input[type="reset"]) {
+    appearance: none;
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    color: var(--primary-text);
+    font: inherit;
+    font-size: 15px;
+    letter-spacing: inherit;
+    cursor: pointer;
+}
+:where(button, input[type="button"], input[type="submit"], input[type="reset"]), .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: var(--control);
+    padding: 4px 16px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+:where(button, .pill) > .icon:first-child:not(:only-child) { margin-left: -4px; }
+@media (hover: hover) {
+    :where(button:not(:disabled, [aria-disabled="true"]):hover), .pill:hover { background: var(--pill-hover); }
+}
+:where(button:not(:disabled, [aria-disabled="true"]), .pill):active { filter: brightness(0.94); }
+
+:where(button, .pill).strong, .pill.strong { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+:where(button, .pill).strong:hover { background: color-mix(in oklab, var(--accent) 88%, var(--primary-text)); }
+:where(button, .pill).danger { color: var(--danger); }
+:where(button, .pill).strong.danger { background: var(--danger); color: var(--on-accent); }
+:where(button, .pill).quiet { background: transparent; color: var(--control-text); }
+@media (hover: hover) {
+    :where(button, .pill).quiet:not(:disabled, [aria-disabled="true"]):hover { background: var(--pill-bg); color: var(--primary-text); }
+    :where(button, .pill).quiet.danger:not(:disabled, [aria-disabled="true"]):hover { color: var(--danger); }
+}
+:where(button, .pill).quiet.danger { color: var(--danger); }
+:where(button, .pill).small { min-height: var(--control-small); padding-inline: 12px; font-size: 14px; }
+:where(button, .pill, .seg).full { width: 100%; }
+
+/* A square button with an icon and an aria-label. */
+:where(button, .pill).icon-only { flex: none; width: var(--control); padding: 0; }
+:where(button, .pill).icon-only.small { width: var(--control-small); }
+
+/* Looks like a link, for an action inside a sentence. */
+:where(button).link {
+    display: inline;
+    min-height: 0;
+    padding: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--accent);
+    font-size: inherit;
+    white-space: normal;
+}
+:where(button).link:hover { background: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+
+/* On and off, with aria-pressed. The ring means color isn't the only sign. */
+:where(button)[aria-pressed="true"] { background: var(--accent-soft); color: var(--primary-text); box-shadow: inset 0 0 0 1.5px var(--accent); }
+
+/* Working. The label stays in place, so the button doesn't change size. */
+:is(button, .pill)[aria-busy="true"] { position: relative; color: transparent; pointer-events: none; }
+:is(button, .pill)[aria-busy="true"] > .icon { visibility: hidden; }
+:is(button, .pill)[aria-busy="true"]::after { content: ""; position: absolute; color: var(--primary-text); }
+:is(button, .pill).strong[aria-busy="true"]::after { color: var(--on-accent); }
+.spinner, :is(button, .pill)[aria-busy="true"]::after {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: ui-spin 0.8s linear infinite;
+}
+.spinner { display: inline-block; vertical-align: -3px; color: var(--accent); }
+@keyframes ui-spin { to { transform: rotate(1turn); } }
+
+/* A row of buttons. .spacer pushes what follows to the other side. */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.spacer { flex: 1; }
+
+/* Text fields --------------------------------------------------------- */
+
+:where(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="url"],
+    input[type="tel"], input[type="password"], input[type="number"], input[type="date"], input[type="time"],
+    input[type="datetime-local"], input[type="month"], input[type="week"], select, textarea, .affix) {
+    appearance: none;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--control);
+    margin: 0;
+    padding: 5px 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background-color: var(--field);
+    color: var(--primary-text);
+    font: inherit;
+    /* iOS zooms in on fields with smaller text. */
+    font-size: 16px;
+    line-height: 1.35;
+    letter-spacing: inherit;
+}
+:where(textarea) { display: block; min-height: 96px; padding-block: 8px; line-height: 1.45; resize: vertical; }
+:where(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="url"],
+    input[type="tel"], input[type="password"], input[type="number"], input[type="date"], input[type="time"],
+    input[type="datetime-local"], input[type="month"], input[type="week"], select, textarea):focus-visible,
+.affix:has(> input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+    border-color: transparent;
+}
+:where(input, select, textarea, .affix)[aria-invalid="true"],
+.affix:has(> [aria-invalid="true"]) { border-color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
+:where(input[type="number"]) { -moz-appearance: textfield; appearance: textfield; font-variant-numeric: tabular-nums; }
+:where(input[type="number"])::-webkit-inner-spin-button,
+:where(input[type="number"])::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+:where(input[type="search"])::-webkit-search-decoration { -webkit-appearance: none; }
+
+/* A field with an icon or unit inside it. */
+.affix { display: flex; align-items: center; gap: 8px; padding-block: 0; color: var(--secondary-text); font-size: 15px; cursor: text; }
+.affix > input { flex: 1; min-height: calc(var(--control) - 2px); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.affix > input:focus-visible { outline: none; }
+.affix > .icon { width: 18px; height: 18px; }
+
+/* A label, its control, then a hint or an error. */
+.fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.field { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.field > label:not(.affix, .choice), .field > legend { font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--subtitle-text); }
+.field > legend { margin-bottom: 6px; }
+.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 18px 16px; }
+.hint, .error { font-size: 14px; line-height: 1.45; color: var(--secondary-text); }
+.error { color: var(--danger); }
+.error:empty { display: none; }
+
+/* Pickers ------------------------------------------------------------- */
+
+:where(select:not([multiple], [size])) {
+    --chevron: var(--control-line);
+    padding-right: 32px;
+    background-image:
+        linear-gradient(45deg, transparent 40%, var(--chevron) 40% 60%, transparent 60%),
+        linear-gradient(-45deg, transparent 40%, var(--chevron) 40% 60%, transparent 60%);
+    background-position: right 17px top 52%, right 12px top 52%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+:where(input)::-webkit-date-and-time-value { min-height: 1.35em; text-align: left; }
+:where(input)::-webkit-datetime-edit { padding: 0; }
+:where(input)::-webkit-calendar-picker-indicator { opacity: 0.65; cursor: pointer; }
+
+:where(input[type="color"]) {
+    appearance: none;
+    flex: none;
+    width: 52px;
+    height: var(--control);
+    margin: 0;
+    padding: 4px;
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: var(--field);
+    cursor: pointer;
+}
+:where(input[type="color"])::-webkit-color-swatch-wrapper { padding: 0; }
+:where(input[type="color"])::-webkit-color-swatch { border: 0; border-radius: 4px; }
+:where(input[type="color"])::-moz-color-swatch { border: 0; border-radius: 4px; }
+
+:where(input[type="file"]) { max-width: 100%; color: var(--secondary-text); font: inherit; font-size: 15px; }
+:where(input[type="file"])::file-selector-button {
+    min-height: var(--control);
+    margin: 0 10px 0 0;
+    padding: 4px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    color: var(--primary-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+/* A file field that also takes drops. The input covers the whole area. */
+.drop {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    width: 100%;
+    padding: 22px 16px;
+    border: 1.5px dashed var(--control-line);
+    border-radius: 12px;
+    color: var(--secondary-text);
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+}
+.drop > .icon { width: 24px; height: 24px; margin-bottom: 4px; }
+.drop > b { color: var(--primary-text); font-size: 16px; font-weight: 600; }
+.drop > input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.drop:is(:hover, .over) { border-color: var(--accent); background: var(--accent-soft); }
+.drop:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Segmented control: radio buttons in labels, or role="tab" buttons. */
+.seg {
+    display: inline-flex;
+    gap: 2px;
+    max-width: 100%;
+    min-height: var(--control);
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    vertical-align: middle;
+}
+.seg > label { position: relative; display: flex; flex: 1 1 auto; min-width: 0; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg span, .seg > button {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: calc(var(--control) - 6px);
+    padding: 2px 14px;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--control-text);
+    font-size: 15px;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+.seg > button:hover, .seg > label:hover > span { color: var(--primary-text); }
+.seg :checked + span, .seg > button[aria-selected="true"] { background: var(--seg-on); color: var(--primary-text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.16); }
+.seg :focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+.seg.small { min-height: var(--control-small); }
+.seg.small span, .seg.small > button { min-height: calc(var(--control-small) - 6px); padding-inline: 11px; font-size: 14px; }
+@media (max-width: 420px) { .seg span, .seg > button { padding-inline: 10px; } }
+@media (max-width: 350px) { .seg span, .seg > button { padding-inline: 5px; font-size: 14px; } }
+
+/* Checkboxes, radio buttons and switches ------------------------------ */
+
+:where(input[type="checkbox"], input[type="radio"]) {
+    appearance: none;
+    box-sizing: border-box;
+    flex: none;
+    display: inline-grid;
+    place-content: center;
+    width: var(--check);
+    height: var(--check);
+    margin: 0;
+    border: 1.5px solid var(--control-line);
+    border-radius: 6px;
+    background: var(--field);
+    vertical-align: -0.28em;
+    cursor: pointer;
+}
+:where(input[type="radio"]) { border-radius: 50%; }
+:where(input[type="checkbox"], input[type="radio"]):where(:checked, :indeterminate) { border-color: var(--accent); background: var(--accent); }
+/* A radio group with nothing picked also counts as indeterminate. */
+:where(input[type="radio"]:indeterminate) { border-color: var(--control-line); background: var(--field); }
+:where(input[type="checkbox"], input[type="radio"])::before { content: ""; box-sizing: border-box; opacity: 0; }
+:where(input[type="checkbox"], input[type="radio"]:checked):where(:checked, :indeterminate)::before { opacity: 1; }
+:where(input[type="checkbox"])::before {
+    width: 6px;
+    height: 11px;
+    border: solid var(--on-accent);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+}
+:where(input[type="checkbox"]:indeterminate)::before { width: 10px; height: 2px; border-width: 0 0 2px; transform: none; }
+:where(input[type="radio"])::before { width: 8px; height: 8px; border-radius: 50%; background: var(--on-accent); }
+
+:where(input[type="checkbox"][role="switch"]) { display: inline-flex; align-items: center; place-content: normal; width: 46px; height: 28px; border-radius: 999px; }
+:where(input[type="checkbox"][role="switch"])::before {
+    width: 16px;
+    height: 16px;
+    margin-inline: 5px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--control-line);
+    opacity: 1;
+    transform: none;
+}
+:where(input[type="checkbox"][role="switch"]:checked)::before { background: var(--on-accent); transform: translateX(17px) scale(1.25); }
+
+/* A checkbox or radio button with its label. Clicking either one works. */
+.choice { display: flex; align-items: center; gap: 10px; min-height: var(--control); font-size: 16px; line-height: 1.35; cursor: pointer; }
+.choice small { display: block; color: var(--secondary-text); font-size: 14px; }
+.choice:has(> :disabled) { color: var(--secondary-text); cursor: default; }
+
+/* Numbers ------------------------------------------------------------- */
+
+.stepper { flex: none; display: inline-flex; align-items: center; border-radius: 999px; background: var(--pill-bg); }
+.stepper > button { width: calc(var(--control) + 2px); padding: 0; background: transparent; }
+.stepper > button > .icon { width: 18px; height: 18px; stroke-width: 2.2; }
+.stepper > input { width: 2.6em; padding: 0; border: 0; background: none; font-weight: 600; text-align: center; }
+.stepper > input:focus-visible { border-radius: 8px; }
+
+:where(input[type="range"]) {
+    --p: 0;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: var(--control);
+    margin: 0;
+    background: none;
+    cursor: pointer;
+}
+:where(input[type="range"])::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, var(--accent) calc(var(--p) * (100% - var(--thumb)) + var(--thumb) / 2), var(--line-strong) 0);
+}
+:where(input[type="range"])::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line-strong); }
+:where(input[type="range"])::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
+:where(input[type="range"])::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: var(--thumb);
+    height: var(--thumb);
+    margin-top: calc((6px - var(--thumb)) / 2);
+    border: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: none; /* iOS adds one. */
+}
+:where(input[type="range"])::-moz-range-thumb { width: var(--thumb); height: var(--thumb); border: 0; border-radius: 50%; background: var(--accent); }
+:where(output) { font-variant-numeric: tabular-nums; }
+
+/* A slider with its label before it and its value after it. */
+.slider { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; font-size: 15px; }
+.slider > output { min-width: 3em; color: var(--secondary-text); text-align: right; }
+
+/* Lists --------------------------------------------------------------- */
+
+/* A title, a group, then a hint. */
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.stack > .hint { padding-inline: 16px; }
+.group-title { padding-inline: 16px; font-family: inherit; font-size: 14px; font-weight: 600; letter-spacing: normal; line-height: 1.4; color: var(--secondary-text); }
+
+.group { margin: 0; padding: 0; border-radius: 12px; background: var(--surface); list-style: none; overflow: clip; }
+.group > * { position: relative; margin: 0; }
+.group:not(.empty) > :not([hidden]) ~ :not([hidden])::before {
+    content: "";
+    position: absolute;
+    inset: 0 16px auto;
+    border-top: 1px solid var(--line);
+    pointer-events: none;
+}
+.cell {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: var(--row);
+    padding: 6px 16px;
+    border-radius: 0;
+    background: transparent;
+    color: var(--primary-text);
+    font-size: 16px;
+    line-height: 1.35;
+    text-align: left;
+    text-decoration: none;
+    white-space: normal;
+}
+.cell:focus-visible { outline-offset: -3px; border-radius: 12px; }
+.cell > .label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cell small { display: block; color: var(--secondary-text); font-size: 14px; }
+.cell > .value { color: var(--secondary-text); font-variant-numeric: tabular-nums; text-align: right; }
+.cell > img { flex: none; width: 36px; height: 36px; border-radius: 8px; }
+.cell > .icon { color: var(--control-text); }
+.cell > .icon-only { margin-right: -8px; }
+.cell > .icon-only + .icon-only { margin-left: -8px; }
+label.cell { cursor: pointer; }
+@media (hover: hover) {
+    a.cell:hover, button.cell:not(:disabled):hover, label.cell:hover, summary.cell:hover { background: var(--pill-bg); text-decoration: none; }
+}
+/* Links to another page get an arrow. */
+a.cell::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 3px; border: solid var(--control-line); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.cell.action { color: var(--accent); font-weight: 600; }
+.cell.action > .icon { color: inherit; }
+.cell.danger, .cell.danger > .icon { color: var(--danger); }
+.cell[aria-current]:not([aria-current="false"]) { background: var(--accent-soft); }
+.cell[aria-current]:not([aria-current="false"]) > .label { font-weight: 600; }
+/* Fields lose their box in a row, and their text lines up on the right. */
+.cell > select, .cell > input:where([type="text"], [type="number"], [type="date"], [type="time"]) {
+    flex: 0 1 auto;
+    width: auto;
+    padding-left: 8px;
+    border-color: transparent;
+    background-color: transparent;
+    color: var(--control-text);
+    text-align: right;
+    text-align-last: right;
+}
+.cell > select { margin-right: -10px; }
+
+/* Nothing to show yet. */
+.empty { display: grid; justify-items: center; gap: 6px; padding: 32px 20px; color: var(--secondary-text); font-size: 15px; line-height: 1.45; text-align: center; }
+.empty > .icon { width: 32px; height: 32px; margin-bottom: 4px; stroke-width: 1.5; }
+.empty > b { color: var(--primary-text); font-size: 17px; font-weight: 600; }
+.empty > button { margin-top: 10px; }
+
+/* Table: rows to compare or sort. Wide ones scroll inside .table-scroll. */
+.table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.35; }
+.table th, .table td { height: var(--row); padding: 4px 12px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; }
+.table :is(th, td):first-child { padding-left: 0; }
+.table :is(th, td):last-child { padding-right: 0; }
+.table thead th { height: auto; color: var(--secondary-text); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.table tbody th { font-weight: 500; }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.table thead button { min-height: var(--control); padding: 0; border-radius: 4px; background: none; color: inherit; font-size: inherit; font-weight: inherit; }
+.table thead .num button { flex-direction: row-reverse; }
+.table thead button:hover { color: var(--primary-text); }
+.table thead button::after { content: ""; width: 6px; height: 6px; margin-left: 2px; border: solid; border-width: 0 2px 2px 0; opacity: 0; transform: translateY(-2px) rotate(45deg); }
+.table [aria-sort] button { color: var(--primary-text); }
+.table [aria-sort] button::after { opacity: 1; }
+.table [aria-sort="ascending"] button::after { transform: translateY(2px) rotate(225deg); }
+.table-scroll { overflow-x: auto; }
+
+/* Disclosure ---------------------------------------------------------- */
+
+:where(summary) { display: flex; align-items: center; gap: 9px; min-height: var(--control); border-radius: 6px; font-size: 15px; font-weight: 600; list-style: none; cursor: pointer; }
+:where(summary)::-webkit-details-marker { display: none; }
+:where(summary)::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 2px; border: solid var(--control-line); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+:where(details[open] > summary)::before { transform: rotate(135deg); }
+
+/* Menus, popovers and tooltips ---------------------------------------- */
+
+.popover, .menu {
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(340px, calc(100vw - 24px));
+    margin: 0;
+    padding: 16px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--surface-solid);
+    box-shadow: var(--float);
+    color: var(--primary-text);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.45;
+    text-align: left;
+    white-space: normal;
+}
+.menu { min-width: 200px; padding: 5px; }
+/* Opens under the button that has its popovertarget, or above if there's no room. */
+.popover[popover], .menu[popover] { position: fixed; inset: auto; margin-block: 6px; position-area: bottom span-right; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
+.end[popover] { position-area: bottom span-left; }
+@supports not (position-area: bottom) {
+    .popover[popover], .menu[popover] { inset: auto 12px max(12px, env(safe-area-inset-bottom)); margin: 0 auto; }
+}
+.menu > button, .menu > a {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    min-height: var(--control);
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    align-items: center;
+}
+.menu > :is(button, a) > .icon:first-child { margin-left: -2px; }
+.menu > :is(button, a):is(:hover, :focus-visible) { background: var(--pill-bg); text-decoration: none; }
+.menu > :is(button, a):focus-visible { outline-offset: -2px; }
+.menu > .danger { color: var(--danger); }
+.menu > :is(button, a) > kbd { margin-left: auto; }
+.menu > hr { width: auto; margin: 5px 12px; border: 0; border-top: 1px solid var(--line); }
+
+/* The name of an icon button, on hover and keyboard focus. */
+@supports (anchor-scope: --tip) {
+    [data-tip] { anchor-name: --tip; anchor-scope: --tip; }
+    [data-tip]::after {
+        content: attr(data-tip) / "";
+        position: fixed;
+        position-anchor: --tip;
+        position-area: bottom;
+        position-try-fallbacks: flip-block;
+        z-index: 10;
+        width: max-content;
+        margin: 6px;
+        padding: 5px 9px;
+        border-radius: 8px;
+        background: var(--surface-solid);
+        box-shadow: var(--float);
+        color: var(--primary-text);
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.35;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+    [data-tip]:focus-visible::after { opacity: 1; visibility: visible; }
+    @media (hover: hover) { [data-tip]:hover::after { opacity: 1; visibility: visible; transition: opacity 0.12s ease 0.4s, visibility 0s 0.4s; } }
+}
+
+:where(kbd) { display: inline-block; min-width: 1.7em; padding: 2px 5px; border-radius: 5px; background: var(--pill-bg); color: var(--control-text); font-family: inherit; font-size: 13px; line-height: 1.3; text-align: center; }
+
+/* Dialogs ------------------------------------------------------------- */
+
+:where(dialog) {
+    box-sizing: border-box;
+    width: min(440px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 24px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--background);
+    box-shadow: var(--float);
+    color: var(--primary-text);
+    font-size: 16px;
+    line-height: 1.45;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+:where(dialog)::backdrop { background: rgb(0 0 0 / 0.4); }
+dialog:focus-visible { outline: none; }
+:where(dialog[open], dialog > form) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+:where(dialog) h2 { font-size: 22px; line-height: 1.15; }
+:where(dialog) h2 + p { margin-top: -8px; color: var(--subtitle-text); }
+:where(dialog) .actions { justify-content: flex-end; }
+html:has(dialog:modal) { overflow: hidden; }
+
+/* A form or a long dialog. On phones it sits at the bottom, at full width. */
+@media (max-width: 600px) {
+    dialog.sheet { width: 100%; max-width: none; margin: auto 0 0; padding: 22px 16px max(16px, env(safe-area-inset-bottom)); border-radius: 12px 12px 0 0; }
+    dialog.sheet .actions > * { flex: 1; }
+}
+
+/* Messages and progress ----------------------------------------------- */
+
+/* A message in the page. It stays until the thing it's about changes. */
+.notice {
+    --tone: var(--accent);
+    display: flex;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--tone) 12%, transparent);
+    color: var(--primary-text);
+    font-size: 15px;
+    line-height: 1.4;
+}
+.notice > .icon { color: var(--tone); }
+.notice > div { flex: 1; min-width: 0; }
+.notice.success { --tone: var(--emerald); }
+.notice.warning { --tone: var(--topaz); }
+.notice.danger { --tone: var(--danger); }
+
+/* A short message over the page that goes away. toast() in system-ui.js makes it. */
+.toast[popover] {
+    box-sizing: border-box;
+    position: fixed;
+    inset: auto 0 max(20px, env(safe-area-inset-bottom));
+    width: max-content;
+    max-width: min(480px, calc(100vw - 24px));
+    min-height: 44px;
+    margin: 0 auto;
+    padding: 6px 20px;
+    border: 0;
+    border-radius: 22px;
+    background: var(--surface-solid);
+    box-shadow: var(--float);
+    color: var(--primary-text);
+    font-size: 15px;
+    line-height: 1.35;
+}
+.toast:popover-open { display: flex; align-items: center; gap: 8px; }
+.toast > button { margin-right: -14px; padding-inline: 12px; background: none; color: var(--accent); font-weight: 600; }
+
+:where(progress) {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 8px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--line-strong);
+    overflow: hidden;
+}
+:where(progress)::-webkit-progress-bar { background: none; }
+:where(progress)::-webkit-progress-value { border-radius: 4px; background: var(--accent); }
+:where(progress)::-moz-progress-bar { border-radius: 4px; background: var(--accent); }
+:where(progress:indeterminate) { background: linear-gradient(to right, transparent, var(--accent), transparent) 0 0 / 50% 100% no-repeat var(--line-strong); animation: ui-slide 1.4s ease-in-out infinite; }
+:where(progress:indeterminate)::-moz-progress-bar { background: none; }
+@keyframes ui-slide { from { background-position: -100% 0; } to { background-position: 200% 0; } }
+
+/* Motion -------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    :where(button, .pill, .cell, .drop, .seg span) { transition: background-color 0.15s ease, color 0.15s ease; }
+    :where(input[type="checkbox"], input[type="radio"]) { transition: background-color 0.15s ease, border-color 0.15s ease; }
+    :where(input[type="checkbox"][role="switch"])::before { transition: transform 0.18s ease, background-color 0.18s ease; }
+    :where(summary)::before { transition: transform 0.15s ease; }
+    :where(progress)::-webkit-progress-value { transition: width 0.25s ease; }
+
+    :where(dialog, .popover, .menu, .toast) { transition: opacity 0.18s ease, transform 0.18s ease, display 0.18s allow-discrete, overlay 0.18s allow-discrete; }
+    :where(dialog:not([open])), :where(.popover, .menu)[popover]:not(:popover-open), .toast:not(:popover-open) { opacity: 0; }
+    :where(dialog:not([open])), .toast:not(:popover-open) { transform: translateY(10px); }
+    @starting-style {
+        :where(dialog[open]), :where(.popover, .menu):popover-open, .toast:popover-open { opacity: 0; }
+        :where(dialog[open]), .toast:popover-open { transform: translateY(10px); }
+    }
+}
+
+/* Windows high contrast mode drops background colors, so use the browser's own controls. */
+@media (forced-colors: active) {
+    :where(input[type="checkbox"], input[type="radio"], input[type="range"], progress) { appearance: auto; }
+    :where(input[type="checkbox"], input[type="radio"])::before { content: none; }
+    :where(button, .pill, .seg, .stepper, .group, .menu, .popover, .toast, .notice) { border: 1px solid; }
+    .seg :checked + span, .seg > button[aria-selected="true"], button[aria-pressed="true"] { outline: 2px solid Highlight; }
+}

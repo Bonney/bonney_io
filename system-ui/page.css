@@ -1,0 +1,75 @@
+/* Layout for /system-ui/. The controls themselves are in /src/styles/system-ui.css,
+   so don't style one here: if an example looks wrong, fix it there. */
+
+#system-ui code { overflow-wrap: anywhere; }
+#system-ui pre code { overflow-wrap: normal; }
+#system-ui .app-head { padding-bottom: 20px; }
+.inset { margin-inline: var(--inset); }
+#system-ui [id] { scroll-margin-top: 76px; }
+
+/* The color picker stays at the top, so you can try each theme on any part. */
+.theme-bar { position: sticky; top: 0; z-index: 2; padding: 8px calc(var(--inset) - 3px); background: var(--background); box-shadow: 0 0 0 100vmax var(--background); clip-path: inset(0 -100vmax); }
+
+.rules { display: flex; flex-direction: column; gap: 12px; padding: 0 var(--inset); list-style: none; }
+.rules li { color: var(--subtitle-text); font-size: 16px; line-height: 1.45; }
+.rules b { color: var(--primary-text); font-weight: 600; }
+.part-title { margin: 40px 0 8px; padding-inline: var(--inset); font-size: 22px; }
+#basics .hint { margin-top: 12px; }
+
+/* Showcase */
+.part { gap: 12px; }
+.part + .part { margin-top: 56px; }
+.part > h3 { padding-inline: var(--inset); font-size: 24px; }
+.part > p { padding-inline: var(--inset); color: var(--subtitle-text); font-size: 16px; line-height: 1.45; }
+.part > .markup + p { margin-top: 20px; }
+.specimen { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 16px; margin: 0; padding: 28px calc(var(--inset) - 1px); border: 1px solid var(--line); border-radius: 12px; font-size: 16px; }
+.specimen > :where(div, section, details, progress, .notice) { width: 100%; }
+.specimen > .seg { width: auto; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); align-items: start; gap: 20px 28px; }
+.columns:has(> .group) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: stretch; gap: 16px; }
+.columns > .empty { align-content: center; }
+.markup { margin-top: -6px; padding-inline: var(--inset); }
+.markup > summary { color: var(--secondary-text); font-weight: 400; }
+.markup > pre { margin-top: 4px; max-height: 420px; }
+.icon-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); justify-items: stretch; gap: 20px 8px; list-style: none; }
+.icon-grid li { display: grid; justify-items: center; gap: 6px; color: var(--secondary-text); font-size: 13px; }
+.icon-grid .icon { width: 24px; height: 24px; color: var(--primary-text); }
+@media (max-width: 600px) { .specimen { padding: 20px 14px; } }
+
+/* Demos */
+.demos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 860px) { .demos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .demos .full-row { grid-column: 1 / -1; } }
+.demo { display: flex; flex-direction: column; gap: 18px; min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 12px; }
+@media (max-width: 600px) { .demo { padding: 20px 14px; } }
+.demo > header h3 { font-size: 22px; }
+.demo > header p { margin-top: 2px; color: var(--secondary-text); font-size: 15px; }
+.demo .stack { gap: 12px; }
+.demo .stack > .hint { padding-inline: 2px; }
+#fb-done:focus-visible { outline: none; }
+
+.adder { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.packed { display: grid; gap: 6px; margin-top: 4px; }
+#pk-list .choice { flex: 1; min-width: 0; min-height: calc(var(--row) - 12px); overflow-wrap: anywhere; }
+#pk-list :checked + span { color: var(--secondary-text); text-decoration: line-through; }
+
+.player { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.now { display: flex; align-items: center; gap: 14px; }
+.now img { border-radius: 14px; }
+.now b, .now span { display: block; }
+.now b { font-size: 17px; font-weight: 600; line-height: 1.3; }
+.now span, .times { color: var(--secondary-text); font-size: 14px; }
+.times { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.transport { display: grid; grid-template-columns: 1fr auto auto auto 1fr; align-items: center; gap: 10px; }
+.transport .speed { justify-self: start; width: 88px; }
+.transport #pl-sleep { justify-self: end; }
+.transport #pl-play { width: 56px; min-height: 56px; }
+.transport #pl-play .icon { width: 26px; height: 26px; }
+#pl-notes { font-size: 16px; line-height: 1.5; color: var(--subtitle-text); }
+
+.deck-bar > .affix { flex: 1 1 200px; max-width: 320px; width: auto; }
+.deck-bar > select { width: auto; }
+#dk-table td:last-child { width: 1%; }
+#dk-table tbody small { display: block; color: var(--secondary-text); font-size: 14px; font-weight: 400; }
+@media (max-width: 600px) { #dk-table .wide-only { display: none; } #dk-table :is(th, td) { padding-inline: 4px; } #dk-table :is(th, td):first-child { padding-left: 0; } }
+
+.prose.changes { margin-top: 28px; }

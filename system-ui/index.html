@@ -1,0 +1,665 @@
+---
+layout: base
+title: System UI
+description: "How buttons, fields, pickers, lists and other controls look and behave on bonney.cc."
+noindex: true
+---
+<link rel="stylesheet" href="/src/styles/app-page.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="/src/styles/system-ui.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="/system-ui/page.css?v={{ site.time | date: '%s' }}">
+<!-- Real app themes, for the color picker at the top. -->
+<link rel="stylesheet" href="/acadia/acadia.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="/wotter/wotter.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="/pips/theme.css?v={{ site.time | date: '%s' }}" id="pips-theme" disabled>
+
+<div id="system-ui">
+
+<header class="app-head">
+    <h1>System UI</h1>
+    <p class="lead">How buttons, fields, pickers, lists and other controls look and behave on bonney.cc. Every example on this page works. Colors, type and page layout are in the <a href="/design.html">design system</a>.</p>
+    <nav class="app-nav" aria-label="On this page">
+        <a href="#basics">Basics</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#demos">Demos</a>
+        <a href="#using-it">Using it</a>
+    </nav>
+</header>
+
+<div class="theme-bar">
+    <div class="seg" role="radiogroup" aria-label="Page colors" id="themes">
+        <label><input type="radio" name="theme" value="" checked><span>Site</span></label>
+        <label><input type="radio" name="theme" value="acadia"><span>Acadia</span></label>
+        <label><input type="radio" name="theme" value="wotter"><span>Wotter</span></label>
+        <label><input type="radio" name="theme" value="pips"><span>Pips</span></label>
+    </div>
+</div>
+
+<section class="section" id="basics">
+    <h2 class="section-title">Basics</h2>
+    <ul class="rules">
+        <li><b>Start with the HTML element.</b> A plain <code>&lt;button&gt;</code>, <code>&lt;select&gt;</code> or <code>&lt;input&gt;</code> already has the right style. Add a class only for a variation.</li>
+        <li><b>Shape says what a control does.</b> Things you press are pills. Things you type in have 8px corners. Lists, menus and dialogs have 12px corners.</li>
+        <li><b>One strong button per view.</b> It&rsquo;s the main action. A dialog counts as its own view.</li>
+        <li><b>Only floating things have shadows.</b> That&rsquo;s menus, popovers, tooltips, dialogs and toasts.</li>
+        <li><b>Color is never the only sign.</b> Anything selected, wrong or destructive also has a shape, an icon or words.</li>
+        <li><b>Apply changes right away.</b> Use a Save button only when the changes have to happen together.</li>
+        <li><b>Offer Undo instead of asking first.</b> Ask only when something can&rsquo;t be undone.</li>
+    </ul>
+
+    <h3 class="part-title">Sizes</h3>
+    <div class="table-scroll inset">
+        <table class="table">
+            <thead><tr><th scope="col">Part</th><th scope="col">Mouse</th><th scope="col">Touch</th><th scope="col">Variable</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Button, field or picker</th><td>36px</td><td>44px</td><td><code>--control</code></td></tr>
+                <tr><th scope="row">Small button or picker</th><td>30px</td><td>44px</td><td><code>--control-small</code></td></tr>
+                <tr><th scope="row">Row in a list or table</th><td>48px</td><td>56px</td><td><code>--row</code></td></tr>
+                <tr><th scope="row">Text in a field</th><td>16px</td><td>16px</td><td></td></tr>
+                <tr><th scope="row">Text on a button</th><td>15px</td><td>15px</td><td></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="hint inset">The sizes switch with <code>pointer: coarse</code>, so an iPad with a trackpad gets the mouse sizes. Field text stays at 16px because iOS zooms in on anything smaller.</p>
+
+    <h3 class="part-title">States</h3>
+    <div class="table-scroll inset">
+        <table class="table">
+            <thead><tr><th scope="col">State</th><th scope="col">Look</th><th scope="col">Set it with</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Hover</th><td>Darker background</td><td>Automatic, and off for touch</td></tr>
+                <tr><th scope="row">Keyboard focus</th><td>2px accent ring</td><td>Automatic</td></tr>
+                <tr><th scope="row">On</th><td>Accent tint and ring</td><td><code>aria-pressed="true"</code></td></tr>
+                <tr><th scope="row">Current</th><td>Accent tint, bold label</td><td><code>aria-current="true"</code></td></tr>
+                <tr><th scope="row">Busy</th><td>Spinner in place of the label</td><td><code>aria-busy="true"</code></td></tr>
+                <tr><th scope="row">Invalid</th><td>Red border and a message</td><td><code>aria-invalid="true"</code></td></tr>
+                <tr><th scope="row">Disabled</th><td>45% opacity</td><td><code>disabled</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3 class="part-title">Which control to use</h3>
+    <div class="table-scroll inset">
+        <table class="table">
+            <thead><tr><th scope="col">To choose</th><th scope="col">Use</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">On or off, right away</th><td>Switch</td></tr>
+                <tr><th scope="row">On or off, in a form you submit</th><td>Checkbox</td></tr>
+                <tr><th scope="row">One of two to four short options</th><td>Segmented control</td></tr>
+                <tr><th scope="row">One of a few options that need explaining</th><td>Radio buttons</td></tr>
+                <tr><th scope="row">One of a longer list</th><td>Select</td></tr>
+                <tr><th scope="row">Any number of options</th><td>Checkboxes, or a row of on and off buttons</td></tr>
+                <tr><th scope="row">A small whole number</th><td>Stepper</td></tr>
+                <tr><th scope="row">A rough amount in a range</th><td>Slider</td></tr>
+                <tr><th scope="row">A date or time</th><td>The browser&rsquo;s date and time inputs</td></tr>
+                <tr><th scope="row">An action, from three or more</th><td>Menu</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="section" id="showcase">
+    <h2 class="section-title">Showcase</h2>
+    <p class="section-intro">Each part has its rules, a working example and the markup for that example.</p>
+
+    <article class="part" id="buttons">
+        <h3>Buttons</h3>
+        <p>Start the label with a verb, such as &ldquo;Add spell&rdquo;. Use <code>.strong</code> for the main action, <code>.quiet</code> for minor ones and <code>.danger</code> for anything that deletes. A link that looks like a button has the class <code>.pill</code>.</p>
+{% capture code %}
+<div class="actions">
+    <button type="button" class="strong">Save</button>
+    <button type="button">Duplicate</button>
+    <button type="button" class="quiet">Cancel</button>
+    <button type="button" class="danger">Delete</button>
+    <button type="button" class="strong danger">Delete deck</button>
+    <a class="pill" href="#buttons">Open Pips &rarr;</a>
+</div>
+<div class="actions">
+    <button type="button"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#plus"/></svg>Add spell</button>
+    <button type="button" class="small">Small</button>
+    <button type="button" disabled>Disabled</button>
+    <button type="button" class="strong" aria-busy="true">Importing</button>
+    <span>or <button type="button" class="link">start over</button></span>
+</div>
+{% endcapture %}
+{% include specimen.html code=code %}
+
+        <p>Icon buttons need an <code>aria-label</code>. Use <code>data-tip</code> to show the name on hover and keyboard focus. Buttons that stay on use <code>aria-pressed</code>.</p>
+{% capture code %}
+<div class="actions">
+    <button type="button" class="icon-only" aria-label="Share" data-tip="Share"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#share"/></svg></button>
+    <button type="button" class="icon-only quiet" aria-label="Edit" data-tip="Edit"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#edit"/></svg></button>
+    <button type="button" class="icon-only quiet danger" aria-label="Delete" data-tip="Delete"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#trash"/></svg></button>
+    <span class="spacer"></span>
+    <button type="button" aria-pressed="true">Creatures</button>
+    <button type="button" aria-pressed="false">Instants</button>
+    <button type="button" aria-pressed="false">Lands</button>
+</div>
+{% endcapture %}
+{% include specimen.html code=code %}
+    </article>
+
+    <article class="part" id="fields">
+        <h3>Text fields</h3>
+        <p>Every field has a label above it that stays visible. A placeholder is only an example of what to type. Hints go below the field. An error replaces the hint and says how to fix the problem.</p>
+{% capture code %}
+<div class="fields">
+    <div class="field">
+        <label for="f-name">Deck name</label>
+        <input id="f-name" type="text" placeholder="Izzet Spells" autocomplete="off">
+    </div>
+    <div class="field-row">
+        <div class="field">
+            <label for="f-mail">Email</label>
+            <input id="f-mail" type="email" value="sam@example" aria-invalid="true" aria-describedby="f-mail-error">
+            <p class="error" id="f-mail-error">Enter a full address, like sam@example.com.</p>
+        </div>
+        <div class="field">
+            <label for="f-size">Bottle size</label>
+            <label class="affix"><input id="f-size" type="number" inputmode="numeric" value="24" min="1" aria-describedby="f-size-hint"> oz</label>
+            <p class="hint" id="f-size-hint">Printed on the bottom of most bottles.</p>
+        </div>
+    </div>
+    <div class="field">
+        <label for="f-notes">Notes</label>
+        <textarea id="f-notes" rows="3"></textarea>
+    </div>
+    <label class="affix"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#search"/></svg><input type="search" aria-label="Search cards" placeholder="Search cards"></label>
+</div>
+{% endcapture %}
+{% include specimen.html code=code %}
+    </article>
+
+    <article class="part" id="pickers">
+        <h3>Pickers</h3>
+        <p>A segmented control shows every option at once, so keep the labels to a word or two. If they don&rsquo;t fit at 375px wide, use a select. Dates, times and colors open the browser&rsquo;s own picker.</p>
+{% capture code %}
+<div class="fields">
+    <fieldset class="field">
+        <legend>Format</legend>
+        <div class="seg">
+            <label><input type="radio" name="p-format" checked><span>Limited</span></label>
+            <label><input type="radio" name="p-format"><span>Constructed</span></label>
+            <label><input type="radio" name="p-format"><span>Commander</span></label>
+        </div>
+    </fieldset>
+    <div class="field-row">
+        <div class="field">
+            <label for="p-sort">Sort by</label>
+            <select id="p-sort"><option>Newest</option><option>Name</option><option>Mana value</option></select>
+        </div>
+        <div class="field">
+            <label for="p-date">Date</label>
+            <input id="p-date" type="date" value="2026-12-17">
+        </div>
+        <div class="field">
+            <label for="p-time">Reminder</label>
+            <input id="p-time" type="time" value="08:30">
+        </div>
+        <div class="field">
+            <label for="p-color">Player color</label>
+            <input id="p-color" type="color" value="#d9822b">
+        </div>
+    </div>
+    <label class="drop">
+        <svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#image"/></svg>
+        <b>Choose an image</b>
+        <span>Or drop one here. PNG or JPEG.</span>
+        <input type="file" accept="image/png, image/jpeg">
+    </label>
+</div>
+{% endcapture %}
+{% include specimen.html code=code %}
+    </article>
+
+    <article class="part" id="choices">
+        <h3>Checkboxes, radio buttons and switches</h3>
+        <p>Put the control and its text in one <code>.choice</code> label, so clicking the text works too. Write the label for the &ldquo;on&rdquo; state: &ldquo;Show artwork&rdquo;, not &ldquo;Hide artwork&rdquo;. A switch is a checkbox with <code>role="switch"</code>.</p>
+{% capture code %}
+<div class="columns">
+    <fieldset class="field">
+        <legend>Include</legend>
+        <label class="choice"><input type="checkbox" checked> Artwork</label>
+        <label class="choice"><input type="checkbox"> Show notes</label>
+        <label class="choice"><input type="checkbox" disabled> Transcript</label>
+    </fieldset>
+    <fieldset class="field">
+        <legend>Assume you&rsquo;re</legend>
+        <label class="choice"><input type="radio" name="c-turn" checked> <span>On the play<small>You skip your first draw.</small></span></label>
+        <label class="choice"><input type="radio" name="c-turn"> <span>On the draw<small>You see one more card.</small></span></label>
+    </fieldset>
+    <fieldset class="field">
+        <legend>While playing</legend>
+        <label class="choice"><input type="checkbox" role="switch" checked> Keep screen on</label>
+        <label class="choice"><input type="checkbox" role="switch"> Play sounds</label>
+    </fieldset>
+</div>
+{% endcapture %}
+{% include specimen.html code=code %}
+    </article>
+
+    <article class="part" id="numbers">
+        <h3>Numbers</h3>
+        <p>People can type in a stepper as well as press its buttons. If they leave it empty, the last number comes back. Always show a slider&rsquo;s value. If the exact number matters, use a stepper or a field instead.</p>
+{% capture code %}
+<div class="fields">
+    <div class="field">
+        <label for="n-lands">Lands</label>
+        <div class="stepper">
+            <button type="button" data-step="-1" aria-label="One fewer land"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#minus"/></svg></button>
+            <input id="n-lands" type="number" inputmode="numeric" value="17" min="0" max="20">
+            <button type="button" data-step="1" aria-label="One more land"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#plus"/></svg></button>
+        </div>
+    </div>
+    <div class="slider">
+        <label for="n-volume">Volume</label>
+        <input id="n-volume" type="range" value="60">
+        <output for="n-volume" data-unit="%">60%</output>
+    </div>
+</div>
+{% endcapture %}
+{% include specimen.html code=code %}
+    </article>
+
+    <article class="part" id="lists">
+        <h3>Lists</h3>
+        <p>Use a <code>.group</code> of <code>.cell</code> rows for settings, navigation and things people pick from. A row can be a link, a button, a label around one control, or plain. Links to another page get an arrow. Don&rsquo;t put a group inside a card.</p>
+{% capture code %}
+<section class="stack">
+    <h4 class="group-title">Playback</h4>
+    <div class="group">
+        <label class="cell"><span class="label">Skip silence<small>Shortens pauses between words</small></span><input type="checkbox" role="switch" checked></label>
+        <label class="cell"><span class="label">Skip back</span><select><option>10 seconds</option><option selected>15 seconds</option><option>30 seconds</option></select></label>
+        <div class="cell"><span class="label">Downloads</span><span class="value">1.2 GB</span></div>
+        <a class="cell" href="#lists"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#timer"/></svg><span class="label">Sleep timer</span><span class="value">Off</span></a>
+        <button type="button" class="cell danger"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#trash"/></svg>Remove all downloads</button>
+    </div>
+    <p class="hint">Downloads are stored on this device.</p>
+</section>
+{% endcapture %}
+{% include specimen.html code=code %}
+
+        <p>Mark the current row with <code>aria-current</code>. When a list has nothing in it, say what goes there and give a way to add it.</p>
+{% capture code %}
+<div class="columns">
+    <ul class="group">
+        <li><a class="cell" href="#lists" aria-current="true"><img src="/src/images/Acadia-iOS.png" alt=""><span class="label">Acadia<small>Podcasts</small></span></a></li>
+        <li><a class="cell" href="#lists"><img src="/src/images/Wotter-iOS.png" alt=""><span class="label">Wotter<small>Water</small></span></a></li>
+        <li><a class="cell" href="#lists"><img src="/src/images/Pips-iOS.png" alt=""><span class="label">Pips<small>Mana bases</small></span></a></li>
+    </ul>
+    <div class="group empty">
+        <svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#list"/></svg>
+        <b>No spells yet</b>
+        <p>Add spells to see how many of each land to play.</p>
+        <button type="button" class="strong">Add spell</button>
+    </div>
+</div>
+{% endcapture %}
+{% include specimen.html code=code %}
+    </article>
+
+    <article class="part" id="tables">
+        <h3>Tables</h3>
+        <p>Use a table when people compare values across rows. Numbers go on the right, with the class <code>.num</code>. To make a column sortable, put a button in its heading and set <code>aria-sort</code> on the sorted one. The <a href="#demo-deck">deck demo</a> has a working one.</p>
+{% capture code %}
+<div class="table-scroll">
+    <table class="table">
+        <thead>
+            <tr><th scope="col" aria-sort="ascending"><button type="button">Land</button></th><th scope="col">Makes</th><th scope="col" class="num"><button type="button">Count</button></th></tr>
+        </thead>
+        <tbody>
+            <tr><th scope="row">Island</th><td>Blue</td><td class="num">9</td></tr>
+            <tr><th scope="row">Mountain</th><td>Red</td><td class="num">7</td></tr>
+            <tr><th scope="row">Shivan Reef</th><td>Blue or red</td><td class="num">1</td></tr>
+        </tbody>
+    </table>
+</div>
+{% endcapture %}
+{% include specimen.html code=code %}
+    </article>
+
+    <article class="part" id="tabs">
+        <h3>Tabs and disclosure</h3>
+        <p>Tabs are a segmented control that swaps the content below it. The arrow keys move between them. Use <code>&lt;details&gt;</code> for something most people can skip.</p>
+{% capture code %}
+<div class="seg" role="tablist" aria-label="Episode">
+    <button type="button" role="tab" id="t-notes" aria-controls="t-notes-panel" aria-selected="true">Notes</button>
+    <button type="button" role="tab" id="t-links" aria-controls="t-links-panel" aria-selected="false" tabindex="-1">Links</button>
+</div>
+<div id="t-notes-panel" role="tabpanel" aria-labelledby="t-notes" tabindex="0">A conversation about tide charts and how to read them.</div>
+<div id="t-links-panel" role="tabpanel" aria-labelledby="t-links" tabindex="0" hidden>There are no links for this episode.</div>
+<details>
+    <summary>Import a decklist</summary>
+    <p>Paste a list from Arena, Moxfield or Archidekt.</p>
+</details>
+{% endcapture %}
+{% include specimen.html code=code %}
+    </article>
+
+    <article class="part" id="menus">
+        <h3>Menus and popovers</h3>
+        <p>A menu holds actions. Put destructive ones last, after a line. A popover holds anything else, such as a short explanation. Both use the browser&rsquo;s <code>popover</code> attribute, so they open, close and respond to Escape without a script. Add <code>.end</code> when the button is near the right edge.</p>
+{% capture code %}
+<div class="actions">
+    <button type="button" popovertarget="m-deck">Deck actions</button>
+    <div class="menu" id="m-deck" popover>
+        <button type="button"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#copy"/></svg>Duplicate <kbd>&#8984;D</kbd></button>
+        <button type="button"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#share"/></svg>Share</button>
+        <a href="#menus"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#web"/></svg>Pips website</a>
+        <hr>
+        <button type="button" class="danger"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#trash"/></svg>Delete</button>
+    </div>
+    <span class="spacer"></span>
+    <button type="button" class="icon-only quiet" popovertarget="m-about" aria-label="About this number"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#info"/></svg></button>
+    <div class="popover end" id="m-about" popover>The chance of having the right colors on the turn that matches a spell&rsquo;s mana value.</div>
+</div>
+{% endcapture %}
+{% include specimen.html code=code %}
+    </article>
+
+    <article class="part" id="dialogs">
+        <h3>Dialogs</h3>
+        <p>Use a dialog to confirm something that can&rsquo;t be undone, or for a short form. The title says what will happen, and the button repeats its verb instead of saying &ldquo;OK&rdquo;. The main button goes last. Add <code>.sheet</code> to a form, so it sits at the bottom of the screen on a phone. Put <code>autofocus</code> on Cancel when you&rsquo;re confirming, and on the <code>&lt;dialog&gt;</code> itself for a form.</p>
+{% capture code %}
+<div class="actions">
+    <button type="button" class="danger" command="show-modal" commandfor="d-clear">Clear history&hellip;</button>
+    <button type="button" command="show-modal" commandfor="d-drink">Add a drink&hellip;</button>
+</div>
+
+<dialog id="d-clear" aria-labelledby="d-clear-title" role="alertdialog">
+    <h2 id="d-clear-title">Clear your history?</h2>
+    <p>This deletes 214 drinks from this device. You can&rsquo;t undo it.</p>
+    <div class="actions">
+        <button type="button" command="close" commandfor="d-clear" autofocus>Cancel</button>
+        <button type="button" class="strong danger" command="close" commandfor="d-clear">Clear history</button>
+    </div>
+</dialog>
+
+<dialog id="d-drink" class="sheet" aria-labelledby="d-drink-title" closedby="any" autofocus>
+    <form method="dialog">
+        <h2 id="d-drink-title">Add a drink</h2>
+        <div class="field">
+            <label for="d-kind">Drink</label>
+            <select id="d-kind"><option>Water</option><option>Coffee</option><option>Tea</option></select>
+        </div>
+        <div class="field">
+            <label for="d-amount">Amount</label>
+            <label class="affix"><input id="d-amount" type="number" inputmode="numeric" value="12" min="1"> oz</label>
+        </div>
+        <div class="actions">
+            <button type="button" command="close" commandfor="d-drink">Cancel</button>
+            <button class="strong">Add</button>
+        </div>
+    </form>
+</dialog>
+{% endcapture %}
+{% include specimen.html code=code %}
+    </article>
+
+    <article class="part" id="messages">
+        <h3>Messages and progress</h3>
+        <p>A notice sits in the page, near what it&rsquo;s about, until that changes. A toast is for confirming something that just happened. It goes away after a few seconds, so never put anything important in one. Use a progress bar when you know how much is left, and a spinner when you don&rsquo;t.</p>
+{% capture code %}
+<div class="notice"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#info"/></svg><div>Decks are saved in this browser only.</div></div>
+<div class="notice success"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#success"/></svg><div>Imported 23 spells.</div></div>
+<div class="notice warning"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#warning"/></svg><div>This deck has 58 cards. Most formats need at least 60.</div></div>
+<div class="notice danger" role="alert"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#error"/></svg><div>Couldn&rsquo;t reach Scryfall. Check your connection, then <button type="button" class="link">try again</button>.</div></div>
+<progress value="0.4" aria-label="Downloading"></progress>
+<progress aria-label="Loading"></progress>
+<div class="actions">
+    <span><span class="spinner"></span> Looking up cards&hellip;</span>
+    <span class="spacer"></span>
+    <span class="badge">In beta</span>
+    <span class="badge quiet">Draft</span>
+    <button type="button" id="show-toast">Show a toast</button>
+</div>
+{% endcapture %}
+{% include specimen.html code=code %}
+    </article>
+
+    <article class="part" id="icons">
+        <h3>Icons</h3>
+        <p>The icons are in <code>/src/images/icons.svg</code>. They&rsquo;re 24 &times; 24 line drawings that take the color of the text around them. Use one when it helps people find an action faster. Most buttons only need words.</p>
+        <ul class="specimen icon-grid">
+            {% assign icons = "plus minus close check search more edit trash copy share import image settings list info success warning error play pause back forward timer web" | split: " " %}
+            {% for icon in icons %}<li><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#{{ icon }}"/></svg>{{ icon }}</li>
+            {% endfor %}
+        </ul>
+    </article>
+</section>
+
+<section class="section" id="demos">
+    <h2 class="section-title">Demos</h2>
+    <p class="section-intro">Small examples built from the controls above. They only add CSS for layout. Nothing is saved or sent, and everything resets when you reload.</p>
+
+    <div class="demos wide">
+        <section class="demo" id="demo-game" aria-labelledby="demo-game-title">
+            <header><h3 id="demo-game-title">Game setup</h3><p>Settings that apply right away, with undo.</p></header>
+            <form class="stack" id="game">
+                <div class="group">
+                    <div class="cell">
+                        <label class="label" for="g-players">Players</label>
+                        <div class="stepper">
+                            <button type="button" data-step="-1" aria-label="One fewer player"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#minus"/></svg></button>
+                            <input id="g-players" name="players" type="number" inputmode="numeric" value="4" min="2" max="6">
+                            <button type="button" data-step="1" aria-label="One more player"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#plus"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="cell">
+                        <span class="label" id="g-life">Starting life</span>
+                        <div class="seg" role="radiogroup" aria-labelledby="g-life">
+                            <label><input type="radio" name="life" value="20"><span>20</span></label>
+                            <label><input type="radio" name="life" value="30"><span>30</span></label>
+                            <label><input type="radio" name="life" value="40" checked><span>40</span></label>
+                        </div>
+                    </div>
+                    <label class="cell"><span class="label">Goes first</span><select name="first" id="g-first"></select></label>
+                </div>
+                <div class="group">
+                    <label class="cell"><span class="label">Commander damage<small id="g-damage-note"></small></span><input type="checkbox" role="switch" name="damage" checked></label>
+                    <label class="cell"><span class="label">Keep screen on</span><input type="checkbox" role="switch" name="awake" checked></label>
+                </div>
+                <p class="hint" id="g-summary" aria-live="polite"></p>
+                <div class="actions">
+                    <button type="button" class="quiet" id="g-reset">Reset</button>
+                    <span class="spacer"></span>
+                    <button class="strong">Start game</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="demo" id="demo-list" aria-labelledby="demo-list-title">
+            <header><h3 id="demo-list-title">Packing list</h3><p>Add, check off, filter and delete.</p></header>
+            <div class="stack" id="packing">
+                <form class="adder" id="pk-form">
+                    <input type="text" id="pk-new" aria-label="New item" placeholder="Add an item" autocomplete="off" maxlength="60">
+                    <button class="strong">Add</button>
+                </form>
+                <div class="actions">
+                    <div class="seg small" role="radiogroup" aria-label="Show">
+                        <label><input type="radio" name="pk-show" value="all" checked><span>All</span></label>
+                        <label><input type="radio" name="pk-show" value="todo"><span>To pack</span></label>
+                        <label><input type="radio" name="pk-show" value="done"><span>Packed</span></label>
+                    </div>
+                    <span class="spacer"></span>
+                    <button type="button" class="icon-only small quiet" popovertarget="pk-menu" aria-label="List actions"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#more"/></svg></button>
+                    <div class="menu end" id="pk-menu" popover>
+                        <button type="button" id="pk-all">Check everything</button>
+                        <button type="button" id="pk-none">Uncheck everything</button>
+                        <hr>
+                        <button type="button" class="danger" id="pk-clear">Delete packed items</button>
+                    </div>
+                </div>
+                <ul class="group" id="pk-list"></ul>
+                <div class="group empty" id="pk-empty" hidden><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#list"/></svg><b id="pk-empty-title"></b><p id="pk-empty-text"></p></div>
+                <div class="packed"><progress id="pk-progress" max="1" value="0" aria-labelledby="pk-count"></progress><span class="hint" id="pk-count" aria-live="polite"></span></div>
+            </div>
+        </section>
+
+        <section class="demo" id="demo-player" aria-labelledby="demo-player-title">
+            <header><h3 id="demo-player-title">Podcast player</h3><p>A slider, a menu and tabs. There&rsquo;s no sound.</p></header>
+            <div class="player" id="player">
+                <div class="now">
+                    <img src="/src/images/Acadia-iOS.png" width="64" height="64" alt="">
+                    <div><b>Reading a tide chart</b><span id="pl-chapter"></span></div>
+                </div>
+                <div>
+                    <input type="range" id="pl-seek" min="0" max="1920" value="0" aria-label="Position">
+                    <div class="times"><span id="pl-at"></span><span id="pl-left"></span></div>
+                </div>
+                <div class="transport">
+                    <label class="speed"><span class="visually-hidden">Speed</span><select id="pl-speed"><option value="0.8">0.8&times;</option><option value="1" selected>1&times;</option><option value="1.5">1.5&times;</option><option value="2">2&times;</option></select></label>
+                    <button type="button" class="icon-only quiet" data-skip="-15" aria-label="Back 15 seconds" data-tip="Back 15 seconds"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#back"/></svg></button>
+                    <button type="button" class="icon-only strong" id="pl-play" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#play"/></svg></button>
+                    <button type="button" class="icon-only quiet" data-skip="30" aria-label="Forward 30 seconds" data-tip="Forward 30 seconds"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#forward"/></svg></button>
+                    <button type="button" class="quiet" id="pl-sleep" popovertarget="pl-sleep-menu" aria-label="Sleep timer, off"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#timer"/></svg></button>
+                    <div class="menu end" id="pl-sleep-menu" popover>
+                        <button type="button" data-sleep="15">In 15 minutes</button>
+                        <button type="button" data-sleep="30">In 30 minutes</button>
+                        <button type="button" data-sleep="chapter">At the end of the chapter</button>
+                        <hr>
+                        <button type="button" data-sleep="">Off</button>
+                    </div>
+                </div>
+                <div class="seg full" role="tablist" aria-label="Episode">
+                    <button type="button" role="tab" id="pl-tab-chapters" aria-controls="pl-chapters" aria-selected="true">Chapters</button>
+                    <button type="button" role="tab" id="pl-tab-notes" aria-controls="pl-notes" aria-selected="false" tabindex="-1">Notes</button>
+                </div>
+                <ul class="group" id="pl-chapters" role="tabpanel" aria-labelledby="pl-tab-chapters"></ul>
+                <div id="pl-notes" role="tabpanel" aria-labelledby="pl-tab-notes" tabindex="0" hidden>
+                    <p>A made-up episode about tides: what the numbers on a chart mean, why there are two high tides a day, and how to plan a walk around them.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="demo" id="demo-form" aria-labelledby="demo-form-title">
+            <header><h3 id="demo-form-title">Feedback form</h3><p>Submit it empty to see the errors.</p></header>
+            <form class="fields" id="feedback" novalidate>
+                <fieldset class="field">
+                    <legend>Type</legend>
+                    <div class="seg">
+                        <label><input type="radio" name="kind" value="bug" checked><span>Bug</span></label>
+                        <label><input type="radio" name="kind" value="idea"><span>Idea</span></label>
+                        <label><input type="radio" name="kind" value="question"><span>Question</span></label>
+                    </div>
+                </fieldset>
+                <div class="field">
+                    <label for="fb-app">App</label>
+                    <select id="fb-app" name="app" required aria-describedby="fb-app-error"><option value="">Choose one</option><option>Acadia</option><option>Wotter</option><option>Pips</option><option>Spindown</option></select>
+                    <p class="error" id="fb-app-error"></p>
+                </div>
+                <div class="field">
+                    <label for="fb-mail">Email</label>
+                    <input id="fb-mail" name="email" type="email" required autocomplete="off" placeholder="sam@example.com" aria-describedby="fb-mail-error">
+                    <p class="error" id="fb-mail-error"></p>
+                </div>
+                <div class="field">
+                    <label for="fb-text" id="fb-text-label">What happened?</label>
+                    <textarea id="fb-text" name="text" required maxlength="300" rows="4" aria-describedby="fb-text-error fb-text-count"></textarea>
+                    <p class="error" id="fb-text-error"></p>
+                    <p class="hint" id="fb-text-count"></p>
+                </div>
+                <label class="choice"><input type="checkbox" name="reply" checked> It&rsquo;s OK to email me about this</label>
+                <div class="actions"><button class="strong" id="fb-send">Send feedback</button></div>
+            </form>
+            <div class="fields" id="fb-done" tabindex="-1" hidden>
+                <div class="notice success"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#success"/></svg><div>Thanks! This is a demo, so nothing was sent.</div></div>
+                <div class="actions"><button type="button" id="fb-again">Send more feedback</button></div>
+            </div>
+        </section>
+
+        <section class="demo full-row" id="demo-deck" aria-labelledby="demo-deck-title">
+            <header><h3 id="demo-deck-title">Deck</h3><p>Search, filter and sort a table, with a menu on each row, an edit sheet and a confirmation.</p></header>
+            <div class="stack">
+                <div class="actions deck-bar">
+                    <label class="affix"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#search"/></svg><input type="search" id="dk-search" aria-label="Search cards" placeholder="Search cards" autocomplete="off"></label>
+                    <select id="dk-type" aria-label="Type"><option value="">All types</option><option>Creature</option><option>Instant</option><option>Sorcery</option><option>Land</option></select>
+                    <span class="spacer"></span>
+                    <button type="button" class="quiet danger" id="dk-delete">Delete deck&hellip;</button>
+                </div>
+                <div class="table-scroll" id="dk-table-box">
+                    <table class="table" id="dk-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" aria-sort="ascending"><button type="button" data-sort="name">Card</button></th>
+                                <th scope="col" class="wide-only"><button type="button" data-sort="type">Type</button></th>
+                                <th scope="col" class="num"><button type="button" data-sort="mv">Mana value</button></th>
+                                <th scope="col" class="num"><button type="button" data-sort="qty">Count</button></th>
+                                <th scope="col"><span class="visually-hidden">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="dk-rows"></tbody>
+                    </table>
+                </div>
+                <div class="group empty" id="dk-empty" hidden><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#search"/></svg><b id="dk-empty-title"></b><p id="dk-empty-text"></p><button type="button" id="dk-empty-action"></button></div>
+                <p class="hint" id="dk-summary" aria-live="polite"></p>
+            </div>
+
+            <dialog id="dk-edit" class="sheet" aria-labelledby="dk-edit-title" closedby="any" autofocus>
+                <form method="dialog">
+                    <h2 id="dk-edit-title"></h2>
+                    <div class="field">
+                        <label for="dk-qty">Count</label>
+                        <div class="stepper">
+                            <button type="button" data-step="-1" aria-label="One fewer"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#minus"/></svg></button>
+                            <input id="dk-qty" type="number" inputmode="numeric" min="1" max="20" required>
+                            <button type="button" data-step="1" aria-label="One more"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#plus"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="dk-note">Note</label>
+                        <textarea id="dk-note" rows="3" maxlength="200"></textarea>
+                    </div>
+                    <div class="actions">
+                        <button type="button" command="close" commandfor="dk-edit">Cancel</button>
+                        <button class="strong" value="save">Save</button>
+                    </div>
+                </form>
+            </dialog>
+            <dialog id="dk-confirm" role="alertdialog" aria-labelledby="dk-confirm-title">
+                <h2 id="dk-confirm-title">Delete this deck?</h2>
+                <p>This removes every card in it. You can&rsquo;t undo it.</p>
+                <div class="actions">
+                    <button type="button" command="close" commandfor="dk-confirm" autofocus>Cancel</button>
+                    <button type="button" class="strong danger" id="dk-confirm-go">Delete deck</button>
+                </div>
+            </dialog>
+        </section>
+    </div>
+</section>
+
+<section class="section" id="using-it">
+    <h2 class="section-title">Using it</h2>
+    <div class="prose">
+        <p>On a page with the site header and footer, add these at the top of the content. The script is only needed for steppers, sliders, tabs, menus and toasts.</p>
+        <pre tabindex="0"><code>{% raw %}&lt;link rel="stylesheet" href="/src/styles/system-ui.css?v={{ site.time | date: '%s' }}"&gt;
+&lt;script type="module" src="/src/web-components/system-ui.js?v={{ site.time | date: '%s' }}"&gt;&lt;/script&gt;{% endraw %}</code></pre>
+        <p>A standalone tool links <code>/src/styles/colors.css</code> first, and sets its own font on <code>body</code>.</p>
+        <p>To show a toast from your own script:</p>
+        <pre tabindex="0"><code>import { toast } from '/src/web-components/system-ui.js';
+
+toast('Deleted Socks', { action: 'Undo', onAction: restore });</code></pre>
+        <p>After setting a slider or stepper from a script, call <code>refresh()</code> from the same file. It updates the slider&rsquo;s track and turns the stepper&rsquo;s buttons off at their limits. <code>icon('close')</code> makes an icon for a button you build in a script.</p>
+        <h3>Colors</h3>
+        <p>The controls use the site&rsquo;s color variables, so an app&rsquo;s theme changes them too. Most themes don&rsquo;t need to set the ones below, because they work on any background or follow another color.</p>
+    </div>
+    <div class="table-scroll inset">
+        <table class="table">
+            <thead><tr><th scope="col">Variable</th><th scope="col">Used for</th></tr></thead>
+            <tbody>
+                <tr><th scope="row"><code>--field</code></th><td>Background of fields, checkboxes and radio buttons</td></tr>
+                <tr><th scope="row"><code>--seg-on</code></th><td>The selected segment</td></tr>
+                <tr><th scope="row"><code>--on-accent</code></th><td>Text on a strong button. Follows <code>--background</code></td></tr>
+                <tr><th scope="row"><code>--danger</code></th><td>Destructive actions and errors. Follows <code>--ruby</code></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="prose changes">
+        <h3>Changing it</h3>
+        <p>Change <code>system-ui.css</code> and this page together. If one page needs something different, put that in the page&rsquo;s own CSS. If a second page needs it, move it here and add an example.</p>
+        <p>Pips, Spindown, Commander and the post editor are older than this page and still have their own controls.</p>
+    </div>
+</section>
+
+</div>
+
+<script type="module" src="/system-ui/demos.js?v={{ site.time | date: '%s' }}"></script>

@@ -6,6 +6,7 @@ permalink: /design.html
 noindex: true
 ---
 <link rel="stylesheet" href="/src/styles/app-page.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="/src/styles/system-ui.css?v={{ site.time | date: '%s' }}">
 <style>
 .page code { overflow-wrap: anywhere; }
 .page pre code { overflow-wrap: normal; }
@@ -18,7 +19,7 @@ noindex: true
 .specimen-block.app-head img { margin-inline: 0; }
 </style>
 
-How bonney.cc is styled, and how to add to it. If something isn't covered here, copy what the [home page](/) or [Pips](/pips/) does. The examples use the site's own CSS.
+How bonney.cc is styled, and how to add to it. Buttons, fields, lists and other controls are on their own page, [System UI](/system-ui/). If something isn't covered here, copy what the [home page](/) or [Pips](/pips/) does. The examples use the site's own CSS.
 
 ## Basics
 
@@ -38,6 +39,9 @@ How bonney.cc is styled, and how to add to it. If something isn't covered here, 
 | `src/styles/typography.css` | Default styles for HTML elements. [Test page](/typography.html) |
 | `src/styles/sections.css` | Header, footer, cards, pills, badges, and the home, archive and post pages |
 | `src/styles/app-page.css` | Components for app pages. Only those pages load it |
+| `src/styles/system-ui.css` | Buttons, fields, pickers, lists, menus and dialogs. Only pages with controls load it. [Showcase](/system-ui/) |
+| `src/web-components/system-ui.js` | The script for steppers, sliders, tabs, menus and toasts |
+| `src/images/icons.svg` | Line icons |
 | `<app>/<app>.css` | An app's colors, plus anything only that page uses |
 
 Check the CSS for exact color values. They aren't listed here because they'd get out of date.
@@ -63,6 +67,10 @@ Use these variables instead of hex values, or the color won't change in dark mod
 <div style="--c: var(--line-strong)">--line-strong</div>
 <div style="--c: var(--ruby)">--ruby</div>
 <div style="--c: var(--emerald)">--emerald</div>
+<div style="--c: var(--field)">--field</div>
+<div style="--c: var(--seg-on)">--seg-on</div>
+<div style="--c: var(--on-accent)">--on-accent</div>
+<div style="--c: var(--danger)">--danger</div>
 </div>
 
 | Variable | Used for |
@@ -78,6 +86,9 @@ Use these variables instead of hex values, or the color won't change in dark mod
 | `--accent`, `--accent-soft` | Links and main buttons; badges and selected text |
 | `--line`, `--line-strong` | Dividers; chart axes and blockquote bars |
 | `--ruby`, `--emerald` | Errors and warnings; success |
+| `--field`, `--seg-on` | Background of fields; the selected part of a segmented control |
+| `--on-accent` | Text on a strong button. Follows `--background` |
+| `--danger` | Errors and destructive actions in controls. Follows `--ruby` |
 
 ### App themes
 
@@ -142,7 +153,7 @@ Use sentence case. Don't use all caps, monospace labels, or a small label above 
 | `--gutter` | 16px, or the safe area if larger | Space beside the cards |
 | `--inset` | 30px, 4px on a phone | Side padding for text outside cards |
 
-Leave 16px between cards and 64px between sections. Corner radius is 12px for cards and 8px for fields and code. Grids become one column at 640px.
+Leave 16px between cards and 64px between sections. Corner radius is 12px for cards, lists, menus and dialogs, and 8px for fields and code. Grids become one column at 640px.
 
 ## Components
 
@@ -179,6 +190,21 @@ Pills are links or buttons. Badges are only labels. Use `.pill.strong` for the m
 ```
 
 `.sub-head` labels a group of cards. `.section-foot` holds a link below them.
+
+## System UI
+
+<div class="specimen">
+<button type="button" class="strong">Save</button>
+<button type="button">Duplicate</button>
+<div class="seg" role="radiogroup" aria-label="Example"><label><input type="radio" name="example" checked><span>Day</span></label><label><input type="radio" name="example"><span>Week</span></label></div>
+<label class="choice"><input type="checkbox" role="switch" checked> Reminders</label>
+</div>
+
+[System UI](/system-ui/) has the default style for every control: buttons, text fields, pickers, checkboxes, switches, steppers, sliders, lists, tables, tabs, menus, dialogs and messages. It has rules, working examples with their markup, and five small demos.
+
+- Use it for anything interactive on a new page or tool. Link `system-ui.css` after `base.css`, or after `colors.css` in a standalone tool.
+- Plain HTML elements already have the right style. Classes are for variations.
+- It uses the color variables, so an app's theme changes the controls too.
 
 ## App page components
 
@@ -266,7 +292,7 @@ Shows where an app's data goes. Add `role="img"` and an `aria-label` that descri
 ## Making changes
 
 - Check whether an existing class works before adding one.
-- If only one page uses a style, put it in that page's CSS. If a second page needs it, move it to `app-page.css` or `sections.css` and add an example here.
+- If only one page uses a style, put it in that page's CSS. If a second page needs it, move it to `app-page.css` or `sections.css` and add an example here. Controls go in `system-ui.css`, with an example on [its page](/system-ui/).
 - Update this page when you add, change or remove a shared class.
 - Check the home page, Pips, an app page and this page at 375px and 1280px, in light and dark mode.
 - Don't rename `#privacy-policy` or `support.html` on app pages. Other sites may link to them.
