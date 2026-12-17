@@ -27,6 +27,13 @@
     --code-bg: #f6f4f2;
     --pill-bg: rgb(0 0 0 / 0.05);
 
+    /* Controls: field backgrounds, the selected segment, text on a strong
+       button, and destructive actions and errors. */
+    --field: #ffffff;
+    --seg-on: #ffffff;
+    --on-accent: var(--background);
+    --danger: color-mix(in srgb, var(--ruby), #000 18%);
+
     /* Kept for components (social posts, pylon, MTG cards). */
     --panel: var(--surface-solid);
     --panel-hover: var(--surface-hover);
@@ -56,6 +63,11 @@
         --accent-soft: rgb(159 194 255 / 0.16);
         --code-bg: var(--blue-deep);
         --pill-bg: rgb(255 255 255 / 0.12);
+
+        --field: rgb(0 0 0 / 0.25);
+        --seg-on: rgb(255 255 255 / 0.2);
+        --on-accent: color-mix(in srgb, var(--background), #000 40%);
+        --danger: color-mix(in srgb, var(--ruby), #fff 45%);
 
         --ruby: #ff8a8a;
         --sapphire: #ffffff;

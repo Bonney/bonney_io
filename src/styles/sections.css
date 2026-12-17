@@ -97,7 +97,7 @@
     line-height: 1.4;
 }
 .pill:hover { background: var(--surface-hover); text-decoration: none; }
-.pill.strong { background: var(--accent); color: var(--background); font-weight: 600; }
+.pill.strong { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .pill.strong:hover { background: color-mix(in oklab, var(--accent) 88%, var(--primary-text)); }
 
 /* Cards: the one surface style, used for posts, apps and asides. */
