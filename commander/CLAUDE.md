@@ -12,8 +12,12 @@ and nothing on the site links to it. Leave it that way unless asked.
 | `vendor/jsQR.min.js` | Reads the QR code in an image |
 
 Jekyll copies this folder as is. There's no front matter, so Liquid doesn't work
-here. The page has its own dark design and doesn't use the site's layout, styles
-or `/design.md`.
+here. The page is always dark and doesn't use the site's layout or `/design.md`.
+
+Buttons, tabs, fields, the zoom slider, messages and icons come from
+`/src/styles/system-ui.css`, `/src/web-components/system-ui.js` and
+`/src/images/icons.svg`. `:root` in `index.html` sets the shared color variables to this
+page's own colors. After setting the zoom slider from the script, call `refresh()`.
 
 ## Rules
 

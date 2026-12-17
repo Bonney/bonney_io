@@ -8,23 +8,34 @@
 <title>The Commander Code</title>
 <meta name="description" content="Frame this week's Commander sign-up QR code.">
 <link rel="preload" href="frame.webp" as="image">
+<link rel="stylesheet" href="/src/styles/colors.css">
+<link rel="stylesheet" href="/src/styles/system-ui.css">
 <style>
-/* Layout: the card preview on one side, the controls on the other; stacked on phones with the card first. */
+/* Layout: the card preview on one side, the controls on the other; stacked on phones with the card first.
+   Buttons, fields and tabs come from /src/styles/system-ui.css. */
 :root {
-  --bg: #121315;
-  --panel: #1c1e21;
-  --raise: #26292d;
+  color-scheme: dark;
+  /* The colors the shared controls use. The page is always dark, so these replace both modes in colors.css. */
+  --background: #121315;
+  --surface: #1c1e21;
+  --surface-solid: #2a2d32;
+  --primary-text: #eef1f4;
+  --subtitle-text: #cfd4da;
+  --secondary-text: #9aa1a9;
+  --tertiary-text: #7e858d;
   --line: #34383d;
-  --ink: #eef1f4;
-  --fade: #9aa1a9;
+  --line-strong: #454a50;
+  --pill-bg: rgb(255 255 255 / 0.09);
+  --field: #121315;
+  --seg-on: rgb(255 255 255 / 0.18);
   --accent: #b9d3e6;
-  --accent-ink: #10161b;
-  --radius: 14px;
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --accent-soft: rgb(185 211 230 / 0.14);
+  --on-accent: #10161b;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 var(--sans); -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; background: var(--background); color: var(--primary-text); font: 16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
 body { min-height: 100dvh; padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+h1, p { margin: 0; }
 
 main { max-width: 1040px; margin: 0 auto; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr) 380px; align-items: start; }
 @media (max-width: 820px) { main { grid-template-columns: minmax(0, 1fr); max-width: 520px; } }
@@ -34,49 +45,26 @@ main { max-width: 1040px; margin: 0 auto; display: grid; gap: 28px; grid-templat
 canvas#card { width: 100%; max-width: 560px; max-height: calc(100dvh - 90px); aspect-ratio: 2010 / 2814; object-fit: contain; display: block; filter: drop-shadow(0 18px 40px rgba(0,0,0,.55)); touch-action: none; }
 canvas#card.pannable { cursor: grab; }
 canvas#card.pannable:active { cursor: grabbing; }
-.hint { color: var(--fade); font-size: 13px; text-align: center; min-height: 1.4em; margin: 0; }
+.stage .hint { min-height: 1.45em; text-align: center; }
 
 .controls { display: grid; gap: 18px; }
 header h1 { margin: 0 0 4px; font-size: 26px; line-height: 1.15; letter-spacing: -0.01em; }
-header p { margin: 0; color: var(--fade); }
+header p { color: var(--secondary-text); }
 
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 14px; }
+.panel { display: grid; gap: 16px; padding: 16px; border-radius: 12px; background: var(--surface); }
+[role="tabpanel"], #adjust { display: grid; gap: 12px; }
+.hint { overflow-wrap: anywhere; }
+.actions > * { flex: 1; }
+.actions > .full { flex-basis: 100%; }
 
-.tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); border-radius: 10px; padding: 3px; }
-.tabs button { appearance: none; border: 0; background: transparent; color: var(--fade); font: 600 15px var(--sans); padding: 8px; border-radius: 8px; cursor: pointer; }
-.tabs button[aria-selected="true"] { background: var(--raise); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.4); }
-
-label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
-input[type="url"], input[type="text"] { width: 100%; font: 16px var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; }
-input:focus-visible, button:focus-visible, .drop:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.small { font-size: 13px; color: var(--fade); font-weight: 400; margin: 0; overflow-wrap: anywhere; }
-
-.drop { border: 1.5px dashed var(--line); border-radius: 12px; padding: 22px 14px; text-align: center; color: var(--fade); cursor: pointer; display: grid; gap: 4px; }
-.drop strong { color: var(--ink); font-weight: 600; }
-body.dragging .drop, .drop:hover { border-color: var(--accent); color: var(--ink); }
-body.dragging::after { content: "Drop to frame it"; position: fixed; inset: 0; display: grid; place-items: center; background: rgba(18,19,21,.82); font: 600 22px var(--sans); color: var(--accent); pointer-events: none; z-index: 10; }
-
-.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.row input[type="range"] { flex: 1; accent-color: var(--accent); }
-
-button.btn { appearance: none; border: 1px solid var(--line); background: var(--raise); color: var(--ink); font: 600 15px var(--sans); padding: 10px 14px; border-radius: 10px; cursor: pointer; }
-button.btn:hover:not(:disabled) { border-color: var(--fade); }
-button.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-button.btn:disabled { opacity: .4; cursor: default; }
-.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.actions.three { grid-template-columns: repeat(3, 1fr); }
-.actions .primary { grid-column: 1 / -1; padding: 13px; font-size: 16px; }
-
-.detected { background: var(--bg); border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px; }
-[hidden] { display: none !important; }
-
-.status { min-height: 1.4em; font-size: 14px; color: var(--accent); margin: 0; }
+body.dragging .drop { border-color: var(--accent); background: var(--accent-soft); }
+body.dragging::after { content: "Drop to frame it"; position: fixed; inset: 0; display: grid; place-items: center; background: rgba(18,19,21,.82); font-size: 22px; font-weight: 600; color: var(--accent); pointer-events: none; z-index: 10; }
 
 #print-copy { display: none; }
 @media print {
   @page { margin: 0.4in; }
   html, body { background: #fff; padding: 0; }
-  main { display: none; }
+  main, .toast { display: none !important; }
   #print-copy { display: block; width: 100%; height: calc(100vh - 0.8in); object-fit: contain; }
 }
 </style>
@@ -95,58 +83,56 @@ button.btn:disabled { opacity: .4; cursor: default; }
     </header>
 
     <div class="panel">
-      <div class="tabs" role="tablist" aria-label="QR code source">
-        <button role="tab" id="tab-link" aria-controls="pane-link" aria-selected="true">Link</button>
-        <button role="tab" id="tab-image" aria-controls="pane-image" aria-selected="false">Image</button>
+      <div class="seg full" role="tablist" aria-label="QR code source">
+        <button type="button" role="tab" id="tab-link" aria-controls="pane-link" aria-selected="true">Link</button>
+        <button type="button" role="tab" id="tab-image" aria-controls="pane-image" aria-selected="false" tabindex="-1">Image</button>
       </div>
 
-      <div id="pane-link" role="tabpanel" aria-labelledby="tab-link" class="panel-body" style="display:grid;gap:10px">
-        <label>Sign-up link
-          <input id="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://forms.gle/…">
-        </label>
-        <p class="small" id="link-note">Paste the link and the QR code is drawn for you.</p>
+      <div id="pane-link" role="tabpanel" aria-labelledby="tab-link">
+        <div class="field">
+          <label for="link">Sign-up link</label>
+          <input id="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://forms.gle/…" aria-describedby="link-note">
+          <p class="hint" id="link-note">Paste the link and the QR code is drawn for you.</p>
+        </div>
       </div>
 
-      <div id="pane-image" role="tabpanel" aria-labelledby="tab-image" hidden style="display:grid;gap:12px">
-        <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="drop-note">
-          <strong>Drop, paste, or choose an image</strong>
+      <div id="pane-image" role="tabpanel" aria-labelledby="tab-image" hidden>
+        <div class="drop">
+          <svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#image"/></svg>
+          <b>Drop, paste, or choose an image</b>
           <span id="drop-note">A screenshot of the QR code works.</span>
+          <input id="file" type="file" accept="image/*" aria-label="Choose an image" aria-describedby="drop-note">
         </div>
-        <input id="file" type="file" accept="image/*" hidden>
-        <div class="row">
-          <button class="btn" id="paste" type="button">Paste image</button>
-          <button class="btn" id="choose" type="button">Choose…</button>
-        </div>
-        <div id="adjust" hidden style="display:grid;gap:8px">
-          <label for="zoom">Zoom</label>
-          <div class="row">
+        <button class="full" id="paste" type="button">Paste image</button>
+        <div id="adjust" hidden>
+          <div class="slider">
+            <label for="zoom">Zoom</label>
             <input id="zoom" type="range" min="0.5" max="6" step="0.01" value="1">
-            <button class="btn" id="refit" type="button">Reset</button>
+            <button class="small" id="refit" type="button">Reset</button>
           </div>
-          <p class="small">Drag the card to move the image.</p>
+          <p class="hint">Drag the card to move the image.</p>
         </div>
-        <div class="detected" id="detected" hidden>
-          <p class="small">This code links to <strong id="detected-url"></strong></p>
-          <button class="btn" id="redraw" type="button">Redraw it sharp from the link</button>
+        <div class="notice" id="detected" hidden>
+          <svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#info"/></svg>
+          <div>This code links to <b id="detected-url"></b>. <button class="link" id="redraw" type="button">Redraw it sharp from the link</button></div>
         </div>
       </div>
     </div>
 
-    <div class="actions" id="actions">
-      <button class="btn primary" id="download" type="button" disabled>Download PNG</button>
-      <button class="btn" id="copy" type="button" disabled>Copy image</button>
-      <button class="btn" id="share" type="button" disabled hidden>Share…</button>
-      <button class="btn" id="print" type="button" disabled>Print</button>
+    <div class="actions">
+      <button class="strong full" id="download" type="button" disabled>Download PNG</button>
+      <button id="copy" type="button" disabled>Copy image</button>
+      <button id="share" type="button" disabled hidden>Share…</button>
+      <button id="print" type="button" disabled>Print</button>
     </div>
-    <p class="status" id="status" role="status" aria-live="polite"></p>
   </section>
 </main>
 <img id="print-copy" alt="">
 
 <script src="vendor/qrcode.js"></script>
 <script src="vendor/jsQR.min.js"></script>
-<script>
-"use strict";
+<script type="module">
+import { refresh, toast } from "/src/web-components/system-ui.js";
 
 // The frame is 2010 × 2814 with a transparent window for the art. These are the window's bounds.
 const W = 2010, H = 2814;
@@ -172,7 +158,7 @@ const state = {
 
 const frame = new Image();
 frame.src = "frame.webp";
-frame.decode().then(render, () => setStatus("Couldn't load the card frame."));
+frame.decode().then(render, () => toast("Couldn't load the card frame."));
 
 // MARK: Rendering
 
@@ -279,7 +265,7 @@ $("link").addEventListener("input", e => {
 // MARK: Image mode
 
 async function loadImage(blob) {
-  if (!blob || !blob.type.startsWith("image/")) return setStatus("That isn't an image.");
+  if (!blob || !blob.type.startsWith("image/")) return toast("That isn't an image.");
   let img;
   try {
     img = await createImageBitmap(blob);
@@ -291,7 +277,7 @@ async function loadImage(blob) {
       el.src = URL.createObjectURL(blob);
     }).catch(() => null);
   }
-  if (!img) return setStatus("Couldn't read that image.");
+  if (!img) return toast("Couldn't read that image.");
 
   state.image = img;
   state.zoom = 1;
@@ -303,7 +289,7 @@ async function loadImage(blob) {
   $("detected").hidden = !state.detectedURL;
   $("detected-url").textContent = state.detectedURL;
   if (found) fitTo(found.box); else fitWhole();
-  setStatus(found ? "Found the QR code and zoomed to it." : "Framed. Zoom and drag to fit the code.");
+  toast(found ? "Found the QR code and zoomed to it." : "Framed. Zoom and drag to fit the code.");
 }
 
 // Decodes the QR code (if any) on a downscaled copy and returns its link and bounds in image pixels.
@@ -348,6 +334,7 @@ function syncZoom() {
   const z = $("zoom");
   z.max = Math.max(6, Math.ceil(state.zoom * 2));
   z.value = state.zoom;
+  refresh($("adjust"));
 }
 
 $("zoom").addEventListener("input", e => { state.zoom = +e.target.value; render(); });
@@ -378,6 +365,7 @@ canvas.addEventListener("wheel", e => {
   e.preventDefault();
   state.zoom = Math.min(+$("zoom").max, Math.max(+$("zoom").min, state.zoom * Math.exp(-e.deltaY / 400)));
   $("zoom").value = state.zoom;
+  refresh($("adjust"));
   render();
 }, { passive: false });
 
@@ -387,14 +375,11 @@ $("redraw").addEventListener("click", () => {
   try { localStorage.setItem(STORAGE_KEY, state.link); } catch {}
   updateLinkNote();
   setMode("link");
-  setStatus("Redrawn from the link.");
+  toast("Redrawn from the link.");
 });
 
 // Choosing, dropping and pasting
 
-$("choose").addEventListener("click", () => $("file").click());
-$("drop").addEventListener("click", () => $("file").click());
-$("drop").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } });
 $("file").addEventListener("change", e => { loadImage(e.target.files[0]); e.target.value = ""; });
 
 let dragDepth = 0;
@@ -425,9 +410,9 @@ $("paste").addEventListener("click", async () => {
       const type = item.types.find(t => t.startsWith("image/"));
       if (type) return loadImage(await item.getType(type));
     }
-    setStatus("There's no image on the clipboard.");
+    toast("There's no image on the clipboard.");
   } catch {
-    setStatus("Your browser blocked the clipboard. Press ⌘V or Ctrl+V instead.");
+    toast("Your browser blocked the clipboard. Press ⌘V or Ctrl+V instead.");
   }
 });
 
@@ -443,14 +428,16 @@ function useLink(text) {
 
 function setMode(mode) {
   state.mode = mode;
-  $("tab-link").setAttribute("aria-selected", mode === "link");
-  $("tab-image").setAttribute("aria-selected", mode === "image");
+  for (const name of ["link", "image"]) {
+    $(`tab-${name}`).setAttribute("aria-selected", mode === name);
+    $(`tab-${name}`).tabIndex = mode === name ? 0 : -1;
+  }
   $("pane-link").hidden = mode !== "link";
   $("pane-image").hidden = mode !== "image";
   $("hint").textContent = mode === "image" && state.image ? "Drag to move · scroll or use the slider to zoom" : "";
   render();
 }
-$("tab-link").addEventListener("click", () => { setMode("link"); $("link").focus(); });
+$("tab-link").addEventListener("click", () => setMode("link"));
 $("tab-image").addEventListener("click", () => setMode("image"));
 
 // MARK: Export
@@ -462,12 +449,6 @@ function fileName() {
 }
 
 const toBlob = () => new Promise(resolve => canvas.toBlob(resolve, "image/png"));
-
-function setStatus(text) {
-  $("status").textContent = text;
-  clearTimeout(setStatus.timer);
-  if (text) setStatus.timer = setTimeout(() => { $("status").textContent = ""; }, 5000);
-}
 
 $("download").addEventListener("click", async () => {
   const url = URL.createObjectURL(await toBlob());
@@ -482,15 +463,14 @@ $("copy").addEventListener("click", async () => {
   try {
     // Safari wants the promise handed over synchronously within the click.
     await navigator.clipboard.write([new ClipboardItem({ "image/png": toBlob() })]);
-    setStatus("Copied.");
+    toast("Copied.");
   } catch {
-    setStatus("Your browser won't copy images. Use Download instead.");
+    toast("Your browser won't copy images. Use Download instead.");
   }
 });
 
 if (navigator.canShare?.({ files: [new File([""], "x.png", { type: "image/png" })] })) {
   $("share").hidden = false;
-  $("actions").classList.add("three");
   $("share").addEventListener("click", async () => {
     const file = new File([await toBlob()], fileName(), { type: "image/png" });
     try { await navigator.share({ files: [file], title: "Commander sign-up" }); } catch {}
