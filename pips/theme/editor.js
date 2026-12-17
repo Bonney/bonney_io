@@ -2,6 +2,7 @@
 # Front matter so Jekyll stamps the import with the build time, as in pips.js.
 ---
 import { HUE, STRENGTH, LIGHT, DARK, fitChroma, mix, toHex } from '/pips/tint.js?v={{ site.time | date: '%s' }}';
+import { refresh, toast } from '/src/web-components/system-ui.js?v={{ site.time | date: '%s' }}';
 
 const $ = id => document.getElementById(id);
 const STORE = 'pips:theme-editor';
@@ -174,7 +175,7 @@ function appMock(lands) {
     const spells = lands.length
         ? [[2, ['1', a], '91%'], [3, ['2', b], '84%'], [1, [a, b], '78%'], [2, ['3', c], '88%'], [1, ['2', a, a], '71%'], [2, ['4', b], '93%'], [1, ['3', c, c], '74%'], [1, ['5', a], '95%']]
         : [[2, ['2'], ''], [1, ['4'], '']];
-    const rows = spells.map(([qty, cost, chance]) => `<div class="cell"><span class="s">${qty}</span><span>${cost.map(symbol).join('')}</span><span class="s">${chance}</span></div>`).join('');
+    const rows = spells.map(([qty, cost, chance]) => `<div class="rw"><span class="s">${qty}</span><span>${cost.map(symbol).join('')}</span><span class="s">${chance}</span></div>`).join('');
     const summary = lands.map(l => `<span>${symbol(l.color)}${l.count}</span>`).join('');
     return `<div class="app">
         <div><h4>Spells</h4><span class="s">23 spells, 17 lands</span></div>
@@ -222,18 +223,17 @@ function buildControls() {
     const hues = `linear-gradient(90deg, ${Array.from({ length: 37 }, (_, i) => `oklch(0.76 0.12 ${i * 10})`).join()})`;
     const row = key => `<div class="row">
         <button type="button" class="sw" data-key="${key}" title="${NAMES[key]}" aria-label="Load ${NAMES[key]}">${key === 'M' ? '<span class="gold">3+</span>' : [...key].map(symbol).join('')}</button>
-        <input type="range" id="hue-${key}" min="0" max="360" step="1" aria-label="${NAMES[key]} hue" style="--t: ${hues}">
+        <input type="range" class="hue" id="hue-${key}" min="0" max="360" step="1" aria-label="${NAMES[key]} hue" style="--t: ${hues}">
         <input type="number" id="num-${key}" min="0" max="360" inputmode="numeric" aria-label="${NAMES[key]} hue in degrees">
         <input type="range" id="str-${key}" min="0" max="2" step="0.05" aria-label="${NAMES[key]} strength"><output id="so-${key}"></output>
     </div>`;
     $('t1').innerHTML = COLORS.map(row).join('');
     $('t2').innerHTML = Object.keys(PAIRS).map(row).join('');
     $('t3').innerHTML = row('M');
-    $('pips').innerHTML = ALL.map(c => `<div class="pip">
-        <button type="button" data-color="${c}" data-step="-1" aria-label="One fewer ${NAMES[c]} pip">&minus;</button>
-        <b>${symbol(c)}<span id="n-${c}"></span></b>
-        <button type="button" data-color="${c}" data-step="1" aria-label="One more ${NAMES[c]} pip">+</button>
-    </div>`).join('');
+    const button = (c, step, word) => `<button type="button" data-step="${step}" aria-label="One ${word} ${NAMES[c]} pip"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#${step < 0 ? 'minus' : 'plus'}"/></svg></button>`;
+    $('pips').innerHTML = ALL.map(c => `<div class="pip">${symbol(c)}<div class="stepper">
+        ${button(c, -1, 'fewer')}<input type="number" id="n-${c}" min="0" max="99" inputmode="numeric" aria-label="${NAMES[c]} pips">${button(c, 1, 'more')}
+    </div></div>`).join('');
     $('bglines').innerHTML = BACKGROUND.map(([key, label, min, max, step]) => `<label class="line">
         <span>${label}</span><input type="range" id="${key}" min="${min}" max="${max}" step="${step}"><output id="o-${key}"></output>
     </label>`).join('');
@@ -246,14 +246,14 @@ function renderControls() {
         $(`hue-${key}`).style.setProperty('--k', `oklch(0.62 0.15 ${hue})`);
         if (document.activeElement !== $(`num-${key}`)) $(`num-${key}`).value = hue;
         $(`str-${key}`).value = strength;
-        $(`str-${key}`).style.setProperty('--k', `oklch(0.62 ${0.075 * strength} ${hue})`);
+        $(`str-${key}`).style.setProperty('--accent', `oklch(0.62 ${0.075 * strength} ${hue})`);
         $(`so-${key}`).textContent = `${Math.round(strength * 100)}%`;
     }
     for (const [key] of BACKGROUND) {
         $(key).value = state[key];
         $(`o-${key}`).textContent = state[key].toFixed(3);
     }
-    for (const c of ALL) $(`n-${c}`).textContent = state.pips[c];
+    for (const c of ALL) if (document.activeElement !== $(`n-${c}`)) $(`n-${c}`).value = state.pips[c];
     for (const name of ['view', 'accent']) for (const r of document.getElementsByName(name)) r.checked = r.value === state[name];
 
     const now = active();
@@ -264,6 +264,7 @@ function renderControls() {
         swatch.setAttribute('aria-pressed', String(swatch.dataset.key === now));
     }
     $('undo').disabled = !past.length;
+    refresh(document.querySelector('.controls'));
 }
 
 /** Eleven steps between the deck's two biggest colors. */
@@ -295,15 +296,13 @@ function render() {
     $('css').textContent = `:root {\n${lines(light, '    ')}\n}\n\n@media (prefers-color-scheme: dark) {\n    :root {\n${lines(dark, '        ')}\n    }\n}`;
 }
 
-async function copy(button, text) {
-    const label = button.dataset.label ??= button.textContent;
+async function copy(text, done) {
     try {
         await navigator.clipboard.writeText(text);
-        button.textContent = 'Copied';
+        toast(done);
     } catch {
-        button.textContent = 'Couldn’t copy';
+        toast('Couldn’t copy to the clipboard');
     }
-    setTimeout(() => { button.textContent = label; }, 1500);
 }
 
 function wire() {
@@ -311,27 +310,21 @@ function wire() {
         const input = e.target;
         const [kind, key] = input.id.split('-');
         if (input.type === 'radio') state[input.name] = input.value;
-        else if (kind === 'num' && input.value === '') return;
+        else if (['num', 'n'].includes(kind) && input.value === '') return;
+        else if (kind === 'n') state.pips[key] = clamp(Math.round(input.value) || 0, 0, 99);
         else if (kind === 'hue' || kind === 'num') state.hue[key] = clamp(Math.round(input.value) || 0, 0, 360);
         else if (kind === 'str') state.str[key] = Number(input.value);
         else state[kind] = Number(input.value);
         // Show the tint being changed.
-        if (KEYS.includes(key) && active() !== key) state.pips = even(key);
+        if (kind !== 'n' && KEYS.includes(key) && active() !== key) state.pips = even(key);
         render();
     });
     document.addEventListener('change', e => {
-        if (e.target.type === 'number') e.target.value = state.hue[e.target.id.split('-')[1]];
+        if (e.target.id.startsWith('num-')) e.target.value = state.hue[e.target.id.split('-')[1]];
         commit();
     });
     document.addEventListener('keydown', e => {
         if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key === 'z' && e.target.type !== 'number') { e.preventDefault(); undo(); }
-    });
-    $('pips').addEventListener('click', e => {
-        const button = e.target.closest('button');
-        if (!button) return;
-        const { color, step } = button.dataset;
-        state.pips[color] = clamp(state.pips[color] + Number(step), 0, 99);
-        commit();
     });
     for (const swatch of document.querySelectorAll('.sw')) {
         swatch.addEventListener('click', () => { state.pips = even(swatch.dataset.key); commit(); });
@@ -343,11 +336,11 @@ function wire() {
         commit();
     });
     $('undo').addEventListener('click', undo);
-    $('copy').addEventListener('click', e => {
+    $('copy').addEventListener('click', () => {
         const { pips, view, ...settings } = state;
-        copy(e.currentTarget, JSON.stringify(settings, null, 2));
+        copy(JSON.stringify(settings, null, 2), 'Settings copied');
     });
-    $('copycss').addEventListener('click', e => copy(e.currentTarget, $('css').textContent));
+    $('copycss').addEventListener('click', () => copy($('css').textContent, 'CSS copied'));
 
     const observer = new ResizeObserver(fitFrames);
     for (const frame of document.querySelectorAll('.frame')) observer.observe(frame);
