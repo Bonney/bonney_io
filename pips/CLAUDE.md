@@ -2,7 +2,8 @@
 
 A mana base calculator for Magic: The Gathering, at bonney.cc/pips/. It runs
 entirely in the browser, with no build step or dependencies. `app/` is the version
-for phones and tablets, with its own [CLAUDE.md](app/CLAUDE.md).
+for phones and tablets, with its own [CLAUDE.md](app/CLAUDE.md). `theme/` is an editor
+for the page tints, also with its own [CLAUDE.md](theme/CLAUDE.md).
 
 | File | What it is |
 | --- | --- |
@@ -10,7 +11,7 @@ for phones and tablets, with its own [CLAUDE.md](app/CLAUDE.md).
 | `pips.css` | Layout and form controls |
 | `pips.js` | Rendering and controls |
 | `theme.css` | The colors with no tint. Shared with `app/` |
-| `tint.js` | The page tint, from the deck's mix of pips. Shared with `app/` |
+| `tint.js` | The page tint, from the deck's mix of pips. Shared with `app/` and `theme/` |
 | `deck.js` | The deck: cleaning, saving, share links and deck list import. Shared with `app/` |
 | `dom.js` | Helpers for building elements. Shared with `app/` |
 | `mana.js` | The math: cost parsing, probabilities and land suggestions. No DOM code. Shared with `app/` |
@@ -39,7 +40,8 @@ Pips uses the site's color variables and `.card`, but doesn't load
 
 The page is gray until the deck has colored pips. Then `tint.js` sets the color
 variables from a hue and strength for each color, each pair, and three or more
-colors. To change a tint, edit `HUE` and `STRENGTH` there. Lightness is in both
+colors. To change a tint, pick new values in
+`/pips/theme/` and put them in `HUE` and `STRENGTH` there. Lightness is in both
 files, so change `LIGHT` or `DARK` in `tint.js` and the matching gray in `theme.css`
 together. If you change the gray background, also update `theme_light` and
 `theme_dark` in `index.html`, and the colors in `app/index.html` and
