@@ -1,8 +1,8 @@
 # Mockups
 
 Puts screenshots on a 3D iPhone Duo, folds and turns it, then downloads, copies or
-shares a PNG. It's at bonney.cc/mockups/. The page is `noindex` and nothing on the
-site links to it.
+shares a PNG. It's at bonney.cc/mockups/, and its card is in the Apps section of the
+home page.
 
 | File | What it is |
 | --- | --- |
@@ -27,7 +27,7 @@ It comes from Xcode, where DeviceHub uses it:
 Xcode.app/Contents/SharedFrameworks/DeviceKit.framework/Versions/A/PlugIns/CoreDevicePopDeviceKitExtension.devicekitplugin/Contents/Resources/V68.usdz
 ```
 
-It's Apple's model. It isn't ours to share, so ask before this folder is pushed.
+It's Apple's model, not one made for this site.
 
 To make the GLB again, for example after an Xcode update, install `usd-core`, `numpy` and
 `pillow` in a virtual environment outside the repo, then run:

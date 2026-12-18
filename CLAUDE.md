@@ -17,7 +17,7 @@ details. **Read a folder's file before changing anything in it.**
 | [pips/theme/](pips/theme/CLAUDE.md) | Editor for the Pips tints, not linked from the site | /pips/theme/ | Jekyll |
 | [spindown/](spindown/CLAUDE.md) | Life counter, works offline | /spindown/ | Copied as is |
 | [commander/](commander/CLAUDE.md) | QR code framer, not linked from the site | /commander/ | Copied as is |
-| [mockups/](mockups/CLAUDE.md) | iPhone Duo mockup maker, not linked from the site | /mockups/ | Copied as is |
+| [mockups/](mockups/CLAUDE.md) | iPhone Duo mockup maker | /mockups/ | Copied as is |
 | [queue/](queue/CLAUDE.md) | Redirect to /acadia/ | /queue/ | Copied as is |
 | [editor/](editor/CLAUDE.md) | Old editor address, and the new editor's preview layout | /editor/ | Jekyll |
 | [editor-worker/](editor-worker/CLAUDE.md) | Post editor | new.bonney.cc | Cloudflare, deployed by hand |
