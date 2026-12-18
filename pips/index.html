@@ -1,6 +1,6 @@
 ---
 layout: base
-title: Pips — Mana base calculator for Magic
+title: Pips — Mana Base Calculator for Magic
 description: "Work out how many of each basic land your Magic: The Gathering deck needs, from the mana costs and curve of your spells."
 theme_light: "#f0f0f0"
 theme_dark: "#292929"
@@ -138,7 +138,7 @@ theme_dark: "#292929"
 
             <section class="card panel spells-only" aria-labelledby="nonbasic-title">
                 <div class="panel-head">
-                    <h2 id="nonbasic-title">Nonbasic lands</h2>
+                    <h2 id="nonbasic-title">Nonbasic Lands</h2>
                     <p class="muted">Optional</p>
                 </div>
                 <p class="hint">Dual lands and other nonbasics count toward your lands, and as a source of each color they make. Pips fills the rest with basics.</p>
@@ -154,7 +154,7 @@ theme_dark: "#292929"
         <aside class="pips-results" aria-label="Results">
             <section class="card panel results" id="results" aria-labelledby="results-title">
                 <div class="panel-head">
-                    <h2 id="results-title">Basic lands</h2>
+                    <h2 id="results-title">Basic Lands</h2>
                     <div class="seg small spells-only" id="method" role="radiogroup" aria-label="Split basics by">
                         <label><input type="radio" name="method" value="curve"><span>By curve</span></label>
                         <label><input type="radio" name="method" value="pips"><span>By pips</span></label>
@@ -173,7 +173,7 @@ theme_dark: "#292929"
 
             <section class="card panel spells-only" aria-labelledby="curve-title">
                 <div class="panel-head">
-                    <h2 id="curve-title">Mana curve</h2>
+                    <h2 id="curve-title">Mana Curve</h2>
                     <p class="muted" id="curve-summary"></p>
                 </div>
                 <div class="curve" id="curve" role="list" aria-label="Spells by mana value"></div>
@@ -183,7 +183,7 @@ theme_dark: "#292929"
     </div>
 
     <section class="pips-about prose" aria-labelledby="how-title">
-        <h2 id="how-title">How it works</h2>
+        <h2 id="how-title">How It Works</h2>
         <p>For every spell, Pips asks one question: if you hit your land drops, what are the chances the lands in your hand make the colors to cast it on the turn that matches its mana value? A <span class="ms ms-cost ms-1"></span><span class="ms ms-cost ms-w"></span><span class="ms ms-cost ms-w"></span> spell needs two white sources among the cards you&rsquo;ve seen by turn three. That&rsquo;s the same question behind Frank Karsten&rsquo;s tables of colored sources, worked out exactly for your deck size, land count, and whether you&rsquo;re on the play or the draw.</p>
         <p><strong>By curve</strong> hands out your basics one at a time, each to the color that most raises the number of spells you can cast on curve. Every color you play gets at least three sources (five in Commander), so a splash is never left with nothing. <strong>By pips</strong> splits the basics in proportion to how many of each colored pip your spells have, the way most land calculators do.</p>
         <p>The suggested land count comes from Karsten&rsquo;s 2022 analysis: about 19.6 lands plus 1.9 for each point of average mana value in 60 cards, 31.4 plus 3.1 for a 99-card Commander library, scaled to your deck size. That gives the usual 17 lands in a 40-card Limited deck, and a touch more at 41 or 42. Cheap card draw and ramp each take off a little over a quarter of a land.</p>

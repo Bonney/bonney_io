@@ -247,7 +247,7 @@ function editSpell(i) {
     const isNew = i === undefined;
     if (isNew) state.spells.push({ qty: 1, cost: '', name: '' });
     spell = isNew ? state.spells.at(-1) : state.spells[i];
-    $('spell-sheet-title').textContent = isNew ? 'New spell' : 'Edit spell';
+    $('spell-sheet-title').textContent = isNew ? 'New Spell' : 'Edit Spell';
     $('spell-next').hidden = !isNew;
     $('spell-delete').hidden = isNew;
     $('spell-name').value = spell.name;
@@ -590,7 +590,7 @@ async function runImport() {
         setTab('spells');
         await closeSheet($('import-sheet'));
         // Names it couldn't find take longer to read than a toast allows.
-        if (message.includes('Couldn’t find')) ask('Deck imported', message);
+        if (message.includes('Couldn’t find')) ask('Deck Imported', message);
         else toast(message);
     } finally {
         go.ariaBusy = 'false';
@@ -603,11 +603,11 @@ function wireActions() {
     item('menu-share', share);
     item('menu-import', openImport);
     item('menu-example', async () => {
-        if (state.spells.length && !await ask('Open the example deck?', 'This replaces your spells and lands.', 'Replace')) return;
+        if (state.spells.length && !await ask('Open the Example Deck?', 'This replaces your spells and lands.', 'Replace')) return;
         setState(clean(EXAMPLE));
     });
     item('menu-clear', async () => {
-        if (!await ask('Clear this deck?', 'This removes all your spells, pip totals and nonbasic lands.', 'Clear')) return;
+        if (!await ask('Clear This Deck?', 'This removes all your spells, pip totals and nonbasic lands.', 'Clear')) return;
         // Pip totals can't suggest a land count, so keep the one they have.
         setState(clean({ ...blank(state), lands: state.mode === 'pips' ? state.lands : 0 }));
     });

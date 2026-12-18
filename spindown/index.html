@@ -1070,7 +1070,7 @@ function bindSeg(root, name, onPick) {
 }
 
 function openDice() {
-  openSheet('High roll', `
+  openSheet('High Roll', `
     <div class="dice">${[4, 6, 8, 10, 12, 20, 100].map((n) => `<button data-n="${n}">D${n}</button>`).join('')}<button data-n="coin">Coin</button></div>
     <div class="result" aria-live="polite"><b>–</b><small>Tap a die to roll</small></div>
     <button class="strong full" data-all>Roll a d20 for each player</button>

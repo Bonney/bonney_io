@@ -161,11 +161,11 @@ function websiteMock(lands) {
     return `<div class="site">
         <div class="hd"><img src="/src/images/Pips-iOS.png" alt=""><div><h4>Pips</h4><span class="s">For Magic: The Gathering</span></div></div>
         <div class="card">
-            <div class="ph"><h4>Basic lands</h4><div class="sg"><i>By curve</i><i>By pips</i></div></div>
+            <div class="ph"><h4>Basic Lands</h4><div class="sg"><i>By curve</i><i>By pips</i></div></div>
             ${basics || '<span class="s">Add spells with colored mana costs to see your basics.</span>'}
             <div class="bt"><span>Copy basics</span><span>Copy link</span></div>
         </div>
-        <div class="card"><div class="ph"><h4>Mana curve</h4><span class="s">Average 2.84</span></div><div class="cv">${bars}</div></div>
+        <div class="card"><div class="ph"><h4>Mana Curve</h4><span class="s">Average 2.84</span></div><div class="cv">${bars}</div></div>
         <div class="card"><div class="ph"><h4>Spells</h4><span class="a">Import a decklist</span></div><div class="in">Card name</div><span class="w">38% to cast on curve</span></div>
     </div>`;
 }
@@ -274,7 +274,7 @@ function renderRamp() {
         .sort((x, y) => COLORS.indexOf(x) - COLORS.indexOf(y));
     $('rampbox').hidden = !b;
     if (!b) return;
-    $('ramptitle').textContent = `${NAMES[a]} to ${NAMES[b].toLowerCase()}, by share of pips`;
+    $('ramptitle').textContent = `${NAMES[a]} to ${NAMES[b]}, by Share of Pips`;
     $('r-a').textContent = `All ${NAMES[a].toLowerCase()}`;
     $('r-b').textContent = `All ${NAMES[b].toLowerCase()}`;
     const steps = Array.from({ length: 11 }, (_, i) => tintOf({ [a]: 10 - i, [b]: i }));

@@ -1,6 +1,6 @@
 ---
 layout: base
-title: Draft assistant — Arena Powered Cube
+title: Draft Assistant — Arena Powered Cube
 description: "Grades for every card in MTG Arena's December 2026 Powered Cube, from 17Lands win rates, and a draft assistant that reads a screenshot or photo of your pack."
 theme_light: "#ebf7f4"
 theme_dark: "#0e6560"
@@ -11,7 +11,7 @@ theme_dark: "#0e6560"
 
 <div class="draft wide" id="draft" data-app="draft-assistant">
     <header class="app-head">
-        <h1>Draft assistant</h1>
+        <h1>Draft Assistant</h1>
         <p class="subtitle">MTG Arena Powered Cube, December 2026</p>
         <p class="lead">Grades for all 540 cards from 17Lands win rates, and an assistant that reads a screenshot or photo of your pack and ranks it for the colors you&rsquo;re drafting.</p>
         <p class="app-status">The event runs December 8, 2026 to January 12, 2027. Pick-Two weekend is January 1 to 4.</p>
@@ -26,11 +26,11 @@ theme_dark: "#0e6560"
     </header>
 
     <section id="assistant" aria-labelledby="assistant-title">
-        <h2 class="visually-hidden" id="assistant-title">Draft assistant</h2>
+        <h2 class="visually-hidden" id="assistant-title">Draft Assistant</h2>
         <div class="assistant">
             <section class="card panel" id="capture" aria-labelledby="scan-title">
                 <div class="panel-head">
-                    <h3 id="scan-title">Scan a pack</h3>
+                    <h3 id="scan-title">Scan a Pack</h3>
                     <p class="muted">Nothing is uploaded</p>
                 </div>
                 <div class="actions">
@@ -63,7 +63,7 @@ theme_dark: "#0e6560"
             <div class="assistant-side">
                 <section class="card panel" aria-labelledby="pack-title">
                     <div class="panel-head">
-                        <h3 id="pack-title">This pack</h3>
+                        <h3 id="pack-title">This Pack</h3>
                         <div class="pick-row">
                             <label for="pack-number">Pack</label>
                             <div class="stepper">
@@ -92,7 +92,7 @@ theme_dark: "#0e6560"
 
                 <section class="card panel" aria-labelledby="picks-title">
                     <div class="panel-head">
-                        <h3 id="picks-title">Your picks</h3>
+                        <h3 id="picks-title">Your Picks</h3>
                         <p class="muted" id="pick-count"></p>
                     </div>
                     <div class="lane" id="lane" aria-hidden="true"></div>
@@ -109,7 +109,7 @@ theme_dark: "#0e6560"
     </section>
 
     <section class="section" id="colors">
-        <h2 class="section-title">How the cube is playing</h2>
+        <h2 class="section-title">How the Cube Is Playing</h2>
         <p class="section-intro">Boros (white and red) decks win the most: 58.5% of best-of-one games, on 14% of all tracked games. After the Power and fast mana, Orcish Bowmasters and the returning Ajani, Nacatl Pariah win the most.</p>
         <dl class="figures">
             <div><dt>Best-of-one games in the color data</dt><dd>97,938</dd></div>
@@ -119,7 +119,7 @@ theme_dark: "#0e6560"
         </dl>
         <div class="card panel">
             <div class="panel-head">
-                <h3>Two-color decks, game win rate</h3>
+                <h3>Two-Color Decks, Game Win Rate</h3>
                 <div class="seg small" role="radiogroup" aria-label="Match format" id="format">
                     <label><input type="radio" name="format" value="bo1"><span>Best of one</span></label>
                     <label><input type="radio" name="format" value="bo3"><span>Best of three</span></label>
@@ -131,7 +131,7 @@ theme_dark: "#0e6560"
     </section>
 
     <section class="section" id="tiers">
-        <h2 class="section-title">All 540 cards, graded</h2>
+        <h2 class="section-title">All 540 Cards, Graded</h2>
         <p class="section-intro">Grades come from each card&rsquo;s games-in-hand win rate, compared with the cube average of 55.4%. Each step is a third of a standard deviation, about 0.9 points, the same idea as 17Lands&rsquo; own grades. Taken is how often a drafter picked the card when it was in their pack.</p>
         <div class="filters">
             <label class="affix search"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#search"/></svg><input type="search" id="search" placeholder="Search cards" aria-label="Search cards" autocomplete="off" spellcheck="false"></label>
@@ -175,15 +175,15 @@ theme_dark: "#0e6560"
     </section>
 
     <section class="section" id="value">
-        <h2 class="section-title">Pick order and win rate</h2>
+        <h2 class="section-title">Pick Order and Win Rate</h2>
         <p class="section-intro">Where the pick order and the win rates disagree. The first list wins like first picks but is still in packs around the middle of the pack. The second goes in the first few picks and wins at or below the cube average.</p>
         <div class="two">
             <div class="card panel">
-                <h3>Win a lot, taken late</h3>
+                <h3>Win a Lot, Taken Late</h3>
                 <ol class="value-list" id="steals"></ol>
             </div>
             <div class="card panel">
-                <h3>Taken early, win less</h3>
+                <h3>Taken Early, Win Less</h3>
                 <ol class="value-list" id="traps"></ol>
                 <p class="hint">Tutors, discard and fast mana also show up in combo decks that often fail, which pulls their numbers down. Read this list as &ldquo;not worth an early pick&rdquo;, not &ldquo;unplayable&rdquo;.</p>
             </div>
@@ -191,19 +191,19 @@ theme_dark: "#0e6560"
     </section>
 
     <section class="section" id="new">
-        <h2 class="section-title">New this month</h2>
+        <h2 class="section-title">New This Month</h2>
         <p class="section-intro">The December update takes out 59 cards and puts in 59. It adds 15 Star Trek cards, brings back Ajani, Nacatl Pariah, Dress Down and others, and replaces the Splinter Twin combo with a new one. Here&rsquo;s how each new card is doing.</p>
         <div class="callouts">
             <div class="card">
-                <h3>Ajani wins the most</h3>
+                <h3>Ajani Wins the Most</h3>
                 <p>At 62.4% in hand, the returning Ajani, Nacatl Pariah grades A+ and goes around pick 3. Death-Greeter&rsquo;s Champion, at 59.9%, is the other strong new red or white card.</p>
             </div>
             <div class="card">
-                <h3>The new combo wins</h3>
+                <h3>The New Combo Wins</h3>
                 <p>Witherbloom Apprentice and Chain of Smog replace Splinter Twin. Target yourself with Chain of Smog and copy it, and each copy drains your opponent. The Apprentice wins 60.0% in hand but is taken only 14% of the times it&rsquo;s seen.</p>
             </div>
             <div class="card">
-                <h3>The expensive green cards win less</h3>
+                <h3>The Expensive Green Cards Win Less</h3>
                 <p>Primeval Titan, Titan of Industry, Kogla and Crop Rotation are all near or below 51%, and Armageddon is at 48.4%. The ramp cards that win are the cheap ones.</p>
             </div>
         </div>
@@ -212,7 +212,7 @@ theme_dark: "#0e6560"
     </section>
 
     <section class="section" id="archetypes">
-        <h2 class="section-title">Archetypes and combos</h2>
+        <h2 class="section-title">Archetypes and Combos</h2>
         <p class="section-intro">Wizards&rsquo; draft guide names six broad plans. Here they are, with what the numbers say about each.</p>
         <div class="archetypes">
             <article class="card panel">
@@ -226,7 +226,7 @@ theme_dark: "#0e6560"
                 <ul class="chips" data-cards="Mana Drain|Teferi, Time Raveler|Fractured Identity|Elspeth, Storm Slayer|Upheaval|Memory Lapse|Mystic Confluence|Sunfall|No More Lies"></ul>
             </article>
             <article class="card panel">
-                <div class="panel-head"><h3>Cheat it in</h3><p class="muted"><span data-symbols="UB"></span> Dimir <span data-pair="UB"></span></p></div>
+                <div class="panel-head"><h3>Cheat It In</h3><p class="muted"><span data-symbols="UB"></span> Dimir <span data-pair="UB"></span></p></div>
                 <p>Reanimate, Flash or Sneak a huge creature into play early. Dimir is the most popular pair after Boros but wins at the average. Archon of Cruelty does well as a target; Griselbrand doesn&rsquo;t.</p>
                 <ul class="chips" data-cards="Animate Dead|Reanimate|Necromancy|Flash|Archon of Cruelty|Entomb|Exhume|Atraxa, Grand Unifier|Griselbrand|Show and Tell"></ul>
             </article>
@@ -241,13 +241,13 @@ theme_dark: "#0e6560"
                 <ul class="chips" data-cards="Minsc & Boo, Timeless Heroes|Badgermole Cub|Noble Hierarch|Delighted Halfling|Worldspine Wurm|Natural Order|Titania, Protector of Argoth|Primeval Titan|Titan of Industry"></ul>
             </article>
             <article class="card panel">
-                <div class="panel-head"><h3>Mix and match</h3><p class="muted"><span data-symbols="BR"></span> Rakdos <span data-pair="BR"></span></p></div>
+                <div class="panel-head"><h3>Mix and Match</h3><p class="muted"><span data-symbols="BR"></span> Rakdos <span data-pair="BR"></span></p></div>
                 <p>Decks that combine plans. Rakdos midrange is the second-best pair in best-of-one and the best in best-of-three, built on Orcish Bowmasters, Fable of the Mirror-Breaker and cheap removal.</p>
                 <ul class="chips" data-cards="Orcish Bowmasters|Fable of the Mirror-Breaker|Barrowgoyf|Fury|Dismember|Ragavan, Nimble Pilferer|Bloodtithe Harvester|Kolaghan's Command"></ul>
             </article>
         </div>
 
-        <h3 class="sub-head">Combos in the cube</h3>
+        <h3 class="sub-head">Combos in the Cube</h3>
         <div class="card combos">
             <div class="combo">
                 <ul class="chips" data-cards="Witherbloom Apprentice|Chain of Smog"></ul>
@@ -277,7 +277,7 @@ theme_dark: "#0e6560"
     </section>
 
     <section class="section" id="read">
-        <h2 class="section-title">How to read it</h2>
+        <h2 class="section-title">How to Read It</h2>
         <dl class="card spec">
             <div><dt>GIH WR</dt><dd>Games-in-hand win rate: how often a deck won when this card was in the opening hand or drawn. It&rsquo;s the main measure on this page.</dd></div>
             <div><dt>Avg pick</dt><dd>17Lands&rsquo; average taken at (ATA): the pick number, 1 to 15 within a pack, at which drafters took the card.</dd></div>

@@ -77,7 +77,7 @@ noindex: true
         </table>
     </div>
 
-    <h3 class="part-title">Which control to use</h3>
+    <h3 class="part-title">Which Control to Use</h3>
     <div class="table-scroll inset">
         <table class="table">
             <thead><tr><th scope="col">To choose</th><th scope="col">Use</th></tr></thead>
@@ -139,7 +139,7 @@ noindex: true
     </article>
 
     <article class="part" id="fields">
-        <h3>Text fields</h3>
+        <h3>Text Fields</h3>
         <p>Every field has a label above it that stays visible. A placeholder is only an example of what to type. Hints go below the field. An error replaces the hint and says how to fix the problem.</p>
 {% capture code %}
 <div class="fields">
@@ -212,7 +212,7 @@ noindex: true
     </article>
 
     <article class="part" id="choices">
-        <h3>Checkboxes, radio buttons and switches</h3>
+        <h3>Checkboxes, Radio Buttons and Switches</h3>
         <p>Put the control and its text in one <code>.choice</code> label, so clicking the text works too. Write the label for the &ldquo;on&rdquo; state: &ldquo;Show artwork&rdquo;, not &ldquo;Hide artwork&rdquo;. A switch is a checkbox with <code>role="switch"</code>.</p>
 {% capture code %}
 <div class="columns">
@@ -318,7 +318,7 @@ noindex: true
     </article>
 
     <article class="part" id="tabs">
-        <h3>Tabs and disclosure</h3>
+        <h3>Tabs and Disclosure</h3>
         <p>Tabs are a segmented control that swaps the content below it. The arrow keys move between them. Use <code>&lt;details&gt;</code> for something most people can skip.</p>
 {% capture code %}
 <div class="seg" role="tablist" aria-label="Episode">
@@ -336,7 +336,7 @@ noindex: true
     </article>
 
     <article class="part" id="menus">
-        <h3>Menus and popovers</h3>
+        <h3>Menus and Popovers</h3>
         <p>A menu holds actions. Put destructive ones last, after a line. A popover holds anything else, such as a short explanation. Both use the browser&rsquo;s <code>popover</code> attribute, so they open, close and respond to Escape without a script. Add <code>.end</code> when the button is near the right edge.</p>
 {% capture code %}
 <div class="actions">
@@ -366,7 +366,7 @@ noindex: true
 </div>
 
 <dialog id="d-clear" aria-labelledby="d-clear-title" role="alertdialog">
-    <h2 id="d-clear-title">Clear your history?</h2>
+    <h2 id="d-clear-title">Clear Your History?</h2>
     <p>This deletes 214 drinks from this device. You can&rsquo;t undo it.</p>
     <div class="actions">
         <button type="button" command="close" commandfor="d-clear" autofocus>Cancel</button>
@@ -376,7 +376,7 @@ noindex: true
 
 <dialog id="d-drink" class="sheet" aria-labelledby="d-drink-title" closedby="any" autofocus>
     <form method="dialog">
-        <h2 id="d-drink-title">Add a drink</h2>
+        <h2 id="d-drink-title">Add a Drink</h2>
         <div class="field">
             <label for="d-kind">Drink</label>
             <select id="d-kind"><option>Water</option><option>Coffee</option><option>Tea</option></select>
@@ -396,7 +396,7 @@ noindex: true
     </article>
 
     <article class="part" id="messages">
-        <h3>Messages and progress</h3>
+        <h3>Messages and Progress</h3>
         <p>A notice sits in the page, near what it&rsquo;s about, until that changes. A toast is for confirming something that just happened. It goes away after a few seconds, so never put anything important in one. Use a progress bar when you know how much is left, and a spinner when you don&rsquo;t.</p>
 {% capture code %}
 <div class="notice"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#info"/></svg><div>Decks are saved in this browser only.</div></div>
@@ -433,7 +433,7 @@ noindex: true
 
     <div class="demos wide">
         <section class="demo" id="demo-game" aria-labelledby="demo-game-title">
-            <header><h3 id="demo-game-title">Game setup</h3><p>Settings that apply right away, with undo.</p></header>
+            <header><h3 id="demo-game-title">Game Setup</h3><p>Settings that apply right away, with undo.</p></header>
             <form class="stack" id="game">
                 <div class="group">
                     <div class="cell">
@@ -468,7 +468,7 @@ noindex: true
         </section>
 
         <section class="demo" id="demo-list" aria-labelledby="demo-list-title">
-            <header><h3 id="demo-list-title">Packing list</h3><p>Add, check off, filter and delete.</p></header>
+            <header><h3 id="demo-list-title">Packing List</h3><p>Add, check off, filter and delete.</p></header>
             <div class="stack" id="packing">
                 <form class="adder" id="pk-form">
                     <input type="text" id="pk-new" aria-label="New item" placeholder="Add an item" autocomplete="off" maxlength="60">
@@ -496,7 +496,7 @@ noindex: true
         </section>
 
         <section class="demo" id="demo-player" aria-labelledby="demo-player-title">
-            <header><h3 id="demo-player-title">Podcast player</h3><p>A slider, a menu and tabs. There&rsquo;s no sound.</p></header>
+            <header><h3 id="demo-player-title">Podcast Player</h3><p>A slider, a menu and tabs. There&rsquo;s no sound.</p></header>
             <div class="player" id="player">
                 <div class="now">
                     <img src="/src/images/Acadia-iOS.png" width="64" height="64" alt="">
@@ -532,7 +532,7 @@ noindex: true
         </section>
 
         <section class="demo" id="demo-form" aria-labelledby="demo-form-title">
-            <header><h3 id="demo-form-title">Feedback form</h3><p>Submit it empty to see the errors.</p></header>
+            <header><h3 id="demo-form-title">Feedback Form</h3><p>Submit it empty to see the errors.</p></header>
             <form class="fields" id="feedback" novalidate>
                 <fieldset class="field">
                     <legend>Type</legend>
@@ -616,7 +616,7 @@ noindex: true
                 </form>
             </dialog>
             <dialog id="dk-confirm" role="alertdialog" aria-labelledby="dk-confirm-title">
-                <h2 id="dk-confirm-title">Delete this deck?</h2>
+                <h2 id="dk-confirm-title">Delete This Deck?</h2>
                 <p>This removes every card in it. You can&rsquo;t undo it.</p>
                 <div class="actions">
                     <button type="button" command="close" commandfor="dk-confirm" autofocus>Cancel</button>
@@ -628,7 +628,7 @@ noindex: true
 </section>
 
 <section class="section" id="using-it">
-    <h2 class="section-title">Using it</h2>
+    <h2 class="section-title">Using It</h2>
     <div class="prose">
         <p>On a page with the site header and footer, add these at the top of the content. The script is only needed for steppers, sliders, tabs, menus and toasts.</p>
         <pre tabindex="0"><code>{% raw %}&lt;link rel="stylesheet" href="/src/styles/system-ui.css?v={{ site.time | date: '%s' }}"&gt;
@@ -655,7 +655,7 @@ toast('Deleted Socks', { action: 'Undo', onAction: restore });</code></pre>
         </table>
     </div>
     <div class="prose changes">
-        <h3>Changing it</h3>
+        <h3>Changing It</h3>
         <p>Change <code>system-ui.css</code> and this page together. If one page needs something different, put that in the page&rsquo;s own CSS. If a second page needs it, move it here and add an example.</p>
         <p>Every web tool on the site uses these controls: Pips, Pips for touch, the Pips theme editor, Spindown, Commander and the post editor. The post editor is on its own address and copies the files when it&rsquo;s deployed.</p>
     </div>
