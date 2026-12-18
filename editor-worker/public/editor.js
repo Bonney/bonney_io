@@ -284,7 +284,7 @@ async function renderPreview() {
     if (!doc) return;
     const body = doc.getElementById('post-body');
     if (!body) return;
-    const title = draft.title.trim() || 'Untitled post';
+    const title = draft.title.trim() || 'Untitled Post';
 
     doc.title = title;
     const h1 = doc.querySelector('.post-header h1');
@@ -496,7 +496,7 @@ els.imageInput.addEventListener('change', async () => {
             await saveNow();
         } catch (err) {
             console.error(err);
-            showResult('Image not added', `${file.name} couldn't be read as an image.`);
+            showResult('Image Not Added', `${file.name} couldn't be read as an image.`);
         }
     }
 });
@@ -660,7 +660,7 @@ function handleAuthReturn() {
             .then((s) => setStatus(s ? `Signed in as ${s.login}` : 'Not signed in'))
             .catch((err) => console.error(err));
     } else {
-        showResult('Not signed in', AUTH_ERRORS[params.get('auth-error')] ?? 'Sign-in failed. Try again.');
+        showResult('Not Signed In', AUTH_ERRORS[params.get('auth-error')] ?? 'Sign-in failed. Try again.');
     }
 }
 
@@ -750,16 +750,16 @@ function buildFiles(now = new Date()) {
 }
 
 async function publish() {
-    if (!draft.title.trim()) return showResult('Add a title', 'The post needs a title before it can be published.');
-    if (!validSlug(draft.slug)) return showResult('Fix the slug', 'Use lowercase letters, numbers and dashes.');
-    if (!draft.body.trim()) return showResult('Nothing to publish', 'Write something first.');
-    if (!navigator.onLine) return showResult("You're offline", "The draft is saved on this device. Publish once you're back online.");
+    if (!draft.title.trim()) return showResult('Add a Title', 'The post needs a title before it can be published.');
+    if (!validSlug(draft.slug)) return showResult('Fix the Slug', 'Use lowercase letters, numbers and dashes.');
+    if (!draft.body.trim()) return showResult('Nothing to Publish', 'Write something first.');
+    if (!navigator.onLine) return showResult("You're Offline", "The draft is saved on this device. Publish once you're back online.");
 
     let token;
     try {
         token = await getToken();
     } catch (err) {
-        return showResult('Not published', err.message, 'Your draft is still saved.');
+        return showResult('Not Published', err.message, 'Your draft is still saved.');
     }
     if (!token) return;
 
@@ -818,7 +818,7 @@ async function publish() {
     } catch (err) {
         console.error(err);
         setStatus('Not published');
-        showResult('Not published', err instanceof PublishError ? err.message : `Something went wrong: ${err.message}`, 'Your draft is still saved.');
+        showResult('Not Published', err instanceof PublishError ? err.message : `Something went wrong: ${err.message}`, 'Your draft is still saved.');
     } finally {
         els.publish.disabled = false;
     }
