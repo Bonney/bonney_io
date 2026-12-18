@@ -1,0 +1,302 @@
+---
+layout: base
+title: Draft assistant — Arena Powered Cube
+description: "Grades for every card in MTG Arena's December 2026 Powered Cube, from 17Lands win rates, and a draft assistant that reads a screenshot or photo of your pack."
+---
+<link rel="stylesheet" href="/src/styles/app-page.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="/src/styles/system-ui.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="/draft-assistant/draft-assistant.css?v={{ site.time | date: '%s' }}">
+
+<div class="draft wide" id="draft">
+    <header class="app-head">
+        <h1>Draft assistant</h1>
+        <p class="subtitle">MTG Arena Powered Cube, December 2026</p>
+        <p class="lead">Grades for all 540 cards from 17Lands win rates, and an assistant that reads a screenshot or photo of your pack and ranks it for the colors you&rsquo;re drafting.</p>
+        <p class="app-status">The event runs December 8, 2026 to January 12, 2027. Pick-Two weekend is January 1 to 4.</p>
+        <nav class="app-nav" aria-label="On this page">
+            <a href="#colors">Color pairs</a>
+            <a href="#tiers">All cards</a>
+            <a href="#value">Pick order</a>
+            <a href="#new">New cards</a>
+            <a href="#archetypes">Archetypes</a>
+            <a href="#read">How to read it</a>
+        </nav>
+    </header>
+
+    <section id="assistant" aria-labelledby="assistant-title">
+        <h2 class="visually-hidden" id="assistant-title">Draft assistant</h2>
+        <div class="assistant">
+            <section class="card panel" id="capture" aria-labelledby="scan-title">
+                <div class="panel-head">
+                    <h3 id="scan-title">Scan a pack</h3>
+                    <p class="muted">Nothing is uploaded</p>
+                </div>
+                <div class="actions">
+                    <label class="pill strong file-pick"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#image"/></svg>Take a photo<input type="file" accept="image/*" capture="environment" id="snap"></label>
+                    <label class="pill file-pick">Choose a screenshot<input type="file" accept="image/*" id="upload"></label>
+                    <button type="button" id="live-camera" hidden>Live camera</button>
+                    <button type="button" id="live-screen" hidden>Watch my screen</button>
+                    <button type="button" class="danger" id="live-stop" hidden>Stop</button>
+                </div>
+                <label class="drop" id="drop">
+                    <svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#image"/></svg>
+                    <b>Drop or paste a screenshot of your pack</b>
+                    <span>The assistant reads each card&rsquo;s name and draws its grade over the card.</span>
+                    <input type="file" accept="image/*" id="drop-input">
+                </label>
+                <div class="scan-stage" id="stage" hidden>
+                    <canvas id="still"></canvas>
+                    <video id="video" playsinline muted hidden></video>
+                    <canvas id="overlay" hidden></canvas>
+                </div>
+                <progress id="progress" hidden></progress>
+                <p class="hint" id="status" role="status"></p>
+                <ul class="hint tips">
+                    <li>Screenshots read best. On a Mac, press <kbd>Cmd</kbd> <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>4</kbd>, then paste here with <kbd>Cmd</kbd> <kbd>V</kbd>. On Windows, press <kbd>Win</kbd> <kbd>Shift</kbd> <kbd>S</kbd>, then <kbd>Ctrl</kbd> <kbd>V</kbd>.</li>
+                    <li>For photos, fill the frame with the pack, hold the phone level and avoid glare. If a card is missed, add it by name.</li>
+                    <li id="live-tip" hidden>Live camera and Watch my screen read a frame every couple of seconds and redraw the grades over the video. Hold the phone steady over the pack, or pick the Arena window when you share your screen.</li>
+                </ul>
+            </section>
+
+            <div class="assistant-side">
+                <section class="card panel" aria-labelledby="pack-title">
+                    <div class="panel-head">
+                        <h3 id="pack-title">This pack</h3>
+                        <div class="pick-row">
+                            <label for="pack-number">Pack</label>
+                            <div class="stepper">
+                                <button type="button" data-step="-1" aria-label="Previous pack"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#minus"/></svg></button>
+                                <input id="pack-number" type="number" inputmode="numeric" min="1" max="3" value="1">
+                                <button type="button" data-step="1" aria-label="Next pack"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#plus"/></svg></button>
+                            </div>
+                            <label for="pick-number">Pick</label>
+                            <div class="stepper">
+                                <button type="button" data-step="-1" aria-label="Previous pick"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#minus"/></svg></button>
+                                <input id="pick-number" type="number" inputmode="numeric" min="1" max="15" value="1">
+                                <button type="button" data-step="1" aria-label="Next pick"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#plus"/></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="add-row">
+                        <label class="affix"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#search"/></svg><input type="text" id="add-name" list="card-names" placeholder="Add a card by name" aria-label="Add a card by name" aria-describedby="add-error" autocomplete="off" spellcheck="false"></label>
+                        <button type="button" id="add-card">Add</button>
+                    </div>
+                    <datalist id="card-names"></datalist>
+                    <p class="error" id="add-error"></p>
+                    <ol class="rank" id="rank"></ol>
+                    <p class="empty" id="rank-empty">Scan a pack or add cards by name.</p>
+                    <div class="actions"><button type="button" class="quiet" id="clear-pack">Clear pack</button></div>
+                </section>
+
+                <section class="card panel" aria-labelledby="picks-title">
+                    <div class="panel-head">
+                        <h3 id="picks-title">Your picks</h3>
+                        <p class="muted" id="pick-count"></p>
+                    </div>
+                    <div class="lane" id="lane" aria-hidden="true"></div>
+                    <p class="hint" id="lane-text"></p>
+                    <ul class="chips" id="picks"></ul>
+                    <div class="actions">
+                        <button type="button" id="undo-pick">Undo last pick</button>
+                        <span class="spacer"></span>
+                        <button type="button" class="quiet danger" id="new-draft">New draft</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="colors">
+        <h2 class="section-title">How the cube is playing</h2>
+        <p class="section-intro">Boros (white and red) decks win the most: 58.5% of best-of-one games, on 14% of all tracked games. After the Power and fast mana, Orcish Bowmasters and the returning Ajani, Nacatl Pariah win the most.</p>
+        <dl class="figures">
+            <div><dt>Best-of-one games in the color data</dt><dd>97,938</dd></div>
+            <div><dt>Average 17Lands deck, the real baseline</dt><dd>54.5%</dd></div>
+            <div><dt>Time Walk, the highest games-in-hand win rate</dt><dd>67.5%</dd></div>
+            <div><dt>Ajani, Nacatl Pariah, the best new card</dt><dd>62.4%</dd></div>
+        </dl>
+        <div class="card panel">
+            <div class="panel-head">
+                <h3>Two-color decks, game win rate</h3>
+                <div class="seg small" role="radiogroup" aria-label="Match format" id="format">
+                    <label><input type="radio" name="format" value="bo1"><span>Best of one</span></label>
+                    <label><input type="radio" name="format" value="bo3"><span>Best of three</span></label>
+                </div>
+            </div>
+            <ol class="pairs" id="pairs"></ol>
+            <p class="hint" id="pairs-note"></p>
+        </div>
+    </section>
+
+    <section class="section" id="tiers">
+        <h2 class="section-title">All 540 cards, graded</h2>
+        <p class="section-intro">Grades come from each card&rsquo;s games-in-hand win rate, compared with the cube average of 55.4%. Each step is a third of a standard deviation, about 0.9 points, the same idea as 17Lands&rsquo; own grades. Taken is how often a drafter picked the card when it was in their pack.</p>
+        <div class="filters">
+            <label class="affix search"><svg class="icon" aria-hidden="true"><use href="/src/images/icons.svg#search"/></svg><input type="search" id="search" placeholder="Search cards" aria-label="Search cards" autocomplete="off" spellcheck="false"></label>
+            <div class="color-filter" id="color-filter" role="group" aria-label="Colors">
+                <button type="button" class="small" data-color="W" aria-pressed="false" aria-label="White" data-tip="White"><i class="ms ms-cost ms-w" aria-hidden="true"></i></button>
+                <button type="button" class="small" data-color="U" aria-pressed="false" aria-label="Blue" data-tip="Blue"><i class="ms ms-cost ms-u" aria-hidden="true"></i></button>
+                <button type="button" class="small" data-color="B" aria-pressed="false" aria-label="Black" data-tip="Black"><i class="ms ms-cost ms-b" aria-hidden="true"></i></button>
+                <button type="button" class="small" data-color="R" aria-pressed="false" aria-label="Red" data-tip="Red"><i class="ms ms-cost ms-r" aria-hidden="true"></i></button>
+                <button type="button" class="small" data-color="G" aria-pressed="false" aria-label="Green" data-tip="Green"><i class="ms ms-cost ms-g" aria-hidden="true"></i></button>
+                <button type="button" class="small" data-color="M" aria-pressed="false" aria-label="Multicolored" data-tip="Multicolored">Multi</button>
+                <button type="button" class="small" data-color="C" aria-pressed="false" aria-label="Colorless" data-tip="Colorless"><i class="ms ms-cost ms-c" aria-hidden="true"></i></button>
+            </div>
+            <select id="type-filter" aria-label="Card type">
+                <option value="">All types</option>
+                <option value="C">Creatures</option>
+                <option value="IS">Instants and sorceries</option>
+                <option value="A">Artifacts</option>
+                <option value="E">Enchantments</option>
+                <option value="P">Planeswalkers</option>
+                <option value="L">Lands</option>
+            </select>
+        </div>
+        <p class="hint count" id="count" role="status"></p>
+        <div class="table-scroll tier-scroll">
+            <table class="table tier-table">
+                <thead>
+                    <tr>
+                        <th scope="col" data-sort="name"><button type="button">Card</button></th>
+                        <th scope="col" class="grade-cell">Grade</th>
+                        <th scope="col" class="num" data-sort="gih"><button type="button">GIH WR</button></th>
+                        <th scope="col" class="num" data-sort="ata"><button type="button">Avg pick</button></th>
+                        <th scope="col" class="num" data-sort="alsa"><button type="button">Last seen</button></th>
+                        <th scope="col" class="num" data-sort="taken"><button type="button">Taken</button></th>
+                        <th scope="col" class="num" data-sort="iwd"><button type="button">IWD</button></th>
+                        <th scope="col" class="num" data-sort="games"><button type="button">GIH games</button></th>
+                    </tr>
+                </thead>
+                <tbody id="tier-rows"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="section" id="value">
+        <h2 class="section-title">Pick order and win rate</h2>
+        <p class="section-intro">Where the pick order and the win rates disagree. The first list wins like first picks but is still in packs around the middle of the pack. The second goes in the first few picks and wins at or below the cube average.</p>
+        <div class="two">
+            <div class="card panel">
+                <h3>Win a lot, taken late</h3>
+                <ol class="value-list" id="steals"></ol>
+            </div>
+            <div class="card panel">
+                <h3>Taken early, win less</h3>
+                <ol class="value-list" id="traps"></ol>
+                <p class="hint">Tutors, discard and fast mana also show up in combo decks that often fail, which pulls their numbers down. Read this list as &ldquo;not worth an early pick&rdquo;, not &ldquo;unplayable&rdquo;.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="new">
+        <h2 class="section-title">New this month</h2>
+        <p class="section-intro">The December update takes out 59 cards and puts in 59. It adds 15 Star Trek cards, brings back Ajani, Nacatl Pariah, Dress Down and others, and replaces the Splinter Twin combo with a new one. Here&rsquo;s how each new card is doing.</p>
+        <div class="callouts">
+            <div class="card">
+                <h3>Ajani wins the most</h3>
+                <p>At 62.4% in hand, the returning Ajani, Nacatl Pariah grades A+ and goes around pick 3. Death-Greeter&rsquo;s Champion, at 59.9%, is the other strong new red or white card.</p>
+            </div>
+            <div class="card">
+                <h3>The new combo wins</h3>
+                <p>Witherbloom Apprentice and Chain of Smog replace Splinter Twin. Target yourself with Chain of Smog and copy it, and each copy drains your opponent. The Apprentice wins 60.0% in hand but is taken only 14% of the times it&rsquo;s seen.</p>
+            </div>
+            <div class="card">
+                <h3>The expensive green cards win less</h3>
+                <p>Primeval Titan, Titan of Industry, Kogla and Crop Rotation are all near or below 51%, and Armageddon is at 48.4%. The ramp cards that win are the cheap ones.</p>
+            </div>
+        </div>
+        <ul class="chips new-cards" id="new-cards"></ul>
+        <p class="hint removed">Cards removed this month include Splinter Twin, Kiki-Jiki, Ad Nauseam, Goblin Rabblemaster, Giver of Runes, Treasure Cruise, Regrowth and Flash Thompson, Spider-Fan.</p>
+    </section>
+
+    <section class="section" id="archetypes">
+        <h2 class="section-title">Archetypes and combos</h2>
+        <p class="section-intro">Wizards&rsquo; draft guide names six broad plans. Here they are, with what the numbers say about each.</p>
+        <div class="archetypes">
+            <article class="card panel">
+                <div class="panel-head"><h3>Aggro</h3><p class="muted"><span data-symbols="WR"></span> Boros <span data-pair="WR"></span></p></div>
+                <p>Cheap creatures and removal, usually red or white. This is the cube&rsquo;s best and most-drafted pair, and cheap white creatures fill the top of the tier list.</p>
+                <ul class="chips" data-cards="Ajani, Nacatl Pariah|Ocelot Pride|Palace Jailer|Death-Greeter's Champion|Pyrogoyf|Screaming Nemesis|Phlage, Titan of Fire's Fury|Abandoned Air Temple|Clarion Conqueror|Sunbillow Verge"></ul>
+            </article>
+            <article class="card panel">
+                <div class="panel-head"><h3>Control</h3><p class="muted"><span data-symbols="WU"></span> Azorius <span data-pair="WU"></span></p></div>
+                <p>Removal, counterspells and long games, or control that ends in a combo. Azorius is average in best-of-one but does much better in the small best-of-three sample, where sideboards help.</p>
+                <ul class="chips" data-cards="Mana Drain|Teferi, Time Raveler|Fractured Identity|Elspeth, Storm Slayer|Upheaval|Memory Lapse|Mystic Confluence|Sunfall|No More Lies"></ul>
+            </article>
+            <article class="card panel">
+                <div class="panel-head"><h3>Cheat it in</h3><p class="muted"><span data-symbols="UB"></span> Dimir <span data-pair="UB"></span></p></div>
+                <p>Reanimate, Flash or Sneak a huge creature into play early. Dimir is the most popular pair after Boros but wins at the average. Archon of Cruelty does well as a target; Griselbrand doesn&rsquo;t.</p>
+                <ul class="chips" data-cards="Animate Dead|Reanimate|Necromancy|Flash|Archon of Cruelty|Entomb|Exhume|Atraxa, Grand Unifier|Griselbrand|Show and Tell"></ul>
+            </article>
+            <article class="card panel">
+                <div class="panel-head"><h3>Artifacts</h3><p class="muted"><span data-symbols="UR"></span> Izzet <span data-pair="UR"></span></p></div>
+                <p>Blue and red, built around the cube&rsquo;s artifacts and fast mana. Izzet is below average in best-of-one, but the artifact cards themselves still win.</p>
+                <ul class="chips" data-cards="Tinker|Urza's Saga|Retrofitter Foundry|Grindstone|Painter's Servant|Cori-Steel Cutter|Currency Converter|Urza, Lord High Artificer|Mishra's Workshop"></ul>
+            </article>
+            <article class="card panel">
+                <div class="panel-head"><h3>Ramp</h3><p class="muted"><span data-symbols="RG"></span> Gruul <span data-pair="RG"></span></p></div>
+                <p>Green creatures and mana rocks into a big finisher. Gruul is slightly above average. The cheap ramp cards win more than the expensive finishers.</p>
+                <ul class="chips" data-cards="Minsc & Boo, Timeless Heroes|Badgermole Cub|Noble Hierarch|Delighted Halfling|Worldspine Wurm|Natural Order|Titania, Protector of Argoth|Primeval Titan|Titan of Industry"></ul>
+            </article>
+            <article class="card panel">
+                <div class="panel-head"><h3>Mix and match</h3><p class="muted"><span data-symbols="BR"></span> Rakdos <span data-pair="BR"></span></p></div>
+                <p>Decks that combine plans. Rakdos midrange is the second-best pair in best-of-one and the best in best-of-three, built on Orcish Bowmasters, Fable of the Mirror-Breaker and cheap removal.</p>
+                <ul class="chips" data-cards="Orcish Bowmasters|Fable of the Mirror-Breaker|Barrowgoyf|Fury|Dismember|Ragavan, Nimble Pilferer|Bloodtithe Harvester|Kolaghan's Command"></ul>
+            </article>
+        </div>
+
+        <h3 class="sub-head">Combos in the cube</h3>
+        <div class="card combos">
+            <div class="combo">
+                <ul class="chips" data-cards="Witherbloom Apprentice|Chain of Smog"></ul>
+                <p>New this month. Cast Chain of Smog on yourself and keep copying it. Every copy drains 1.</p>
+            </div>
+            <div class="combo">
+                <ul class="chips" data-cards="Painter's Servant|Grindstone"></ul>
+                <p>Name a color, then mill your opponent&rsquo;s whole library. Both cards win near 59% and change the result of games often.</p>
+            </div>
+            <div class="combo">
+                <ul class="chips" data-cards="Underworld Breach|Lion's Eye Diamond|Brain Freeze"></ul>
+                <p>Underworld Breach casts the same cards again from the graveyard. Lion&rsquo;s Eye Diamond or Brain Freeze turn the loop into a win.</p>
+            </div>
+            <div class="combo">
+                <ul class="chips" data-cards="Thassa's Oracle|Tainted Pact"></ul>
+                <p>Exile your library with Tainted Pact, then win with Thassa&rsquo;s Oracle.</p>
+            </div>
+            <div class="combo">
+                <ul class="chips" data-cards="Tinker|Blightsteel Colossus"></ul>
+                <p>Tinker grades A+. Blightsteel Colossus only wins when Tinker puts it into play, so its own 46.8% in hand is expected.</p>
+            </div>
+            <div class="combo">
+                <ul class="chips" data-cards="Flash|Archon of Cruelty"></ul>
+                <p>Flash puts a giant creature into play for one turn, and you keep its trigger. Archon of Cruelty and Atraxa, Grand Unifier are the usual targets.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="read">
+        <h2 class="section-title">How to read it</h2>
+        <dl class="card spec">
+            <div><dt>GIH WR</dt><dd>Games-in-hand win rate: how often a deck won when this card was in the opening hand or drawn. It&rsquo;s the main measure on this page.</dd></div>
+            <div><dt>Avg pick</dt><dd>17Lands&rsquo; average taken at (ATA): the pick number, 1 to 15 within a pack, at which drafters took the card.</dd></div>
+            <div><dt>Last seen</dt><dd>Average last seen at (ALSA): the latest pick at which the card was still in a pack. A low number means it rarely comes back around.</dd></div>
+            <div><dt>Taken</dt><dd>Taken when seen: the share of times a drafter who saw the card picked it.</dd></div>
+            <div><dt>IWD</dt><dd>Improvement when drawn: the win rate when drawn minus the win rate when not drawn. Large positive values mark cards that decide games, like Time Walk and Tinker.</dd></div>
+            <div><dt>Grade</dt><dd>Worked out here from GIH WR. C is the cube average (55.4%), and each step is a third of a standard deviation (2.8 points). Five cards with too few games have no grade.</dd></div>
+        </dl>
+        <div class="notes prose">
+            <p>17Lands users are stronger than the average Arena drafter, so their decks win 54.5% of best-of-one games. Compare cards with that, not with 50%. Win rates from fewer than about 1,000 games in hand, such as the new combo cards, can move a couple of points as the event goes on. The best-of-three color pair figures come from only 8,309 games, so treat them as a rough guide.</p>
+            <p>The assistant ranks the pack by win rate, pulled toward the average for cards with few games. After three picks it favors your two main colors, and cards outside them lose more the later it gets in the draft. If a card is still in the pack well after it&rsquo;s usually taken, it says so: its colors may be open.</p>
+            <h3>Sources</h3>
+            <ul>
+                <li><a href="https://www.17lands.com/card_data?expansion=Cube%20-%20Powered&amp;format=PremierDraft&amp;time_period=LATEST_EVENT">17Lands Card Data, Cube - Powered, Premier Draft, latest event</a>: card statistics, pulled December 18, 2026.</li>
+                <li><a href="https://www.17lands.com/color_ratings">17Lands Deck Color Data</a>: Premier and Traditional Draft, December 8 to 18, 2026, splashes combined.</li>
+                <li><a href="https://magic.wizards.com/en/news/mtg-arena/arena-powered-cube-draft">Wizards of the Coast: Arena Powered Cube Draft, December 8 – January 12</a>: dates, archetypes, combo and card list.</li>
+                <li><a href="https://gamertagmythras.com/blog/magic-the-gathering/mtg-arena-powered-cube-december-2026">Mythras: every card change in the December 2026 cube</a>: the 59 additions and removals.</li>
+            </ul>
+            <p class="hint">17Lands doesn&rsquo;t endorse this page. Text recognition is by <a href="https://github.com/naptha/tesseract.js">Tesseract.js</a> 5.1.1 (Apache 2.0), which runs in your browser. Screenshots and photos never leave your device. Your picks are saved in this browser only.</p>
+        </div>
+    </section>
+</div>
+
+<script type="module" src="/draft-assistant/draft-assistant.js?v={{ site.time | date: '%s' }}"></script>
