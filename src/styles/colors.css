@@ -1,5 +1,5 @@
 /*
-  Color tokens: a quiet paper ground with near-black type, and the
+  Color tokens: a pale blue ground with near-black type, and the
   bonney blue kept as the one accent. Follows the system light/dark setting.
 */
 
@@ -11,20 +11,20 @@
     --blue-ink: #13306f;
     --sky: #9fc2ff;
 
-    /* Warm paper ground, soft charcoal type. */
-    --background: #fffdfb;
+    /* A ground with a tint of the blue, cool grays, soft charcoal type. */
+    --background: #f4f7fe;
     --surface: rgb(0 0 0 / 0.025);
     --surface-hover: rgb(0 0 0 / 0.05);
-    --surface-solid: #f6f4f2;
+    --surface-solid: #ebeff7;
     --primary-text: #353535;
-    --secondary-text: #737373;
+    --secondary-text: #696e78;
     --subtitle-text: #424242;
-    --tertiary-text: #8f8c89;
-    --line: #dfdddb;
-    --line-strong: #cfccc9;
+    --tertiary-text: #878d99;
+    --line: #d5d9e2;
+    --line-strong: #c4c9d3;
     --accent: var(--blue);
     --accent-soft: rgb(37 80 164 / 0.1);
-    --code-bg: #f6f4f2;
+    --code-bg: #ebeff7;
     --pill-bg: rgb(0 0 0 / 0.05);
 
     /* Controls: field backgrounds, the selected segment, text on a strong

@@ -114,11 +114,6 @@ a.card:hover { background: var(--surface-hover); text-decoration: none; }
 
 /* Home ---------------------------------------------------------------- */
 
-/* Light mode: the home page's paper ground carries a tint of the blue. */
-@media (prefers-color-scheme: light) {
-    :root:has(body.is-home) { --background: #f4f7fe; }
-}
-
 .intro {
     display: flex;
     flex-direction: column;
