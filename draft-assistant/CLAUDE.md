@@ -3,7 +3,8 @@
 A guide to MTG Arena's Powered Cube (December 2026), built on 17Lands data, at
 bonney.cc/draft-assistant/. It grades all 540 cards and has a draft assistant that reads
 a screenshot, photo or live video of a pack, draws each card's grade over it and ranks
-the pack for the colors you've picked. Everything runs in the browser.
+the pack for the colors you've picked. Everything runs in the browser. Its card is in the
+Apps section of the home page, under the Magic tools.
 
 | File | What it is |
 | --- | --- |
