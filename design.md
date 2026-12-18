@@ -142,7 +142,10 @@ Headings use DM Sans. Everything else uses the system font, with system monospac
 | 16 | Text in cards | |
 | 14 to 15 | Captions, dates, header and footer links | `.meta`, `.caption` |
 
-Use sentence case. Don't use all caps, monospace labels, or a small label above a heading.
+Use Title Case for headings and titles, as in "Using a Title Case Like This". Capitalize
+every word except articles (a, an, the), short conjunctions (and, but, or, nor) and
+prepositions of three letters or fewer (to, of, in, on, at, by, for), unless it's the
+first or last word. Don't use all caps, monospace labels, or a small label above a heading.
 
 ## Layout
 

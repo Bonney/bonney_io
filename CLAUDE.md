@@ -96,7 +96,8 @@ treat a push as publishing. The editor isn't part of that deploy.
 
 - Use plain, literal words in pages, docs and comments. No metaphors, slogans or
   marketing filler.
-- Use sentence case for headings.
+- Use Title Case for headings, as in "Using a Title Case Like This". `design.md`
+  lists which small words stay lowercase.
 - `design.md` is the design system and a page on the site. Update it when shared CSS
   changes.
 - Link to your own CSS and JavaScript from Jekyll pages with
