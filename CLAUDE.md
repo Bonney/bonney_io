@@ -18,6 +18,7 @@ details. **Read a folder's file before changing anything in it.**
 | [spindown/](spindown/CLAUDE.md) | Life counter, works offline | /spindown/ | Copied as is |
 | [commander/](commander/CLAUDE.md) | QR code framer, not linked from the site | /commander/ | Copied as is |
 | [mockups/](mockups/CLAUDE.md) | iPhone Duo mockup maker | /mockups/ | Copied as is |
+| [draft-assistant/](draft-assistant/CLAUDE.md) | Powered Cube tier list and draft assistant | /draft-assistant/ | Jekyll |
 | [queue/](queue/CLAUDE.md) | Redirect to /acadia/ | /queue/ | Copied as is |
 | [editor/](editor/CLAUDE.md) | Old editor address, and the new editor's preview layout | /editor/ | Jekyll |
 | [editor-worker/](editor-worker/CLAUDE.md) | Post editor | new.bonney.cc | Cloudflare, deployed by hand |
@@ -34,7 +35,7 @@ details. **Read a folder's file before changing anything in it.**
 | The resume | `resume.html` | |
 | A simple text page | A root `.md` file with `layout: page` and a `permalink` | `typography.md` for an example |
 | An app's website | `acadia/` or `wotter/` | That folder's `CLAUDE.md` and `design.md` |
-| A web tool | `pips/`, `spindown/`, `commander/` or `mockups/` | That folder's `CLAUDE.md` |
+| A web tool | `pips/`, `spindown/`, `commander/`, `mockups/` or `draft-assistant/` | That folder's `CLAUDE.md` |
 | The editor | `editor-worker/`, not `editor/` | `editor-worker/CLAUDE.md` |
 | Shared colors, type or components | `src/styles/` | `src/CLAUDE.md` and `design.md` |
 | Buttons, fields, lists and other controls | `src/styles/system-ui.css` | `system-ui/CLAUDE.md` |
