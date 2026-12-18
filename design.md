@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Design system
+title: Design System
 description: "How bonney.cc is styled: colors, type, layout and components."
 permalink: /design.html
 noindex: true
@@ -30,7 +30,7 @@ How bonney.cc is styled, and how to add to it. Buttons, fields, lists and other 
 - Light mode is nearly white. Dark mode uses a strong color, not black.
 - Every page gets the site header and footer, including app pages.
 
-## Where things live
+## Where Things Live
 
 | File | What's in it |
 | --- | --- |
@@ -90,7 +90,7 @@ Use these variables instead of hex values, or the color won't change in dark mod
 | `--on-accent` | Text on a strong button. Follows `--background` |
 | `--danger` | Errors and destructive actions in controls. Follows `--ruby` |
 
-### App themes
+### App Themes
 
 App pages override the variables on `:root`, which also recolors the header and footer. Pick colors from the app's icon. Light mode only needs a few of them. The default `--secondary-text` is too light on a tinted background, so darken it. Dark mode needs the full list:
 
@@ -160,7 +160,7 @@ Leave 16px between cards and 64px between sections. Corner radius is 12px for ca
 
 ## Components
 
-### Links, pills and badges
+### Links, Pills and Badges
 
 <div class="specimen">
 <a href="#links-pills-and-badges">Link</a>
@@ -209,11 +209,11 @@ Pills are links or buttons. Badges are only labels. Use `.pill.strong` for the m
 - Plain HTML elements already have the right style. Classes are for variations.
 - It uses the color variables, so an app's theme changes the controls too.
 
-## App page components
+## App Page Components
 
 These are in `app-page.css`.
 
-### App header
+### App Header
 
 <div class="app-head specimen-block">
 <img src="/src/images/Pips-iOS.png" width="64" height="64" alt="">
@@ -253,14 +253,14 @@ To change how much is cropped, set `--crop` on the stage to an aspect ratio.
 
 Put the text before the screenshot. Extra text can go after the list in a `<p class="note">`.
 
-### Feature grid
+### Feature Grid
 
 <div class="feature-grid specimen-block">
-<div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><h3>Feature name</h3><p>A sentence or two about it.</p></div>
+<div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><h3>Feature Name</h3><p>A sentence or two about it.</p></div>
 <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h9"/></svg><h3>Icons</h3><p>24 × 24 line icons. The CSS sets their color.</p></div>
 </div>
 
-### Spec and questions
+### Spec and Questions
 
 <dl class="card spec specimen-block">
 <div><dt>Label</dt><dd>Use this for short facts.</dd></div>
@@ -268,8 +268,8 @@ Put the text before the screenshot. Extra text can go after the list in a `<p cl
 </dl>
 
 <div class="card qa specimen-block">
-<div><h3>What is this for?</h3><p>FAQs and other questions with longer answers.</p></div>
-<div><h3>Should the answers collapse?</h3><p>No, keep them open so people can search the page.</p></div>
+<div><h3>What Is This For?</h3><p>FAQs and other questions with longer answers.</p></div>
+<div><h3>Should the Answers Collapse?</h3><p>No, keep them open so people can search the page.</p></div>
 </div>
 
 ### Flow
@@ -282,7 +282,7 @@ Put the text before the screenshot. Extra text can go after the list in a `<p cl
 
 Shows where an app's data goes. Add `role="img"` and an `aria-label` that describes the diagram.
 
-## Adding an app page
+## Adding an App Page
 
 1. Create `<app>/index.html` with `layout: base`, a title, a description, `theme_light` and `theme_dark`.
 2. Link `app-page.css`, then `<app>.css`, both with `?v={% raw %}{{ site.time | date: '%s' }}{% endraw %}` so browsers load the new version after a deploy.
@@ -292,7 +292,7 @@ Shows where an app's data goes. Add `role="img"` and an `aria-label` that descri
 6. For a support page, use `<article class="page prose" data-app="<app>">`, so it gets the same colors.
 7. Add a card for it to the home page.
 
-## Making changes
+## Making Changes
 
 - Check whether an existing class works before adding one.
 - If only one page uses a style, put it in that page's CSS. If a second page needs it, move it to `app-page.css` or `sections.css` and add an example here. Controls go in `system-ui.css`, with an example on [its page](/system-ui/).

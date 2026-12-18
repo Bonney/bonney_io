@@ -18,7 +18,7 @@ description: "Matt Bonney is an independent developer in Maine making simple, pr
 
     {% if site.posts.size > 0 %}
     <section id="writing">
-        <h2 class="section-title visually-hidden">Recent writing</h2>
+        <h2 class="section-title visually-hidden">Recent Writing</h2>
         <div class="post-cards">
             {% for post in site.posts limit:5 %}
             <a class="card post-card{% if forloop.first %} featured{% endif %}" href="{{ post.url }}">

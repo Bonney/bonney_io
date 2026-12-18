@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Typography test page
+title: Typography Test Page
 permalink: /typography.html
 ---
 
@@ -10,15 +10,15 @@ This is a test page for `typography.css`. It has at least one of every element t
 
 This is <strong>strong</strong>, this is <em>emphasis</em>, and this is <strong><em>both at once</em></strong>. Here's <u>an underline</u>, here's some <mark>highlighted text</mark>, and here's <small>small text</small>. There are <sub>subscripts</sub>, as in H<sub>2</sub>O, and <sup>superscripts</sup>, as in x<sup>2</sup>. This is <del>deleted text</del> and this is <ins>inserted text</ins>. This is a citation, <cite>The Elements of Typographic Style</cite>, and this is a variable, <var>n</var>. <abbr title="Cascading Style Sheets">CSS</abbr> has a dotted underline, and a tooltip when you hover over it.
 
-## Heading two
+## Heading Two
 
 Headings one to three use DM Sans with balanced line wrapping and tight letter spacing.
 
-### Heading three
+### Heading Three
 
 This is a plain paragraph, long enough to wrap onto a second line so you can check the line height. Paragraphs have no margins. The space between them comes from the container.
 
-#### Heading four
+#### Heading Four
 
 Headings four to six use the system font. Below are a bulleted list and a numbered list.
 
@@ -35,11 +35,11 @@ Headings four to six use the system font. Below are a bulleted list and a number
       2. Another one
 3. Third item
 
-##### Heading five
+##### Heading Five
 
 > This is a blockquote. It has a bar on the left and slightly lighter text.
 
-###### Heading six
+###### Heading Six
 
 Heading six is the same size as heading five, but not bold.
 
