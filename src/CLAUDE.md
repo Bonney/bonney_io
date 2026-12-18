@@ -1,4 +1,4 @@
-# Shared styles, scripts and images
+# Shared Styles, Scripts and Images
 
 Everything here is used by more than one page. Read `/design.md` before changing a
 style, and update it when you add, change or remove a shared class.
@@ -23,7 +23,7 @@ style, and update it when you add, change or remove a shared class.
   in the repo root is left over from an older setup.
 - Don't rename or move images. Published posts link to them.
 
-## Also update
+## Also Update
 
 - `colors.css`: the default browser toolbar colors are in `/_layouts/base.html` and
   `/editor-worker/public/index.html`.
@@ -33,7 +33,7 @@ style, and update it when you add, change or remove a shared class.
   it needs a deploy to pick up a change.
 - `toc.js`: the editor's preview has a copy in `/editor-worker/public/editor.js`.
 
-## Checking changes
+## Checking Changes
 
 Run the site and check `/`, a post, `/typography.html`, `/design.html`,
 `/system-ui/`, `/pips/` and an app page at 375px and 1280px, in light and dark mode.

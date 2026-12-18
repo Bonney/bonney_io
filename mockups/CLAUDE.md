@@ -19,7 +19,7 @@ Buttons, sliders, switches, fields and the drop areas come from
 `index.html` sets the shared color variables to this page's own colors. After setting a
 slider from the script, call `refresh()`.
 
-## The model
+## The Model
 
 It comes from Xcode, where DeviceHub uses it:
 
@@ -65,7 +65,7 @@ The model lies flat with the inner screen facing +Y and the top of both screens 
 - In the Copy button's handler, pass `ClipboardItem` the promise from `exportBlob()`.
   Safari refuses the copy if you `await` it first.
 
-## Checking changes
+## Checking Changes
 
 Load an inner and a cover screenshot, by dropping, pasting and choosing. Try every
 preset and both finishes, and check that text on the screens reads the right way up.

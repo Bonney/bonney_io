@@ -59,7 +59,7 @@ pages applies it before the page draws, so it doesn't flash gray.
 
 `/design.md` covers the rest.
 
-## Checking changes
+## Checking Changes
 
 There are no automated tests. After changing the math, run it in Node from the
 repo root and compare against a result you've worked out or trust:

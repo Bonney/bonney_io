@@ -1,4 +1,4 @@
-# Pips for touch
+# Pips for Touch
 
 Pips for phones and tablets, at bonney.cc/pips/app/. It's laid out like an iOS app,
 works offline and can be added to the Home Screen. It does the same things as
@@ -47,7 +47,7 @@ Buttons, fields, steppers, lists, menus, dialogs, toasts and icons come from
 - On short screens, like a folded iPhone Duo, the bottom bar is one row and the mana
   keys sit beside the fields.
 
-## Checking changes
+## Checking Changes
 
 Check 375px, 768px and 1180px wide, in light and dark mode: add a spell with the mana
 keys, swipe a row to delete it and undo, switch to pip totals, import a list, and open a

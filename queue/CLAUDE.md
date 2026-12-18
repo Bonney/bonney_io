@@ -1,4 +1,4 @@
-# Queue redirect
+# Queue Redirect
 
 Acadia used to be called Queue. `index.html` redirects bonney.cc/queue/ to
 `/acadia/`, so old links keep working.

@@ -1,4 +1,4 @@
-# Acadia website
+# Acadia Website
 
 Marketing and support pages for Acadia, a podcast player for iPhone, at
 bonney.cc/acadia/. The app's code is not in this repo.
@@ -13,7 +13,7 @@ bonney.cc/acadia/. The app's code is not in this repo.
 Both pages use `layout: base`. Components come from `src/styles/app-page.css`
 and are documented in `/design.md`. Read that before adding markup or CSS.
 
-## Common updates
+## Common Updates
 
 - **Screenshot:** save it as WebP over the old file. Phone screenshots are
   750 × 1512; `duo.webp` is 2000 × 1433. If the size changes, update `width` and
@@ -24,8 +24,8 @@ and are documented in `/design.md`. Read that before adding markup or CSS.
   `--background` values.
 - **Release status or required iOS version:** it's in the `#get` line in
   `index.html`, the FAQ, and the Acadia card on the home page (`/index.html`).
-- **New or removed feature:** check the feature sections, "What Acadia doesn't do
-  yet" (`#limits`), the comparisons (`#compare`), the FAQ and `support.html`.
+- **New or removed feature:** check the feature sections, "What Acadia Doesn't Do
+  Yet" (`#limits`), the comparisons (`#compare`), the FAQ and `support.html`.
 - **What the app stores or connects to:** update the Privacy section
   (`#private`) and the privacy policy together, and change the policy's
   effective date.

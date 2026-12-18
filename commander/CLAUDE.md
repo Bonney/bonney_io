@@ -30,7 +30,7 @@ page's own colors. After setting the zoom slider from the script, call `refresh(
 - In the Copy button's handler, pass `ClipboardItem` the promise from `toBlob()`.
   Safari refuses the copy if you `await` it first.
 
-## Checking changes
+## Checking Changes
 
 Try a link and a screenshot of a QR code, then Download, Copy and Print. Scan the
 exported image with a phone to make sure the code still works.

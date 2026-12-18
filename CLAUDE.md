@@ -6,7 +6,7 @@ It's built with Jekyll and hosted on GitHub Pages. The repo is `Bonney/bonneycc`
 This file covers the whole site. Most folders have their own `CLAUDE.md` with the
 details. **Read a folder's file before changing anything in it.**
 
-## Folders with their own CLAUDE.md
+## Folders With Their Own CLAUDE.md
 
 | Folder | What it is | Address | Built by |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ details. **Read a folder's file before changing anything in it.**
 | [system-ui/](system-ui/CLAUDE.md) | Design system page for controls, linked only from /design.html | /system-ui/ | Jekyll |
 | [src/](src/CLAUDE.md) | Shared CSS, scripts, fonts and images | /src/ | Copied as is |
 
-## Which file to change
+## Which File to Change
 
 | To change | Edit | Read first |
 | --- | --- | --- |
@@ -39,14 +39,14 @@ details. **Read a folder's file before changing anything in it.**
 | The editor | `editor-worker/`, not `editor/` | `editor-worker/CLAUDE.md` |
 | Shared colors, type or components | `src/styles/` | `src/CLAUDE.md` and `design.md` |
 | Buttons, fields, lists and other controls | `src/styles/system-ui.css` | `system-ui/CLAUDE.md` |
-| The header, footer or page `<head>` | `_includes/`, `_layouts/base.html` | "Changes that affect other folders" below |
+| The header, footer or page `<head>` | `_includes/`, `_layouts/base.html` | "Changes That Affect Other Folders" below |
 | Card and mana symbols, or layout tags in posts | `_plugins/` | |
 | Deploys and cross-posting | `.github/` | `README.md` |
 
 `mail.html` redirects to the webmail site. `docs/` is the build output. It's
 git-ignored, so never edit it.
 
-## Run and build
+## Run and Build
 
 ```bash
 bundle exec jekyll serve --livereload
@@ -80,7 +80,7 @@ treat a push as publishing. The editor isn't part of that deploy.
   unless asked.
 - Some older posts are listed in `.gitignore` on purpose.
 
-## Changes that affect other folders
+## Changes That Affect Other Folders
 
 | If you change | Also check |
 | --- | --- |
@@ -92,7 +92,7 @@ treat a push as publishing. The editor isn't part of that deploy.
 | `permalink` or `kramdown` in `_config.yml` | `editor-worker/public/editor.js` |
 | An app's name, status or icon | Its card in `index.html` |
 
-## Writing and style
+## Writing and Style
 
 - Use plain, literal words in pages, docs and comments. No metaphors, slogans or
   marketing filler.
@@ -105,9 +105,9 @@ treat a push as publishing. The editor isn't part of that deploy.
 - Check visible changes at 375px and 1280px, in light and dark mode.
 - Matt uses Safari. Use the built-in browser pane for testing, not Chrome.
 
-## Adding a page or a tool
+## Adding a Page or a Tool
 
-- **App website:** follow "Adding an app page" in `design.md`. Use `wotter/` as the
+- **App website:** follow "Adding an App Page" in `design.md`. Use `wotter/` as the
   example.
 - **Web tool with the site's header and footer:** copy how `pips/` is set up.
 - **Full-screen or standalone tool:** a folder with its own `index.html` and no
@@ -117,7 +117,7 @@ treat a push as publishing. The editor isn't part of that deploy.
 Then add a `CLAUDE.md` to the folder and a row to the first table here. Add a card to
 the home page if people should find it.
 
-## Keeping these files current
+## Keeping These Files Current
 
 - Update a folder's `CLAUDE.md` in the same commit as a change that makes it wrong,
   such as a renamed file, a new rule or a new step.

@@ -1,4 +1,4 @@
-# Spindown for the web
+# Spindown for the Web
 
 A life counter for Magic: The Gathering, for one to six players, at
 bonney.cc/spindown/. It's a full-screen web app that works offline and can be
@@ -45,7 +45,7 @@ round menu and their buttons have their own styles.
 The script is split by `/* ---------- Section ---------- */` comments. Search for
 those to find your way around.
 
-## Checking changes
+## Checking Changes
 
 The service worker only registers over HTTPS, so localhost always shows the
 current files. Check with 1, 2, 4 and 6 players, in portrait and landscape: tap

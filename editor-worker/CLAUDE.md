@@ -1,4 +1,4 @@
-# Post editor (new.bonney.cc)
+# Post Editor (new.bonney.cc)
 
 A phone-friendly editor that writes a Markdown post, previews it in the real post
 layout, and publishes it and its images to GitHub as one commit. It's a Cloudflare
@@ -15,7 +15,7 @@ Worker named `bonneycc-editor`, separate from the Jekyll site.
 | `wrangler.jsonc` | Worker settings |
 | `AUTH-SETUP.md` | How the GitHub App and its secret are set up |
 
-## Running and deploying
+## Running and Deploying
 
 Run these from this folder. Pushing to GitHub does **not** deploy the editor. Ask
 before deploying.
@@ -31,7 +31,7 @@ npx wrangler@4 deploy
 Sign-in doesn't work locally, because the GitHub App only allows new.bonney.cc as
 a callback. Everything else does. Never commit `.dev.vars` or a secret.
 
-## Shared controls
+## Shared Controls
 
 Buttons, fields, tabs, the menu and dialogs use the site's `system-ui.css` and
 `system-ui.js`. The editor can't load files from bonney.cc, so Wrangler runs
@@ -41,7 +41,7 @@ the originals in `/src/`, and deploy the editor to pick up the change.
 
 `editor.css` only has layout, the title field and the text area.
 
-## Security rules
+## Security Rules
 
 This page holds a token that can write to the site's repository.
 
@@ -55,7 +55,7 @@ This page holds a token that can write to the site's repository.
 - Keep the same-origin check on `/auth/token` and `/auth/logout`, and the
   `ALLOWED_LOGINS` check at sign-in.
 
-## Keep in step with the site
+## Keep in Step With the Site
 
 | If this changes on the site | Update here |
 | --- | --- |
@@ -70,7 +70,7 @@ The preview layout comes from `/editor/preview.html` on bonney.cc, so layout
 changes show up in the preview only after the site deploys. The preview doesn't
 run Liquid or the Magic card and mana filters.
 
-## Other notes
+## Other Notes
 
 - If you add a file the editor needs offline, add it to `SHELL` in `sw.js` and
   change the version in `CACHE`.

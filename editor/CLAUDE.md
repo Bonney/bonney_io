@@ -1,4 +1,4 @@
-# Old editor address
+# Old Editor Address
 
 The post editor moved to new.bonney.cc. Its code is in `/editor-worker/`, so make
 editor changes there. This folder holds what still has to be on bonney.cc:

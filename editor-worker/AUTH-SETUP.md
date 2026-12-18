@@ -1,4 +1,4 @@
-# Sign in with GitHub: one-time setup
+# Sign In With GitHub: One-Time Setup
 
 The editor uses a GitHub App for sign-in. Its tokens only work on repositories
 where the app is installed, and they expire after eight hours. The Worker
@@ -26,12 +26,12 @@ Click **Create GitHub App**. On the app's page:
 - Copy the **Client ID** into `GITHUB_CLIENT_ID` in `wrangler.jsonc`.
 - Click **Generate a new client secret** and copy it. GitHub shows it only once.
 
-## 2. Install it on the repository
+## 2. Install It on the Repository
 
 In the app's settings, open **Install App** → your account → **Only select
 repositories** → `Bonney/bonneycc` → **Install**.
 
-## 3. Give the Worker the app's credentials
+## 3. Give the Worker the App's Credentials
 
 The client ID isn't secret. It goes in `wrangler.jsonc` as `GITHUB_CLIENT_ID`,
 next to `ALLOWED_LOGINS`, the list of accounts that can sign in. To save the
@@ -59,7 +59,7 @@ app the first time you sign in.
   <https://github.com/settings/apps/authorizations> or generate a new client
   secret. A new secret also makes every existing session cookie invalid.
 
-## Local testing
+## Local Testing
 
 `npx wrangler@4 dev` reads secrets from `.dev.vars`, which is git-ignored and has
 placeholder values. You can test the editor this way, but not sign-in. That only

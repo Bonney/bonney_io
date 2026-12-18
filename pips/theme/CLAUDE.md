@@ -1,4 +1,4 @@
-# Pips theme editor
+# Pips Theme Editor
 
 A tool for choosing the page tints in Pips, at bonney.cc/pips/theme/. It's for Matt,
 so it's `noindex` and nothing links to it.
@@ -12,7 +12,7 @@ so it's `noindex` and nothing links to it.
 The starting values and the color math come from `../tint.js`, so **Reset** goes back
 to what the site uses now. Changes here are saved only in the browser.
 
-## Using new settings on the site
+## Using New Settings on the Site
 
 **Copy settings** copies JSON. In `../tint.js`:
 
@@ -34,7 +34,7 @@ to what the site uses now. Changes here are saved only in the browser.
 - The preview is a simple copy of Pips. `FIXED` in `editor.js` repeats the colors in
   `../theme.css` that have no tint. If you change those, change both.
 
-## Checking changes
+## Checking Changes
 
 At 390px and 1280px wide, in light and dark mode: move a hue and a strength slider,
 hold a pip button down, load a pair, undo, reset, and reload the page.

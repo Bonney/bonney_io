@@ -1,4 +1,4 @@
-# Draft assistant
+# Draft Assistant
 
 A guide to MTG Arena's Powered Cube (December 2026), built on 17Lands data, at
 bonney.cc/draft-assistant/. It grades all 540 cards and has a draft assistant that reads
@@ -37,7 +37,7 @@ Apps section of the home page, under Tools.
 - The page loads `app-page.css` for `.wide`, `.app-head` and `.spec`. Check a new class
   name against `app-page.css` and `sections.css` first: `.stage` and `.about` are taken.
 
-## Checking changes
+## Checking Changes
 
 There are no automated tests. To check the data, run this from the repo root:
 

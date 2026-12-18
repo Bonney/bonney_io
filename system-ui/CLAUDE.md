@@ -28,9 +28,9 @@ dialogs and messages. The page is at bonney.cc/system-ui/. It's `noindex`, and o
 - The color picker uses the real theme files from `acadia/`, `wotter/` and `pips/`, so
   there are no copies of their colors here.
 - When you add, change or remove a control, update its rules and example on this page. If
-  it's a new kind of control, add it to "Which control to use" too.
+  it's a new kind of control, add it to "Which Control to Use" too.
 
-## Checking changes
+## Checking Changes
 
 At 375px and 1280px, in light and dark mode, with each of the four color themes:
 

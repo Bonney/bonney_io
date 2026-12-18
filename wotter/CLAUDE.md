@@ -1,4 +1,4 @@
-# Wotter website
+# Wotter Website
 
 Marketing and support pages for Wotter, a water tracker for iPhone, at
 bonney.cc/wotter/. The app's code is not in this repo.
@@ -13,7 +13,7 @@ bonney.cc/wotter/. The app's code is not in this repo.
 Both pages use `layout: base`. Components come from `src/styles/app-page.css`
 and are documented in `/design.md`. Read that before adding markup or CSS.
 
-## Common updates
+## Common Updates
 
 - **Screenshot:** save it as a 750 × 1048 WebP over the old file. If the size
   changes, update `width` and `height` on the `<img>`. Update the `alt` text,
@@ -25,8 +25,8 @@ and are documented in `/design.md`. Read that before adding markup or CSS.
 - **Release status or required iOS version:** it's in the `#get` line in
   `index.html`, the FAQ (including how to join the beta), and the Wotter card on
   the home page (`/index.html`).
-- **New or removed feature:** check the feature sections, "What Wotter doesn't do
-  yet" (`#limits`), the FAQ and `support.html`.
+- **New or removed feature:** check the feature sections, "What Wotter Doesn't Do
+  Yet" (`#limits`), the FAQ and `support.html`.
 - **What the app stores or connects to, including Apple Health:** update the
   privacy section (`#private`) and the privacy policy together, and change the
   policy's effective date.
