@@ -2,6 +2,39 @@
    .wide, .app-head and .spec come from app-page.css. Buttons, fields, steppers,
    the drop area and the table come from /src/styles/system-ui.css. */
 
+/* The color theme is teal, which none of the five mana colors use. */
+
+/* Light mode: pale teal with a deep teal accent. */
+@media (prefers-color-scheme: light) {
+    :root:has([data-app="draft-assistant"]) {
+        --background: #ebf7f4;
+        --secondary-text: #536865;
+        --accent: #00736e;
+        --accent-soft: rgb(0 115 110 / 0.1);
+        --code-bg: #d6ede8;
+    }
+}
+
+/* Dark mode: strong teal with a pale aqua accent. */
+@media (prefers-color-scheme: dark) {
+    :root:has([data-app="draft-assistant"]) {
+        --background: #0e6560;
+        --surface: rgb(0 36 32 / 0.24);
+        --surface-hover: rgb(0 36 32 / 0.4);
+        --surface-solid: #0a524e;
+        --primary-text: #ffffff;
+        --subtitle-text: #e0f5f1;
+        --secondary-text: #c2e5df;
+        --tertiary-text: #84bfb6;
+        --accent: #9cf0ee;
+        --accent-soft: rgb(156 240 238 / 0.14);
+        --code-bg: #0a524e;
+        --pill-bg: rgb(255 255 255 / 0.12);
+        /* Lighter, so errors and Delete reach 4.5:1 on the teal. */
+        --ruby: #ff9898;
+    }
+}
+
 :root {
     /* Grades: green A, blue B, gray C, orange D, red F. Text on them is --on-accent. */
     --grade-a: var(--emerald);

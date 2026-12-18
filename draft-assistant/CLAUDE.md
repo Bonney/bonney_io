@@ -8,7 +8,7 @@ the pack for the colors you've picked. Everything runs in the browser.
 | File | What it is |
 | --- | --- |
 | `index.html` | The page, on `layout: base` with the site header and footer. The written sections, and the card lists for archetypes and combos in `data-cards` |
-| `draft-assistant.css` | Layout, grades, chips and charts. Grade and mana colors are at the top |
+| `draft-assistant.css` | The teal color theme, then the grade and mana colors, layout, chips and charts |
 | `draft-assistant.js` | Rendering, the ranking, matching card names, text recognition and live video |
 | `data.js` | The 17Lands numbers: every card, the new cards and deck results by color. No DOM code |
 | `vendor/tesseract/` | Tesseract.js 5.1.1, its two cores and the English data, with its license |
@@ -29,6 +29,10 @@ the pack for the colors you've picked. Everything runs in the browser.
   and `mtg-tooltip.js` loads a card's image from Scryfall when the pointer is over it.
 - State is saved in localStorage under `draft-assistant:v1`. Old saves have to keep
   loading, so `load()` only takes fields with the right type and fills in the rest.
+- The theme is set on `:root:has([data-app="draft-assistant"])`, like the app pages. It's
+  teal because none of the five mana colors are. If you change a background, change
+  `theme_light` or `theme_dark` in `index.html` to match. The grade colors and the best
+  pick have to stay apart from the accent and reach 4.5:1 with `--on-accent` as their text.
 - The page loads `app-page.css` for `.wide`, `.app-head` and `.spec`. Check a new class
   name against `app-page.css` and `sections.css` first: `.stage` and `.about` are taken.
 
