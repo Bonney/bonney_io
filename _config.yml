@@ -38,5 +38,6 @@ exclude:
   - posts/2026/
   - "*.zone"
   - editor-worker/
+  - mockups/tools/
   - CLAUDE.md
   - "**/CLAUDE.md"
